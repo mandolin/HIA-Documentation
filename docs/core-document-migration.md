@@ -1,8 +1,14 @@
 # Core Document Compatibility and Migration
 
-The core document, text internationalization model, source provenance model and protocol envelope have **1.0.0 source contract candidates**. The checked-in package manifest declares the separate `@hia-doc/core@1.0.0` source candidate. Use a reviewed source revision or its locally packed artifact to evaluate these capabilities. Check the registry and release record before installing a published version.
+Use the [published @hia-doc/core 1.0.0](https://www.npmjs.com/package/@hia-doc/core/v/1.0.0)
+to run the examples. This package supplies the 1.0.0 core document, text
+internationalization and source provenance models, and the protocol envelope
+described below. Check the [package migration guide](package-v1-migration.md)
+when upgrading the rest of the release cohort.
 
-中文摘要：本页的1.0.0是源码契约候选，不是已发布的软件包版本。核心文档及两个子模型精确兼容旧0.2.0；协议封装类型保留旧0.1.0。旧schema地址/原字节保留，校验不会原地改号。未知版本需要明确协商。其它核心领域契约仍按各自状态治理。
+中文摘要：示例使用已经发布的 @hia-doc/core 1.0.0。核心文档及两个子模型精确兼容旧
+0.2.0，协议封装类型保留旧 0.1.0。旧 schema 的地址和字节继续可用，校验过程保留输入
+版本。其他核心领域契约按各自状态治理。
 
 ## Version Boundaries
 
@@ -51,7 +57,7 @@ assert.equal(envelope.payload, legacy);
 assert.equal(envelope.payload.schemaVersion, "0.2.0");
 ```
 
-No field-removal migration is required for these candidates. Existing valid legacy fixtures remain readable. The explicit new-root copy above is not a deep clone: nested arrays, symbols and metadata retain their original ownership.
+These migrations do not require removing fields. Existing valid legacy fixtures remain readable. The explicit new-root copy above is not a deep clone: nested arrays, symbols and metadata retain their original ownership.
 
 `createHiaDocument()` defaults to id `hia.document`, title `HIA Document`, default locale `en`, that locale's singleton list, and empty node/symbol arrays. Supplied collections and metadata retain their references. It builds a shell without validating or freezing caller input; validate before wire use.
 
@@ -96,4 +102,4 @@ Guard-generated diagnostics omit unsupported model/version values and path-like 
 
 `getHiaDiagnosticCodeDefinition` returns the shared registry entry, not a clone. The registry and schema objects follow a read-only usage convention but are not runtime-frozen. Mutating them can affect later consumers.
 
-The candidate review covers the seven foundation modules: model, protocol, i18n, diagnostics, schema, validator and fixture/build helpers. Other exported core-domain contracts keep their documented draft or experimental status; package/system release readiness is assessed separately.
+The foundation review covers seven modules: model, protocol, i18n, diagnostics, schema, validator and fixture/build helpers. Other exported core-domain contracts keep their documented draft or experimental status; use the contract index for the exact status of each contract.

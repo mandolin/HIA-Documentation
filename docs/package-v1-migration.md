@@ -1,19 +1,15 @@
-# Required packages: 1.0.0 candidate migration
+# Required packages: 1.0.0 migration
 
-The following twelve packages have coordinated `1.0.0` **source candidate**
-identities. This page does not announce npm availability. Check the registry and
-the release record before changing a deployed application's dependencies.
+Twelve core packages with a prior version are listed below. Their published
+1.0.0 archives are part of the [45-package, seven-repository release](../release/stable-publication.json),
+which also includes JSONdoc and the domain tools. Use exact npm versions and the
+published archive digests when upgrading. For the main command-line entry point
+use the [published CLI](https://www.npmjs.com/package/@hia-doc/cli/v/1.0.0).
 
-This table covers the twelve packages with a prior version in this coordinated
-core migration. The system's [seven-repository archive set](../release/stable-publication.json)
-contains 45 packages, including thirteen core packages with `@hia-doc/jsondoc`.
-The recorded tarball digests and checked sources identify the artifacts for
-verification. Ordinary npm installation of the stable set requires an actual
-published version. The [public candidate guide](prerelease-candidates.md) gives
-the current exact trial command. 中文：此表涵盖本次核心迁移中有旧版本的十二包，
-系统归档清单还包括来源已经核验的 JSONdoc 及各领域工具。试用请按候选指南选择准确版本。
+中文摘要：下表涵盖有旧版本的十二个核心包。系统 1.0.0 的 45 个包已经发布，
+还包括 JSONdoc 和各领域工具。升级时核对实际使用的包、正式版本与归档摘要。
 
-| Package | Previous manifest version | Candidate |
+| Package | Previous manifest version | Published version |
 | --- | --- | --- |
 | `@hia-doc/core` | `0.1.2` | `1.0.0` |
 | `@hia-doc/config` | `0.1.6` | `1.0.0` |
@@ -40,10 +36,9 @@ step rewrites their eighteen runtime and five development dependency edges to th
 matching package versions. Applications should consume a verified matching set;
 workspace links alone do not prove that an npm installation works. The dependency
 order remains in [the release manifest](../release/public-packages.json).
-For pending targets, `previousPublishedVersion` records the separately verified
-older npm version. A published package-family listing refers to that older release;
-it does not make the new candidate target available. Registry observations still
-need refreshing before actual publication.
+Pin the HIA packages that your project directly uses to 1.0.0 and regenerate
+the project's lockfile. Verify signatures with npm and test the original input
+before replacing existing documentation.
 
 Supported runtimes remain `^22.23.4 || ^24.22.1`. This migration adds no runtime
 dependency and makes no new Node.js major-version promise.
@@ -76,10 +71,8 @@ Input validation, safe diagnostics, source publication authorization and host
 message authorization remain required. A successful parse or render never grants
 permission to read a local source file or execute an editor command.
 
-The [public API inventory](public-api-surface.md) records the candidate's exact
-structure. Final qualification additionally requires current/legacy tests,
-supported runtimes, actual archives and independent installation. It cannot be
-inferred from a version edit or a matching structural snapshot.
+The [public API inventory](public-api-surface.md) records the API structure reviewed for this release. When upgrading, exercise
+your application's existing inputs and new output on a supported runtime.
 
-中文摘要：十二必要包协调为1.0.0源码候选，尚未据此公告npm可用或系统正式发行；工件身份、旧版读取、
-TypeScript源码迁移、隐私及宿主授权分别遵循对应文档。独立语言服务器及其它试验工具不自动升版。
+十二个核心包的工件身份、旧版读取、TypeScript 源码迁移、隐私及宿主授权分别遵循上文
+对应文档。独立语言服务器及其它试验工具各自维护发布版本。

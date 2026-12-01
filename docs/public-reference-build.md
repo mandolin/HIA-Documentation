@@ -24,6 +24,15 @@ English. Website copies also expose version identities, parameter defaults, pars
 
 English. Normal builds of the five existing API reference sites adopt seven command entries under their owning packages. The main `hia` includes its root, two groups and eleven leaves, while the two .NET invocation names retain their alias relationship. The output contains 20 command nodes and 106 parameter nodes. Each group rechecks actual parser declarations and original source digests before strict core reprojection. Native descriptions, observations and documents live under each locale's `commands/` directory. Website documents separately project owner-qualified source paths while retaining localized fields, signatures and native IDs. The source mirror includes only explicitly selected public files with matching digests, and locations retain their declared line-anchor precision.
 
+中文。生成正式参考站前，从仓库根运行以下命令。锁文件固定已发布的 45 个包；正式构建核对 43 个参考包的 Git 树。独立 JSDoc 示例从同一锁加载正式插件、主题和渲染器。
+
+English. From the repository root, install the locked 45-package cohort before a stable reference build. The build verifies 43 package source trees and resolves the standalone JSDoc plugin, theme and renderer from that same installation.
+
+~~~text
+npm --prefix reference/formal-pages ci --ignore-scripts --engine-strict --strict-peer-deps --no-audit --no-fund --registry=https://registry.npmjs.org/
+~~~
+
+
 ## Website navigation
 
 中文。正常 `pnpm reference:build` 从官网同一事实源生成站点导航，默认带固定顶部、版本、栏目及阅读增强。`--site-navigation <json>` 可显式提供同一契约的数据，文件须在512KiB以内并通过契约及公开文本检查，校验在生产写出前完成。底层 `hia docs build` 的可选导航行为由其命令文档定义。
