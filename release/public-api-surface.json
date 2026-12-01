@@ -11792,7 +11792,7 @@
           ],
           "fields": [],
           "declarationFingerprints": [
-            "5295c3b2dcc04205377651da943257fcc6d470f064b9e2919ba508be1c51fa8e"
+            "d1c7dd68f414904101369c8ec38bb86de64bf97449c4541e79ec90f3ada40f91"
           ]
         },
         {
@@ -15196,6 +15196,11 @@
           "signatures": [],
           "fields": [
             {
+              "name": "jsdocExceptions",
+              "optional": true,
+              "type": "unknown"
+            },
+            {
               "name": "identityScope",
               "optional": true,
               "type": "string"
@@ -15287,7 +15292,7 @@
             }
           ],
           "declarationFingerprints": [
-            "ee8e4b855f4cb19a6590a5421dcac6d0d2e47e68c83a12263becb2be59096c7d"
+            "a2b61cb1dfae0736c672f61d9cb0321d4ea955201e0306db57fd11866528dfd1"
           ]
         },
         {
@@ -19695,7 +19700,7 @@
           "signatures": [],
           "fields": [],
           "declarationFingerprints": [
-            "7f4ffd87ab9645b168a7bddd0a38b33833cff286e1038cbeb0ee0dbaac2d57a3"
+            "86803162330867f64071a96fd9fe4dde956e17ecee40c8adb6915b5e9eb4ffdc"
           ]
         },
         {
