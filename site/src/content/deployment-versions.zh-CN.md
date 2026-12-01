@@ -21,7 +21,7 @@ title: "构建与版本保留"
 
 正式版使用前核对具体包、版本与签名。内部依赖应按锁文件解析，站点、软件包和工件契约的版本分别记录。
 
-正式归档验收应记录 45 份归档各自的来源提交和摘要、站点清单，以及独立 JSDoc 的插件、主题与渲染器身份。文档系统、npm 包和工件契约各有版本。升级旧项目时，先按 [1.0.0 包和契约迁移表](https://github.com/mandolin/HIA-Documentation/blob/3307718d802e620b6af4259a9ef12fcfbb90efe6/docs/package-v1-migration.md) 确定受影响的包和精确契约，再用旧输入验证兼容读取及显式迁移。
+正式归档验收应记录 45 份归档各自的来源提交和摘要、站点清单，以及独立 JSDoc 的插件、主题与渲染器身份。文档系统、npm 包和工件契约各有版本。升级旧项目时，先按 [1.0.0 包和契约迁移表](https://github.com/mandolin/HIA-Documentation/blob/9b628baf616585fdae6fa257b152266472abc4e2/docs/package-v1-migration.md) 确定受影响的包和精确契约，再用旧输入验证兼容读取及显式迁移。
 
 <h2 id="upgrade">迁移到 1.0.0</h2>
 
@@ -29,7 +29,7 @@ title: "构建与版本保留"
 2. 在干净目录精确安装所需版本。先用旧工件跑兼容读取，再按实际契约使用显式迁移接口。如果出现未知版本诊断，保留原输入并检查生产器版本。
 3. 分别生成中英文输出，核对说明、参数和源码链接。先在独立目录复验，再替换项目中的正式文档产物。需要恢复时，使用原依赖锁和原工件重建。
 
-旧技术参考路径保留原快照的版本标识。系统当前文档的版本以官网根版本索引为准。 [核心兼容与迁移示例](https://github.com/mandolin/HIA-Documentation/blob/3307718d802e620b6af4259a9ef12fcfbb90efe6/docs/core-document-migration.md)
+旧技术参考路径保留原快照的版本标识。系统当前文档的版本以官网根版本索引为准。 [核心兼容与迁移示例](https://github.com/mandolin/HIA-Documentation/blob/9b628baf616585fdae6fa257b152266472abc4e2/docs/core-document-migration.md)
 
 ## 权威参考
 
