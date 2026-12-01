@@ -108,6 +108,7 @@ const portalUiMessageRecords: readonly PortalUiMessageRecord[] = [
   message("portal.navigation.open", "打开", "Open", [[interactive, visible]]),
   message("portal.navigation.noscriptlink", "无脚本页面索引", "No-script page index", [[interactive, visible]]),
   message("portal.navigation.loaderror", "文档资源加载失败：{detail}", "Documentation resource failed to load: {detail}", [[interactive, status]], ["detail"]),
+  message("portal.navigation.dataunavailable", "暂时无法读取文档数据", "Documentation data could not be read.", [[interactive, status]]),
   message("portal.navigation.requiresserver", "请通过本地或在线 HTTP 服务打开此文档站。", "Open this documentation site through a local or online HTTP server.", [[interactive, status]]),
   message("portal.navigation.relationsummary", "{nodes} 个节点，{relations} 条关系。", "{nodes} nodes, {relations} relations.", [[interactive, visible]], ["nodes", "relations"]),
   message("portal.noscript.indextitle", "无脚本文档索引", "No-script documentation index", [[noScript, visible]]),

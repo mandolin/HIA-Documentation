@@ -33,6 +33,23 @@ function emitted(name: string): string {
 }
 
 describe("generated project search", () => {
+  /** @lang zh-CN 真实运行时不得把坏索引中的短文本带到错误反馈。 @lang en The real runtime must keep malformed index text out of public errors. */
+  it("bounds directory read errors before they reach the interface", async () => {
+    // <lang><zh-CN>在同一入口替换响应，验证异常净化后仍能读取有效目录。</zh-CN><en>Swap responses at the same entry point to verify valid directory data remains readable after sanitized failures.</en></lang>
+    const context = {
+      uiMessage: (_key: string, _values: object, fallback: string) => fallback,
+      fetch: async () => new Response("PVT7 probe")
+    };
+    const read = runInNewContext(`${emitted("readProjectData")}\n(${emitted("readJson")})`, context);
+    await expect(read("navigation/root.json")).rejects.toThrow(/^Documentation data could not be read\.$/u);
+    context.fetch = async () => new Response(null, { status: 503, statusText: "PVT7 probe" });
+    await expect(read("navigation/root.json")).rejects.toThrow(/^HTTP 503$/u);
+    context.fetch = async () => { throw new Error("PVT7 network detail"); };
+    await expect(read("navigation/root.json")).rejects.toThrow(/^Documentation data could not be read\.$/u);
+    context.fetch = async () => new Response('{"nodes":[]}');
+    await expect(read("navigation/root.json")).resolves.toEqual({ nodes: [] });
+  });
+
   it("rejects an invalid entries collection instead of presenting an empty result", async () => {
     const read = runInNewContext(`(${emitted("ensureSearchIndex")})`, { searchEntries: null, searchIndexPromise: null, config: { search: "search/index.json" }, readJson: async () => ({ entries: {} }) });
     await expect(read()).rejects.toThrow("Search index unavailable.");
