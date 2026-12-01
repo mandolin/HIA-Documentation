@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { validateStablePreflightPlan } from "./npm-stable-preflight.mjs";
-import { classifyStable, selectStableRequest, stablePublishArgs, validateStableCustody } from "./publish-npm-stable.mjs";
+import { classifyStable, readStableAttestationDigest, selectStableRequest, stablePublishArgs, validateStableCustody } from "./publish-npm-stable.mjs";
 
 const read = name => readFileSync(new URL("../release/" + name, import.meta.url));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -104,4 +104,75 @@ test("the publish argv isolates both npm configs and disables package scripts", 
     "publish", "frozen.tgz", "--tag", "latest", "--access", "public", "--provenance", "--ignore-scripts",
     "--registry=https://registry.npmjs.org/", "--userconfig", "user.npmrc", "--globalconfig", "global.npmrc",
   ]);
+});
+
+const attestationLocation = "https://registry.npmjs.org/-/npm/v1/attestations/@hia-doc%2fhtml-doc-adapter@1.0.0";
+const slsaProof = { predicateType: "https://slsa.dev/provenance/v1" };
+const npmProof = { predicateType: "https://github.com/npm/attestation/tree/main/specs/publish/v0.1" };
+
+/** @lang zh-CN 生成固定字节与顺序的模拟出处响应。 @lang en Make an attestation response with fixed serialization and proof order. */
+function evidence(...attestations) {
+  return Buffer.from(JSON.stringify({ attestations }));
+}
+
+test("matching attestation bytes finish without a second request", async () => {
+  const body = evidence(npmProof, slsaProof);
+  const calls = [];
+  const result = await readStableAttestationDigest(attestationLocation, hash(body), async route => {
+    calls.push(route);
+    return body;
+  });
+  assert.equal(result, hash(body));
+  assert.deepEqual(calls, [new URL(attestationLocation).pathname]);
+});
+
+test("a build-only response can recover the same previously verified bytes with one fresh request", async () => {
+  const body = evidence(npmProof, slsaProof);
+  const calls = [];
+  const result = await readStableAttestationDigest(attestationLocation, hash(body), async route => {
+    calls.push(route);
+    return calls.length === 1 ? evidence(slsaProof) : body;
+  });
+  assert.equal(result, hash(body));
+  assert.equal(calls.length, 2);
+  const [initial, fresh] = calls.map(route => new URL(route, attestationLocation));
+  assert.equal(fresh.origin, initial.origin);
+  assert.equal(fresh.pathname, "/-/npm/v1/attestations/@hia-doc/html-doc-adapter@1.0.0");
+  assert.equal(fresh.pathname, decodeURIComponent(initial.pathname));
+  assert.equal(fresh.search, "");
+});
+
+test("missing evidence on the fresh request and complete conflicting bytes both block", async () => {
+  const wanted = hash(evidence(npmProof, slsaProof));
+  let calls = 0;
+  await assert.rejects(readStableAttestationDigest(attestationLocation, wanted, async () => {
+    calls++;
+    return evidence(slsaProof);
+  }), /Previously verified attestation changed/u);
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(readStableAttestationDigest(attestationLocation, wanted, async () => {
+    calls++;
+    return evidence(slsaProof, npmProof);
+  }), /Previously verified attestation changed/u);
+  assert.equal(calls, 1);
+});
+
+test("missing build proof and unsafe Registry locators are rejected without a fresh request", async () => {
+  let calls = 0;
+  const readResponse = async () => {
+    calls++;
+    return evidence(npmProof);
+  };
+  await assert.rejects(readStableAttestationDigest(attestationLocation, hash(evidence(npmProof, slsaProof)), readResponse), /Build provenance is missing/u);
+  assert.equal(calls, 1);
+  for (const locator of [attestationLocation+"?fake=1",attestationLocation+"#anchor",attestationLocation.replace("registry.npmjs.org", "example.com")]) {
+    await assert.rejects(readStableAttestationDigest(locator, undefined, readResponse));
+  }
+  assert.equal(calls, 1);
+  await assert.rejects(readStableAttestationDigest(attestationLocation.replace("@hia-doc%2f", ""), hash(evidence(npmProof, slsaProof)), async () => {
+    calls++;
+    return evidence(slsaProof);
+  }), /Previously verified attestation changed/u);
+  assert.equal(calls, 2);
 });

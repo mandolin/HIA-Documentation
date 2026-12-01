@@ -133,6 +133,38 @@ async function current(pkg, preflight) {
   return { state, dist: metadata.versions[preflight.version]?.dist };
 }
 
+/**
+ * @lang zh-CN 读 npm 出处原件。只有已审核的响应少了发布证明时，才向同一地址发一次新请求。
+ * @lang en Read the original npm evidence. If a previously reviewed response contains only build provenance, retry the same resource once.
+ * @param {string} locator <lang lang="zh-CN">npm 元数据给出的固定出处地址。</lang><lang lang="en">The attestation URL supplied by npm metadata.</lang>
+ * @param {string | undefined} expected <lang lang="zh-CN">前序已审核响应的 SHA-256。</lang><lang lang="en">SHA-256 of the previously verified response.</lang>
+ * @param {typeof npmRead} read <lang lang="zh-CN">有界匿名读取器，测试时可置换。</lang><lang lang="en">Bounded anonymous reader, replaceable in tests.</lang>
+ * @returns {Promise<string>} <lang lang="zh-CN">可见响应的原始 SHA-256。</lang><lang lang="en">SHA-256 of the exact observed response.</lang>
+ * @throws <lang lang="zh-CN">地址不受信、证明缺失或复验摘要不符时停止发布。</lang><lang lang="en">Reject unsafe locations, missing proofs, or a mismatch with the pinned digest.</lang>
+ */
+export async function readStableAttestationDigest(locator, expected, read = npmRead) {
+  const url = new URL(locator);
+  assert.equal(url.origin, registry);
+  assert(url.pathname.startsWith("/-/npm/v1/attestations/") && !url.search && !url.hash);
+  const initial = await read(url.pathname);
+  const originalDigest = digest(initial);
+  const attestations = JSON.parse(initial).attestations;
+  const buildProofType = "https://slsa.dev/provenance/v1";
+  assert(attestations.some(row => row.predicateType === buildProofType), "Build provenance is missing");
+  if (!expected || originalDigest === expected) return originalDigest;
+
+  // <lang lang="zh-CN">只为实测的单一构建证明形态重读。完整响应若变化，阻断。</lang><lang lang="en">Retry only the observed build-only shape. Reject changed complete evidence.</lang>
+  if (attestations.length !== 1) assert.equal(originalDigest, expected, "Previously verified attestation changed");
+
+  // <lang lang="zh-CN">仅对受限包名解码作用域分隔斜线。两条 URL 指向同一个 npm 工件，要求完全相同的原始字节。</lang><lang lang="en">Decode only the scoped package separator. Both URLs identify the same npm artifact and must return identical raw bytes.</lang>
+  const scopedRoute = url.pathname.replace(/^(\/-\/npm\/v1\/attestations\/@[a-z0-9._-]+)%2f([a-z0-9._-]+@[a-z0-9.+-]+)$/iu, "$1/$2");
+  if (scopedRoute === url.pathname) assert.equal(originalDigest, expected, "Previously verified attestation changed");
+  const fresh = await read(scopedRoute);
+  const freshDigest = digest(fresh);
+  assert.equal(freshDigest, expected, "Previously verified attestation changed");
+  return freshDigest;
+}
+
 /** @lang zh-CN 对账可下载归档、签名存在和已核出处的原字节；前序证据由审核后的主分支批准固定。 @lang en Reconcile downloadable bytes, signatures and the exact previously verified attestation response pinned by main's reviewed approval. */
 async function verifyVisible(pkg, preflight, dist, verified) {
   const file = pkg.name.split("/").at(-1) + "-" + preflight.version + ".tgz";
@@ -140,13 +172,7 @@ async function verifyVisible(pkg, preflight, dist, verified) {
   assert.equal(dist.tarball, registry + route);
   assert.equal(digest(await npmRead(route, "application/octet-stream", pkg.bytes), true), pkg.integrity);
   assert(dist.signatures?.length > 0, "Registry signatures are missing");
-  const url = new URL(dist.attestations.url);
-  assert.equal(url.origin, registry);
-  assert(url.pathname.startsWith("/-/npm/v1/attestations/") && !url.search && !url.hash);
-  const attestations = await npmRead(url.pathname);
-  assert(JSON.parse(attestations).attestations.some(row => row.predicateType === "https://slsa.dev/provenance/v1"), "Build provenance is missing");
-  if (verified) assert.equal(digest(attestations), verified.attestationsSha256, "Previously verified attestation changed");
-  return digest(attestations);
+  return readStableAttestationDigest(dist.attestations.url, verified?.attestationsSha256);
 }
 
 /** @lang zh-CN 托管收据须匹配整个维护仓的固定身份及逐包摘要。 @lang en Match the complete hosted receipt to the pinned owner identity and every member digest. */
