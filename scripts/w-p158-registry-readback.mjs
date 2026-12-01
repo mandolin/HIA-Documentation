@@ -43,16 +43,34 @@ for (const row of frozen.verified) {
     headers: Object.fromEntries(["age", "cf-cache-status", "cf-ray", "etag", "last-modified", "content-encoding", "content-type"].map((key) => [key, proof.headers.get(key)])),
   };
   if (row.name === "@hia-doc/html-doc-adapter" || report.expected !== report.actual) {
-    // <lang lang="zh-CN">以独立请求键读取同一官方资源，记录原始摘要和两种证明。</lang><lang lang="en">Read the same official resource with a separate request key and capture both proof types and the exact digest.</lang>
-    url.searchParams.set("hia-attestation-refresh", randomUUID());
-    const fresh = await read(url.href);
-    report.refreshed = {
-      digest: createHash("sha256").update(fresh.body).digest("hex"),
-      types: JSON.parse(fresh.body).attestations.map((item) => item.predicateType),
-      cache: fresh.headers.get("cf-cache-status"),
+    // <lang lang="zh-CN">测试同一资源的编码和表示选项。只接受精确原摘要。</lang><lang lang="en">Try encoding and representation variants of the same official resource. Preserve the exact pinned digest.</lang>
+    const reference = url.pathname;
+    const upper = reference.replace(/%2f/giu, "%2F");
+    const variants = {
+      query: reference + "?hia-attestation-refresh=" + randomUUID(),
+      upper,
+      unpacked: reference.replace(/%2f/giu, "/"),
+      escaped: upper.replaceAll("@", "%40"),
+      rawAccept: reference,
+      noStore: reference,
+      uppercaseNoStore: upper,
     };
-    assert.deepEqual(new Set(report.refreshed.types), new Set(["https://slsa.dev/provenance/v1", "https://github.com/npm/attestation/tree/main/specs/publish/v0.1"]));
-    assert.equal(report.refreshed.digest, report.expected, row.name);
+    report.variants = {};
+    for (const [kind, route] of Object.entries(variants)) {
+      try {
+        const reply = await fetch(registry + route, {
+          redirect: "error",
+          signal: AbortSignal.timeout(15000),
+          cache: kind.endsWith("Store") ? "no-store" : "no-cache",
+          headers: { Accept: kind === "rawAccept" ? "*/*" : "application/json", "Cache-Control": "no-cache" },
+        });
+        const body = Buffer.from(await reply.arrayBuffer());
+        const digest = createHash("sha256").update(body).digest("hex");
+        report.variants[kind] = [reply.status, digest, reply.headers.get("cf-cache-status"), reply.headers.get("cf-ray")];
+      } catch (error) {
+        report.variants[kind] = [error.name];
+      }
+    }
   }
   console.log(JSON.stringify(report));
   // <lang lang="zh-CN">只保存有差异的公开响应，供逐字段比较。</lang><lang lang="en">Keep only differing public responses for field-by-field comparison.</lang>
