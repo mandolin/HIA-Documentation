@@ -172,6 +172,11 @@ jobs:
             }finally{Pop-Location}
           }
 
+      - name: Install and validate the exact public release cohort
+        run: |
+          node --test scripts/formal-reference-inputs.test.mjs
+          npm --prefix reference/formal-pages ci --ignore-scripts --engine-strict --strict-peer-deps --no-audit --no-fund --registry=https://registry.npmjs.org/
+
       - name: Build and verify public reference
         run: |
           pnpm run build

@@ -97,20 +97,27 @@ export function checkStandaloneJsdocReference(directory) {
 /**
  * @lang zh-CN 从已安装的固定owner包及对应公开样本运行正常JSDoc，所有写入限定在主仓dist产物内。
  * @lang en Runs normal JSDoc from installed pinned owners and their matching public sample, confining writes to main-checkout dist artifacts.
- * @param {object} options <lang><zh-CN>主仓、来源集合、公开输出根和已校验导航。</zh-CN><en>Main checkout, source set, public output root and validated navigation.</en></lang>
+ * @param {object} options <lang><zh-CN>主仓、来源集合、公开输出根、已校验导航与可选正式消费输入。</zh-CN><en>Main checkout, source set, public output root, validated navigation and optional formal consumer inputs.</en></lang>
  * @returns {object} <lang><zh-CN>已核容量及公开来源记录。</zh-CN><en>Checked capacity and public provenance record.</en></lang>
  * @throws {Error} <lang><zh-CN>来源/锁/输出边界不符，JSDoc失败或产物检查失败。</zh-CN><en>Provenance/lock/output mismatch, JSDoc failure or failed artifact checks.</en></lang>
  */
-export function buildStandaloneJsdocReference({mainRepoRoot, sourcesRoot, outputRoot, navigation}) {
+export function buildStandaloneJsdocReference({mainRepoRoot, sourcesRoot, outputRoot, navigation, formalInputs}) {
+  assert.equal(navigation.documentationVersion.status === 'stable', Boolean(formalInputs), 'Formal standalone reference requires the verified npm cohort.');
   const main = fs.realpathSync(mainRepoRoot);
   const output = path.resolve(outputRoot, 'jsdoc');
   assert(output.startsWith(path.join(main, 'dist')+path.sep) && !fs.existsSync(output), 'Standalone output boundary is invalid or already exists.');
   // <lang><zh-CN>固定主题样本从同一已提交owner读取；模板/插件来自它声明的实际归档安装。</zh-CN><en>Read the fixed sample from the matching committed theme owner, with template/plugin resolved from its declared archive installation.</en></lang>
   const umbrella = path.resolve(sourcesRoot, 'hia-jsdoc');
   const themeSource = path.resolve(sourcesRoot, 'jsdoc-theme-hia');
-  const ownerRequire = createRequire(path.join(umbrella, 'package.json'));
-  ownerRequire('./scripts/prepare-owner-packages.cjs').verifyOwnerLock(umbrella);
-  const owners = JSON.parse(fs.readFileSync(path.join(umbrella, 'owner-sources.json'), 'utf8')).owners;
+  const ownerRequire = formalInputs?.require ?? createRequire(path.join(umbrella, 'package.json'));
+  // <lang lang="zh-CN">正式示例从实际 npm 包解析，预览继续核其已有 owner 归档锁。</lang><lang lang="en">Resolve the formal example from the actual npm packages. Verify the existing owner archive lock in preview.</lang>
+  let owners;
+  if (formalInputs) {
+    owners = ['@mandolin/jsdoc-plugin-hia-sys', '@mandolin/jsdoc-theme-hia'].map(name => formalInputs.packages.get(name));
+  } else {
+    ownerRequire('./scripts/prepare-owner-packages.cjs').verifyOwnerLock(umbrella);
+    owners = JSON.parse(fs.readFileSync(path.join(umbrella, 'owner-sources.json'), 'utf8')).owners;
+  }
   const theme = owners.find(owner => owner.name === '@mandolin/jsdoc-theme-hia');
   const themeHead = execFileSync('git', ['-C', themeSource, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
   assert(theme?.commit === themeHead, 'Standalone source sample and pinned theme revision differ.');
@@ -120,9 +127,16 @@ export function buildStandaloneJsdocReference({mainRepoRoot, sourcesRoot, output
   assert(committed.equals(fs.readFileSync(source)), 'Standalone source sample has uncommitted changes.');
   const template = path.dirname(ownerRequire.resolve('@mandolin/jsdoc-theme-hia/package.json'));
   const plugin = ownerRequire.resolve('@mandolin/jsdoc-plugin-hia-sys');
-  // <lang><zh-CN>共享peer仅从当前已编译主仓解析，解析路径只作用于本次子进程。</zh-CN><en>Resolve the shared peer only from the compiled main checkout, scoping module search to this child process.</en></lang>
-  const rendererRequire = createRequire(path.join(main, 'apps/cli/package.json'));
-  assert(fs.realpathSync(rendererRequire.resolve('@hia-doc/renderer-html/site-chrome')) === fs.realpathSync(path.join(main, 'packages/renderer-html/dist/site-chrome.js')), 'Standalone renderer peer does not belong to this build.');
+  // <lang lang="zh-CN">正式与预览各使用对应的共享渲染器，禁止模块解析落到另一份安装。</lang><lang lang="en">Use the renderer for the selected cohort and reject resolution from another installation.</lang>
+  const rendererName = '@hia-doc/renderer-html';
+  const modules = formalInputs ? path.join(formalInputs.consumer, 'node_modules') : path.join(main, 'apps/cli/node_modules');
+  const rendererRequire = formalInputs?.require ?? createRequire(path.join(main, 'apps/cli/package.json'));
+  const rendererPath = formalInputs ? path.join(modules, rendererName) : path.join(main, 'packages/renderer-html');
+  assert.equal(fs.realpathSync(rendererRequire.resolve(rendererName+'/site-chrome')), fs.realpathSync(path.join(rendererPath, 'dist/site-chrome.js')), 'Standalone renderer peer does not belong to this build.');
+  if (formalInputs) {
+    assert.equal(fs.realpathSync(template), fs.realpathSync(path.join(modules, '@mandolin/jsdoc-theme-hia')));
+    assert(fs.realpathSync(plugin).startsWith(fs.realpathSync(path.join(modules, '@mandolin/jsdoc-plugin-hia-sys'))+path.sep), 'Standalone plugin does not belong to the published cohort.');
+  }
   const sourceUrl = `https://github.com/mandolin/jsdoc-theme-hia/blob/${themeHead}`;
   const config = {plugins:[plugin], source:{include:[source]}, opts:{template, destination:output, recurse:true, hia:{
     mode:'standalone', uiLocale:'zh-CN', siteNavigation:createStandaloneSiteNavigation(navigation),
@@ -138,7 +152,7 @@ export function buildStandaloneJsdocReference({mainRepoRoot, sourcesRoot, output
   fs.writeFileSync(configPath, JSON.stringify(config));
   try {
     execFileSync(process.execPath, [ownerRequire.resolve('jsdoc/jsdoc.js'), '-c', configPath], {
-      cwd:main, stdio:'inherit', env:{...process.env, NODE_PATH:path.join(main, 'apps/cli/node_modules')}
+      cwd:main, stdio:'inherit', env:{...process.env, NODE_PATH:modules}
     });
   } finally {
     // <lang><zh-CN>调用配置包含本机绝对路径，成功和失败后都移除，不能进入公开文本扫描或发布目录。</zh-CN><en>The invocation config contains local absolute paths and is removed after success or failure, before public-text scanning or publication.</en></lang>
@@ -147,7 +161,7 @@ export function buildStandaloneJsdocReference({mainRepoRoot, sourcesRoot, output
   const result = checkStandaloneJsdocReference(output);
   const publication = {purpose:'Standalone JSDoc theme example', source:{repository:'mandolin/jsdoc-theme-hia', commit:themeHead, path:sourcePath, sha256:createHash('sha256').update(committed).digest('hex')},
     owners:owners.map(owner => ({name:owner.name, version:owner.version, commit:owner.commit, integrity:owner.integrity})),
-    renderer:{repository:'mandolin/HIA-Documentation', commit:execFileSync('git', ['-C', main, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim()},
+    renderer:{repository:'mandolin/HIA-Documentation', commit:formalInputs?.packages.get(rendererName).commit ?? execFileSync('git', ['-C', main, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim()},
     localePages:{'zh-CN':'index.zh-CN.html', en:'index.en.html'}, coverage:'The existing theme module/class example; package API references are published separately.', generatedPayload:result};
   fs.writeFileSync(path.join(output, 'publication.json'), JSON.stringify(publication, null, 2)+'\n');
   return publication;

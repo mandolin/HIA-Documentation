@@ -1,0 +1,260 @@
+[
+  {
+    "package": "@hia-doc/browser-panel",
+    "source": "main-repo",
+    "path": "packages/browser-panel",
+    "tree": "44abb3326183a9a3928986452df5cf8bf96cb769"
+  },
+  {
+    "package": "@hia-doc/cem-adapter",
+    "source": "hia-htmdoc",
+    "path": "packages/cem-adapter",
+    "tree": "f438678541439fd305d8e33940f9cb4973c46764"
+  },
+  {
+    "package": "@hia-doc/cli",
+    "source": "main-repo",
+    "path": "apps/cli",
+    "tree": "5fc33b1cb9345bf7ae06b0a940dfa04d36000586"
+  },
+  {
+    "package": "@hia-doc/config",
+    "source": "main-repo",
+    "path": "packages/config",
+    "tree": "e6923f130fbbb80abfeeb0d44cf64f64e3f034a0"
+  },
+  {
+    "package": "@hia-doc/core",
+    "source": "main-repo",
+    "path": "packages/core",
+    "tree": "753dfd84b84ce4f99c93eb71978c43f60c5483f0"
+  },
+  {
+    "package": "@hia-doc/css-doc-adapter",
+    "source": "hia-cssdoc",
+    "path": "packages/css-doc-adapter",
+    "tree": "efaf42fda2e0aa0f51c3ad77f1d1c43db659475a"
+  },
+  {
+    "package": "@hia-doc/css-doc-extractor",
+    "source": "hia-cssdoc",
+    "path": "packages/css-doc-extractor",
+    "tree": "703c6880516e9f9d14b422659303c555a3982d2a"
+  },
+  {
+    "package": "@hia-doc/css-doc-source-map",
+    "source": "hia-cssdoc",
+    "path": "packages/css-doc-source-map",
+    "tree": "f495e56c305bcd98527b2b295975d873775ba99a"
+  },
+  {
+    "package": "@hia-doc/css-parser",
+    "source": "hia-cssdoc",
+    "path": "packages/css-parser",
+    "tree": "383306b753d29632652f0a3922bb593f0c564fa5"
+  },
+  {
+    "package": "@hia-doc/cssdoc-producer",
+    "source": "hia-cssdoc",
+    "path": "packages/cssdoc-producer",
+    "tree": "bd9f8e63ad499747ce331a7b7b154b39f9602e43"
+  },
+  {
+    "package": "@hia-doc/cssdoc-runner",
+    "source": "hia-cssdoc",
+    "path": "packages/cssdoc-runner",
+    "tree": "346f3485230f9287ede6620b8f5c225d12258581"
+  },
+  {
+    "package": "@hia-doc/cssdoc-spec",
+    "source": "hia-cssdoc",
+    "path": "packages/cssdoc-spec",
+    "tree": "3ae22b0cf7394db3f088abc933ba22b587907aad"
+  },
+  {
+    "package": "@hia-doc/design-token-bridge",
+    "source": "hia-cssdoc",
+    "path": "packages/design-token-bridge",
+    "tree": "a37b0659ee445a76791f4f561fe1b6850802d467"
+  },
+  {
+    "package": "@hia-doc/dotnet-source-extractor",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnet-source-extractor",
+    "tree": "c657d97689b65fe6ea9d7ef656bc8125a4c89ba4"
+  },
+  {
+    "package": "@hia-doc/dotnet-xml-doc-extractor",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnet-xml-doc-extractor",
+    "tree": "e53e216837713a3598742bf2539f39c8373d291b"
+  },
+  {
+    "package": "@hia-doc/dotnetdoc-adapter",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnetdoc-adapter",
+    "tree": "f2b7ef24577fda6c095eca08d299e805dc67ea73"
+  },
+  {
+    "package": "@hia-doc/dotnetdoc-producer",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnetdoc-producer",
+    "tree": "47ec44f159853d0c676450b402368a50c622413b"
+  },
+  {
+    "package": "@hia-doc/dotnetdoc-runner",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnetdoc-runner",
+    "tree": "9e97fdd9e17327deae4a9e2a247c34c9dfad6da7"
+  },
+  {
+    "package": "@hia-doc/dotnetdoc-spec",
+    "source": "hia-dotnetdoc",
+    "path": "packages/dotnetdoc-spec",
+    "tree": "1b533e30b9e1a86e3ca7d1cc6c69072cdd9eadf6"
+  },
+  {
+    "package": "@hia-doc/htmdoc-producer",
+    "source": "hia-htmdoc",
+    "path": "packages/htmdoc-producer",
+    "tree": "897a1d9090bd7b55fe74d34267a4833f1a459c10"
+  },
+  {
+    "package": "@hia-doc/htmdoc-runner",
+    "source": "hia-htmdoc",
+    "path": "packages/htmdoc-runner",
+    "tree": "6b816a816b03d73fc426847865d593f3e79aa05a"
+  },
+  {
+    "package": "@hia-doc/htmdoc-spec",
+    "source": "hia-htmdoc",
+    "path": "packages/htmdoc-spec",
+    "tree": "494427eb5a13fe847fb2056fdb28a4118be959e9"
+  },
+  {
+    "package": "@hia-doc/html-doc-adapter",
+    "source": "hia-htmdoc",
+    "path": "packages/html-doc-adapter",
+    "tree": "5a6ee87e555aaf0cc11f00933df35ddf3959cad8"
+  },
+  {
+    "package": "@hia-doc/html-doc-extractor",
+    "source": "hia-htmdoc",
+    "path": "packages/html-doc-extractor",
+    "tree": "6b92a366a2ed68244ec049e5360a89e09f7e6e52"
+  },
+  {
+    "package": "@hia-doc/html-doc-source-map",
+    "source": "hia-htmdoc",
+    "path": "packages/html-doc-source-map",
+    "tree": "b6e6ec0fb1d3860584afdc9c79650fafbc3ce714"
+  },
+  {
+    "package": "@hia-doc/html-parser",
+    "source": "hia-htmdoc",
+    "path": "packages/html-parser",
+    "tree": "edb8b3c96be9b67c404a81c254578323d4f370bc"
+  },
+  {
+    "package": "@hia-doc/jsdoc-doc-source-map",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-doc-source-map",
+    "tree": "3aef38dd403c9e5c85ec2225aa7d208910f4c9f7"
+  },
+  {
+    "package": "@hia-doc/jsdoc-extra-plugin-registry",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-extra-plugin-registry",
+    "tree": "5c3c770ad79110471a54fa698ebff59516da4c16"
+  },
+  {
+    "package": "@hia-doc/jsdoc-plugin-hia-bridge",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-plugin-hia-bridge",
+    "tree": "4f43cbc0f7a5031263e5fafbf9fd59d5cf24e807"
+  },
+  {
+    "package": "@hia-doc/jsdoc-preset",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-preset",
+    "tree": "46f05f6cb88bb463dac1ae726070d5d1e1fe23d5"
+  },
+  {
+    "package": "@hia-doc/jsdoc-producer",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-producer",
+    "tree": "2e50b4f636a175af1db85dcbeecdd3a2c91a3748"
+  },
+  {
+    "package": "@hia-doc/jsdoc-runner",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-runner",
+    "tree": "f544200efed742a1214f12972f9c23f2a6b9b27d"
+  },
+  {
+    "package": "@hia-doc/jsdoc-spec",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-spec",
+    "tree": "3488cf4b0a66141cf0a9052aa59ea3de2dbe4e79"
+  },
+  {
+    "package": "@hia-doc/jsdoc-theme-bridge",
+    "source": "hia-jsdoc",
+    "path": "packages/jsdoc-theme-bridge",
+    "tree": "cd886b469ee2b7beea5637c1cb1f859757275477"
+  },
+  {
+    "package": "@hia-doc/jsondoc",
+    "source": "main-repo",
+    "path": "packages/jsondoc",
+    "tree": "002bb96f2f3da061bfefec7ca9ee61f00d4aa15c"
+  },
+  {
+    "package": "@hia-doc/parser-jsdoc",
+    "source": "main-repo",
+    "path": "packages/parser-jsdoc",
+    "tree": "e47870c0e7ad755ac7c16638db62fe1df6b746b0"
+  },
+  {
+    "package": "@hia-doc/plugin-sdk",
+    "source": "main-repo",
+    "path": "packages/plugin-sdk",
+    "tree": "757bb75414fabca1a1be4703d35e0d58530bd9f9"
+  },
+  {
+    "package": "@hia-doc/profile",
+    "source": "main-repo",
+    "path": "packages/profile",
+    "tree": "43d96daba956c1548fb00594b09d3970e5e3af83"
+  },
+  {
+    "package": "@hia-doc/profiles",
+    "source": "main-repo",
+    "path": "packages/profiles",
+    "tree": "83fdb94e1814a8564bd8322cf4571ec9c76d65ea"
+  },
+  {
+    "package": "@hia-doc/renderer-html",
+    "source": "main-repo",
+    "path": "packages/renderer-html",
+    "tree": "5b38f07fcd8143da78417a0e6b1cb29557191201"
+  },
+  {
+    "package": "@hia-doc/schemas",
+    "source": "main-repo",
+    "path": "packages/schemas",
+    "tree": "afcd74fd65c5a2aa6e6f843275d5d54b5c6626f1"
+  },
+  {
+    "package": "@hia-doc/source-linkage",
+    "source": "main-repo",
+    "path": "packages/source-linkage",
+    "tree": "b0dd3ea62fccd7055cc8376cfd939289f0302840"
+  },
+  {
+    "package": "@hia-doc/theme-default",
+    "source": "main-repo",
+    "path": "packages/theme-default",
+    "tree": "6e16f82aa7553aef52b65f449d0c6f8659013122"
+  }
+]

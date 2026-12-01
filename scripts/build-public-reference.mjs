@@ -12,6 +12,7 @@ import { assertPublicText } from "./check-official-web.mjs";
 import {preparePublicReferencePackageApis} from "./public-reference-packages.mjs";
 import {preparePublicReferenceResources,checkPublicReferenceResources} from "./public-reference-resources.mjs";
 import {buildStandaloneJsdocReference} from "./standalone-reference.mjs";
+import {readFormalReferenceInputs} from "./formal-reference-inputs.mjs";
 
 const mainRepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const definitionPath = path.join(mainRepoRoot, "reference", "public-reference-build.definition.json");
@@ -55,6 +56,10 @@ async function main() {
   const siteNavigation = await preparePublicReferenceSiteNavigation(options.siteNavigation);
 
   const sourceRoots = resolveSourceRoots(definition, resolvedMainRepoRoot, sourcesRoot);
+  // <lang lang="zh-CN">正式版本先核发布锁和源码树。预览沿用所选来源。</lang><lang lang="en">Validate the release lock and source trees for stable output. Preview continues with the selected sources.</lang>
+  const formalInputs = siteNavigation.documentationVersion.status === "stable"
+    ? readFormalReferenceInputs(resolvedMainRepoRoot, definition, sourceRoots, siteNavigation.documentationVersion.version)
+    : undefined;
   // <lang><zh-CN>只编译本构建owner内的固定公开样本；首次还原/编译写bin和obj，失败时保留上一份参考输出。</zh-CN><en>Compile only the owning repository's fixed public sample; restore/build writes bin and obj, preserving the previous reference output on failure.</en></lang>
   const sampleBuild = spawnSync("dotnet", ["build", "reference/samples/dotnet/HiaDocumentationSample.csproj", "--configuration", "Release", "--nologo"], {
     cwd: resolvedMainRepoRoot,
@@ -103,7 +108,7 @@ async function main() {
     });
 
     // <lang><zh-CN>同一正常构建产出独立主题示例，使用已锁owner与正式共享入口；随后由Pages按原生目录发布。</zh-CN><en>The same normal build produces the standalone theme example using pinned owners and the formal shared entry, published as its native directory by Pages.</en></lang>
-    buildStandaloneJsdocReference({mainRepoRoot:resolvedMainRepoRoot, sourcesRoot, outputRoot, navigation:siteNavigation});
+    buildStandaloneJsdocReference({mainRepoRoot:resolvedMainRepoRoot, sourcesRoot, outputRoot, navigation:siteNavigation, formalInputs});
 
     const report = {
       contract: "hia-public-reference-build",
