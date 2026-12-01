@@ -35,6 +35,7 @@ import {
 import {
   createBasicFixtureDocument,
   createHiaDiagnostic,
+  HIA_CORE_CONTRACT_VERSION,
   HIA_TEXT_I18N_MODEL,
   HIA_TEXT_I18N_MODEL_VERSION,
   validateDocumentationSourceCommentProjection,
@@ -2522,6 +2523,54 @@ function readHiaSymbolSourceCommentProjection(
   return structuredClone(projection);
 }
 
+/**
+ * @lang zh-CN 修正历史 0.2.0 行内片段以空字符串表示可选标识缺省的写法，保留正文、原片段和其它值供核心验证。
+ * @lang en Normalizes empty optional identifiers in historical 0.2.0 inline segments, retaining prose, original segment text, and other values for core validation.
+ */
+function normalizeLegacyExtractionI18n(value: unknown): unknown {
+  if (!isRecord(value) || value.modelVersion !== "0.2.0" || !isRecord(value.fields)) return value;
+
+  const fields = Object.entries(value.fields).map(([fieldPath, field]) => {
+    if (!isRecord(field) || !Array.isArray(field.segments)) return [fieldPath, field];
+    // <lang><zh-CN>只处理准确的旧缺省哨兵，保留无效类型与其它形状由核心验证拒绝。</zh-CN><en>Only normalize the exact historical absence sentinel; leave malformed types and other shapes to core validation.</en></lang>
+    const segments = field.segments.map((segment: unknown) => {
+      if (!isRecord(segment) || segment.kind !== "lang-inline") return segment;
+      if (segment.key !== "" && segment.path !== "") return segment;
+      const normalized = { ...segment };
+      if (normalized.key === "") delete normalized.key;
+      if (normalized.path === "") delete normalized.path;
+      return normalized;
+    });
+    return [fieldPath, { ...field, segments }];
+  });
+  return { ...value, fields: Object.fromEntries(fields) };
+}
+
+/**
+ * @lang zh-CN 用核心文档验证器读取可选字段模型。模型有效时保留已解析内容与回退规则，缺失或无效时调用方仍使用原摘要。
+ * @lang en Reads optional field localization through the core document validator. Valid models retain resolved text and fallback rules; absent or invalid models leave callers on the original summary.
+ */
+function readExtractionSymbolI18n(value: unknown): HiaSymbol["i18n"] {
+  if (value === undefined) return undefined;
+
+  // <lang><zh-CN>用最小文档验证核心字段形状，且不从包装文档推断提取工件的语言。</zh-CN><en>Use a minimal document to validate core field shape, without inferring extraction languages from the wrapper.</en></lang>
+  const i18n = normalizeLegacyExtractionI18n(value);
+  const validation = validateHiaDocumentDetailed({
+    schemaVersion: HIA_CORE_CONTRACT_VERSION,
+    id: "extraction",
+    title: "Extraction",
+    defaultLocale: "en",
+    locales: ["en"],
+    nodes: [],
+    symbols: [{ id: "entry", name: "Entry", kind: "symbol", i18n }]
+  });
+  return validation.valid ? i18n as HiaSymbol["i18n"] : undefined;
+}
+
+/**
+ * @lang zh-CN 将原始 HTML/CSS 提取符号投影为项目条目，保留可验证的已声明本地化。
+ * @lang en Projects raw HTML/CSS extraction symbols into project entries with independently validated declared localization.
+ */
 function extractionArtifactToProjectEntries(artifact: unknown, input: ProjectManifestInput): RenderProjectEntry[] {
   if (!isRecord(artifact) || !Array.isArray(artifact.symbols)) {
     return [];
@@ -2538,6 +2587,8 @@ function extractionArtifactToProjectEntries(artifact: unknown, input: ProjectMan
       const profile = input.profile ?? profileFromArtifact(artifact);
 
       const summary = stringValue(symbol.summary);
+      // <lang><zh-CN>传递有效的字段级模型，搜索与静态阅读共享其已声明语言。</zh-CN><en>Carry valid field localization so search and static reading share its declared languages.</en></lang>
+      const i18n = readExtractionSymbolI18n(symbol.i18n);
       const sourceRange = isRecord(symbolSource.range) ? normalizeProjectRange(symbolSource.range) : undefined;
       const sourceLanguage = stringValue(symbolSource.language);
       const sourceRangeSource = stringValue(symbolSource.rangeSource);
@@ -2554,6 +2605,7 @@ function extractionArtifactToProjectEntries(artifact: unknown, input: ProjectMan
         ...(symbolId ? { symbolId } : {}),
         view: resolveProjectEntryView(kind, input.kind, input.domain),
         ...(summary ? { summary } : {}),
+        ...(i18n ? { i18n } : {}),
         ...(profile ? { profile } : {}),
         input: {
           kind: input.kind ?? "extraction",

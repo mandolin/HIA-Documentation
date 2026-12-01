@@ -134,6 +134,10 @@ Diagnostics use the shared `HiaDiagnostic` shape. The CLI still prints compact `
 
 `--input`, `--jsdoc-integration` and `--project-manifest` are mutually exclusive. Use `--input` for already-normalized core documents, `--jsdoc-integration` for JSON produced by `@mandolin/jsdoc-plugin-hia-sys`, and `--project-manifest` for a multi-artifact project aggregation manifest. Project manifests can list existing `documentation-producer-result` files when a producer such as DotNetDoc has already emitted artifacts and the CLI only needs to render a unified project page.
 
+在项目清单中直接使用 `htmdoc-extraction` 或 `cssdoc-extraction` 输入时，条目及检索会读取工件中已解析的语言字段。使用 `--locale` 选择初始正文语言。没有可用语言字段时，条目仍显示工件的原摘要。
+
+Project manifests with direct `htmdoc-extraction` or `cssdoc-extraction` inputs use the artifact's resolved locale fields for entries and search. Use `--locale` to select the initial prose language. Entries with no usable locale model still display the artifact's original summary.
+
 In the local workspace, run it through the root script after building:
 
 ```bash

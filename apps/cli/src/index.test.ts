@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -183,6 +183,106 @@ describe("@hia-doc/cli", () => {
         unresolvedEntryCount: 0
       });
     } finally {
+      await rm(root, { force: true, recursive: true });
+    }
+  });
+
+  /**
+   * @lang zh-CN 从正常清单构建入口核对原始 HTML/CSS 的双语正文、检索及旧摘要回退。
+   * @lang en Checks bilingual raw HTML/CSS prose, search and legacy summary fallback through the normal manifest build.
+   */
+  it.each([
+    ["htmdoc-extraction", "0.1.0-draft", "html-component"],
+    ["cssdoc-extraction", "1.0.0", "css-component-style"]
+  ])("preserves declared localization from raw %s", async (inputKind, contractVersion, kind) => {
+    const root = await mkdtemp(path.join(await realpath(os.tmpdir()), "hia-cli-extraction-i18n-"));
+    const artifactPath = "extraction.json";
+    const manifestPath = path.join(root, "site.json");
+    /** @lang zh-CN 字段使用提取器与核心模型共有的已解析正文，不依赖注释解析器。
+     * @lang en Uses resolved prose shared by extractors and the core model, without a comment parser.
+     */
+    const field = (fieldPath: string, en: string, zh: string) => ({
+      fieldPath,
+      kind: "description",
+      defaultLocale: "en",
+      defaultText: en,
+      localizedText: { en, "zh-CN": zh }
+    });
+    const i18n = {
+      enabled: true,
+      model: "hia-text-i18n",
+      modelVersion: "0.2.0",
+      defaultLocale: "en",
+      locales: ["en", "zh-CN"],
+      fields: {
+        description: field("description", "English description.", "简体中文说明。"),
+        remarks: {
+          ...field("remarks", "English remarks.", "简体中文备注。"),
+          // <lang><zh-CN>历史 Pug 工件用空字符串表示行内片段没有标识或路径。</zh-CN><en>Historical Pug artifacts use empty strings for absent inline segment key and path.</en></lang>
+          segments: [{
+            kind: "lang-inline",
+            id: "remarks.0",
+            fieldPath: "remarks",
+            raw: "<l><en>English remarks.</en><zh-CN>简体中文备注。</zh-CN></l>",
+            localized: { en: "English remarks.", "zh-CN": "简体中文备注。" },
+            ...(inputKind === "htmdoc-extraction" ? { key: "", path: "" } : {})
+          }]
+        }
+      }
+    };
+
+    try {
+      // <lang><zh-CN>相同产物包含有效、无语言模型和无效语言模型三种符号，防止坏字段影响兄弟条目。</zh-CN><en>Use valid, absent and malformed localization in one artifact to guard sibling entries against malformed fields.</en></lang>
+      await writeFile(path.join(root, artifactPath), JSON.stringify({
+        contract: "hia-" + inputKind,
+        contractVersion,
+        id: "extraction:localized",
+        source: { path: "components/card.txt" },
+        symbols: [
+          { id: "card", name: "Card", kind, summary: "English description.", i18n },
+          { id: "legacy", name: "Legacy", kind, summary: "Legacy plain summary." },
+          {
+            id: "invalid", name: "Invalid", kind, summary: "Malformed localization fallback.",
+            i18n: { ...i18n, fields: { description: field("wrong-path", "Malformed field.", "不应出现的错误字段。") } }
+          }
+        ]
+      }), "utf8");
+      await writeFile(manifestPath, JSON.stringify({
+        schemaVersion: "0.1.0-draft",
+        project: { id: "project:localized", name: "Localized fixtures" },
+        inputs: [{ kind: inputKind, path: artifactPath }]
+      }), "utf8");
+
+      for (const [locale, description, remarks] of [
+        ["zh-CN", "简体中文说明。", "简体中文备注。"],
+        ["en", "English description.", "English remarks."]
+      ]) {
+        const outDir = path.join(root, locale);
+        const messages: string[] = [];
+        const exitCode = await runCli([
+          "docs", "build", "--project-manifest", manifestPath, "--out", outDir, "--locale", locale
+        ], createTestIo(messages));
+
+        expect(exitCode, messages.join("\n")).toBe(0);
+        const html = await readGeneratedEntryHtml(outDir);
+        // <lang><zh-CN>静态条目就带可见、语义正确的语言正文，禁脚本也能直接读。</zh-CN><en>Static entries carry visible, correctly tagged prose to support reading with scripts disabled.</en></lang>
+        expect(html).toContain('data-hia-locale="' + locale + '" lang="' + locale + '">' + description);
+        expect(html).toContain('data-hia-locale="' + locale + '" lang="' + locale + '">' + remarks);
+        expect(html).toContain("Legacy plain summary.");
+        expect(html).toContain("Malformed localization fallback.");
+        expect(html).not.toContain("不应出现的错误字段。");
+
+        const searchIndex = JSON.parse(await readFile(path.join(outDir, "search/index.json"), "utf8")) as {
+          entries: Array<{ name: string; searchText: string }>;
+        };
+        const cardSearch = searchIndex.entries.find((entry) => entry.name === "Card")?.searchText;
+        expect(cardSearch).toContain(description.toLowerCase());
+        expect(cardSearch).toContain(remarks.toLowerCase());
+        expect(searchIndex.entries.find((entry) => entry.name === "Invalid")?.searchText).not.toContain("不应出现的错误字段。");
+      }
+    } finally {
+      // <lang><zh-CN>验证解析后的目录是本用例的临时根，再递归清理。</zh-CN><en>Check the resolved path is this case's temporary root before recursive cleanup.</en></lang>
+      expect(await realpath(root)).toBe(root);
       await rm(root, { force: true, recursive: true });
     }
   });
