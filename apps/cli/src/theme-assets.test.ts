@@ -20,7 +20,6 @@ describe("explicit shared theme asset command", () => {
     expect(await readFile(path.join(output, "index.html"), "utf8")).toContain(`data-hia-skin="${skin ?? "portal.graphite"}"`);
   });
 
-  // <lang><zh-CN>覆盖 15 次完整构建和其嵌套链接，单项预留运行器磁盘争用时间。</zh-CN><en>Allow this test to cover 15 complete builds and their nested links under runner disk contention.</en></lang>
   it("builds fifteen independent halves against one shared pair with valid nested links", async () => {
     // <lang><zh-CN>唯一资源根与半边输出均位于测试拥有的新临时目录，业务仓不参与。</zh-CN><en>The sole asset root and all half-site outputs live in a new test-owned temporary directory, without business repositories.</en></lang>
     const root = await mkdtemp(path.join(os.tmpdir(), "hia-fifteen-halves-"));
@@ -52,7 +51,7 @@ describe("explicit shared theme asset command", () => {
       }
     }
     expect(links).toBeGreaterThan(30);
-  }, 30_000);
+  });
 
   it("writes one branded CSS/JS pair under the explicit publication root", async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "hia-theme-owner-"));

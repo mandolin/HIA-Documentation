@@ -15,6 +15,8 @@ export default defineConfig({
   },
   test: {
     include: ["packages/**/*.test.ts", "apps/**/*.test.ts", "tests/**/*.test.ts"],
+    // <lang><zh-CN>Windows 托管测试要完整渲染 15 个独立输出，磁盘争用时可超过默认 5 秒。</zh-CN><en>The Windows hosted suite renders 15 independent outputs in one test; disk contention can exceed the default five seconds.</en></lang>
+    testTimeout: process.env.CI && process.platform === "win32" ? 15_000 : undefined,
     passWithNoTests: false
   }
 });
