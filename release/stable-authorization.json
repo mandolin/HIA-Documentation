@@ -2,7 +2,7 @@
   "format": "hia-npm-stable-authorization@1",
   "custodySha256": "51f163afaf3b1c56650fcc0abc15229599e84310630935d5d410ca018ca51490",
   "publicationApproved": true,
-  "approvedWave": 7,
+  "approvedWave": 8,
   "verified": [
     {
       "name": "@hia-doc/core",
@@ -303,6 +303,13 @@
       "repository": "mandolin/hia-jsdoc",
       "integrity": "sha512-1tmRC3Xr6b/EzHRDNm6t2sOIUunTAlNaoAvx+PSyikxuHLaX23Q6volxx9caCZzInkq9sz2X9k7RoT93AEZeyA==",
       "attestationsSha256": "1f1ede3aa87e60edd726936381001b13f98c985dc6fb38ea3726ae4dd1bf9306",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/jsdoc-runner",
+      "repository": "mandolin/hia-jsdoc",
+      "integrity": "sha512-ZKW9Evv6NtU06ZXIaYC+zkOpgAGrvTnswmyzK9NwfGecTJ73R8uTKwXRtKuo4jNIrCXFUKGko3pB7R36FwHCKQ==",
+      "attestationsSha256": "3905f39926f2016d78911de7bd443c7c813baa42086e0c0b71332d11b89a377d",
       "signaturesAndProvenanceVerified": true
     }
   ]
