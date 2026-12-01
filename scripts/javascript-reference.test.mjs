@@ -29,7 +29,7 @@ test("unknown packages, resource ownership, duplicate selectors and unsafe route
   }
 });
 
-test("language and actual preview version target the current partition independently of the code gateway", () => {
+test("language and actual stable version target the current partition independently of the code gateway", () => {
   const registry = loadJavaScriptReferenceInputs();
   for (const site of registry.sites) {
     const navigation = createJavaScriptReferenceNavigation(registry, site.id);
@@ -38,7 +38,7 @@ test("language and actual preview version target the current partition independe
       assert.equal(navigation.documentationVersion.entries[0].hrefByLocale[locale], navigation.localeTargets[locale]);
       assert.equal(navigation.documentationTabs.find(item => item.id === "code").hrefByLocale[locale], "/HIA-Documentation-API/" + locale + "/");
     }
-    assert.equal(navigation.documentationVersion.status, "preview");
+    assert.equal(navigation.documentationVersion.status, "stable");
   }
   assert.throws(() => createJavaScriptReferenceNavigation(registry, "missing"));
 });

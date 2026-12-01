@@ -33,14 +33,14 @@ test("DotNetDoc registry rejects changed package, resource ownership, duplicate 
   }
 });
 
-test("DotNetDoc locale and preview version targets select the current partition with shared official tabs", () => {
+test("DotNetDoc locale and stable version targets select the current partition with shared official tabs", () => {
   const navigation = createDotNetReferenceNavigation(loadDotNetReferenceInputs(), "dotnet-api");
   for (const locale of ["zh-CN", "en"]) {
     assert.equal(navigation.localeTargets[locale], "/HIA-Documentation-API-DotNetDoc/" + locale + "/");
     assert.equal(navigation.documentationVersion.entries[0].hrefByLocale[locale], navigation.localeTargets[locale]);
     assert.equal(navigation.documentationTabs.find(tab => tab.id === "code").hrefByLocale[locale], "/HIA-Documentation-API/" + locale + "/");
   }
-  assert.equal(navigation.documentationVersion.status, "preview");
+  assert.equal(navigation.documentationVersion.status, "stable");
   assert.throws(() => createDotNetReferenceNavigation(loadDotNetReferenceInputs(), "unknown"));
 });
 

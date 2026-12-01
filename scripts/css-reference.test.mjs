@@ -33,14 +33,14 @@ test("CSS registry rejects changed package, resource ownership, duplicate and un
   }
 });
 
-test("CSS locale and preview version targets select the current partition with shared official tabs", () => {
+test("CSS locale and stable version targets select the current partition with shared official tabs", () => {
   const navigation = createCssReferenceNavigation(loadCssReferenceInputs(), "css-api");
   for (const locale of ["zh-CN", "en"]) {
     assert.equal(navigation.localeTargets[locale], "/HIA-Documentation-API-CSS/" + locale + "/");
     assert.equal(navigation.documentationVersion.entries[0].hrefByLocale[locale], navigation.localeTargets[locale]);
     assert.equal(navigation.documentationTabs.find(tab => tab.id === "code").hrefByLocale[locale], "/HIA-Documentation-API/" + locale + "/");
   }
-  assert.equal(navigation.documentationVersion.status, "preview");
+  assert.equal(navigation.documentationVersion.status, "stable");
   assert.throws(() => createCssReferenceNavigation(loadCssReferenceInputs(), "unknown"));
 });
 
