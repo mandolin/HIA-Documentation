@@ -50,6 +50,27 @@ describe("generated project search", () => {
     await expect(read("navigation/root.json")).resolves.toEqual({ nodes: [] });
   });
 
+  /** @lang zh-CN 延迟正文读取保留无凭据请求，并过滤无效响应的失败详情。 @lang en Lazy entry reads keep credential-free requests and filter response failure detail. */
+  it("fetches lazy entry text with the same public error boundary", async () => {
+    const context = {
+      ensureEagerFragments: async () => null,
+      uiMessage: (_key: string, _values: object, fallback: string) => fallback,
+      fetch: async (target: string, options: RequestInit) => {
+        expect(target).toBe("entries/example.html");
+        expect(options).toEqual({ credentials: "omit" });
+        return new Response("<p>Example</p>");
+      }
+    };
+    const read = runInNewContext(`${emitted("readProjectData")}\n(${emitted("readFragment")})`, context);
+    await expect(read("entries/example.html")).resolves.toBe("<p>Example</p>");
+    context.fetch = async () => {
+      const response = new Response();
+      response.text = async () => { throw new Error("PVT7 body detail"); };
+      return response;
+    };
+    await expect(read("entries/example.html")).rejects.toThrow(/^Documentation data could not be read\.$/u);
+  });
+
   it("rejects an invalid entries collection instead of presenting an empty result", async () => {
     const read = runInNewContext(`(${emitted("ensureSearchIndex")})`, { searchEntries: null, searchIndexPromise: null, config: { search: "search/index.json" }, readJson: async () => ({ entries: {} }) });
     await expect(read()).rejects.toThrow("Search index unavailable.");

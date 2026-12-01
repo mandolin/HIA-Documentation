@@ -610,7 +610,7 @@ describe("@hia-doc/renderer-html", () => {
     expect(indexHtml).toContain("data-hia-skin-control");
     expect(indexHtml).toContain("data-hia-scheme-control");
     expect(indexHtml).toContain('<noscript><p class="hia-noscript-notice"><a href="pages/index.html">');
-    expect(indexHtml).toContain("fetch(path");
+    expect(indexHtml).toContain('loadingStrategy: "lazy"');
     expect(indexHtml).not.toContain("data-hia-project-entry=\"js\"");
     expect(indexHtml).not.toContain("function buildProfileSummary(profile)");
     expect(entryFiles.find((file) => file.contents.includes("buildProfileSummary"))?.contents)
