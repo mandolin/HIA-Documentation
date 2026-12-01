@@ -1,0 +1,34 @@
+# 复核公开 npm 出处响应。 Inspect only anonymous npm provenance responses.
+name: W-P158 Registry readback
+on:
+  push:
+    branches: [review/w-p158-registry-readback]
+    paths: [.github/workflows/w-p158-registry-readback.yml, scripts/w-p158-registry-readback.mjs]
+permissions:
+  contents: read
+jobs:
+  readback:
+    name: Anonymous readback ${{ matrix.probe }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.22.1
+          package-manager-cache: false
+      - name: Read the same frozen package list and npm endpoints
+        run: node scripts/w-p158-registry-readback.mjs
+      - name: Save public registry responses and their digests
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anonymous-readback-${{ matrix.probe }}
+          path: wp158-readback/
+          if-no-files-found: error
+          retention-days: 5
