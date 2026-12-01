@@ -4,7 +4,7 @@
  * @lang en Compare the prerequisite packages' public npm provenance responses with their verified digests.
  */
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const registry = "https://registry.npmjs.org";
@@ -42,6 +42,18 @@ for (const row of frozen.verified) {
     types: JSON.parse(proof.body).attestations.map((item) => item.predicateType),
     headers: Object.fromEntries(["age", "cf-cache-status", "cf-ray", "etag", "last-modified", "content-encoding", "content-type"].map((key) => [key, proof.headers.get(key)])),
   };
+  if (row.name === "@hia-doc/html-doc-adapter" || report.expected !== report.actual) {
+    // <lang lang="zh-CN">以独立请求键读取同一官方资源，记录原始摘要和两种证明。</lang><lang lang="en">Read the same official resource with a separate request key and capture both proof types and the exact digest.</lang>
+    url.searchParams.set("hia-attestation-refresh", randomUUID());
+    const fresh = await read(url.href);
+    report.refreshed = {
+      digest: createHash("sha256").update(fresh.body).digest("hex"),
+      types: JSON.parse(fresh.body).attestations.map((item) => item.predicateType),
+      cache: fresh.headers.get("cf-cache-status"),
+    };
+    assert.deepEqual(new Set(report.refreshed.types), new Set(["https://slsa.dev/provenance/v1", "https://github.com/npm/attestation/tree/main/specs/publish/v0.1"]));
+    assert.equal(report.refreshed.digest, report.expected, row.name);
+  }
   console.log(JSON.stringify(report));
   // <lang lang="zh-CN">只保存有差异的公开响应，供逐字段比较。</lang><lang lang="en">Keep only differing public responses for field-by-field comparison.</lang>
   if (report.expected !== report.actual) {
