@@ -172,8 +172,12 @@ test("project aggregation guidance validates migration and selects unique .NET a
   assert(guide.includes('"module": "node_modules/@hia-doc/htmdoc-producer/src/index.mjs"'));
   assert(!guide.includes('"module": "node_modules/@hia-doc/htmdoc-producer/dist/index.js"'));
   const migration = await readFile(new URL("../docs/project-manifest-migration.md", import.meta.url), "utf8");
-  const pkg = JSON.parse(await readFile(new URL("../packages/config/package.json", import.meta.url), "utf8"));
-  assert(migration.includes(`source candidate \`${pkg.version}\``));
+  // <lang><zh-CN>安装指南的包身份由冻结发行归档决定，开发源码升级后归档身份仍固定。</zh-CN><en>The frozen archive determines the installed package identity even after development sources advance.</en></lang>
+  const release = JSON.parse(await readFile(new URL("../release/stable-publication.json", import.meta.url), "utf8"));
+  const configArchive = release.owners.flatMap(owner => owner.archives).find(archive => archive.name === "@hia-doc/config");
+  assert(configArchive, "Configuration package absent from the published cohort.");
+  assert(migration.includes("published `" + configArchive.name + "@" + release.version + "`"));
+  assert(migration.includes("../release/stable-publication.json"));
   for (const locale of ["zh-CN", "en"]) {
     const article = await readFile(new URL(`../site/src/content/project-language.${locale}.md`, import.meta.url), "utf8");
     assert(article.includes("docs/project-manifest-guide.md#reproduce-compatibility-and-four-domain-aggregation"));

@@ -14,28 +14,29 @@ This document describes package and serializable-contract versioning for the HIA
 
 ## Package Versions
 
-These values describe checked-in manifests and release-plan status, not a live npm registry lookup. A candidate package identity is not a published version or a system release. Contract versions remain independent.
+The [formal 1.0.0 release manifest](../release/stable-publication.json) identifies all 45 published archives. The table lists main and independent JSDoc entries and separately versioned tools. Package and contract versions remain independent.
 
 | Package | Manifest version | Publication / version policy |
 | --- | --- | --- |
 | main-repo root | private 0.0.0 | Workspace marker; not an npm product. |
-| `@hia-doc/core` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.2`. |
-| `@hia-doc/config` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.6`. |
-| `@hia-doc/profile` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.0`. |
-| `@hia-doc/parser-jsdoc` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.0`. |
-| `@hia-doc/plugin-sdk` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.2`. |
-| `@hia-doc/source-linkage` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.1`. |
-| `@hia-doc/theme-default` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.4`. |
-| `@hia-doc/browser-panel` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.0`. |
-| `@hia-doc/profiles` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.0`. |
-| `@hia-doc/renderer-html` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.8`. |
-| `@hia-doc/schemas` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.4`. |
+| `@hia-doc/core` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.2`. |
+| `@hia-doc/config` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.6`. |
+| `@hia-doc/profile` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.0`. |
+| `@hia-doc/parser-jsdoc` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.0`. |
+| `@hia-doc/plugin-sdk` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.2`. |
+| `@hia-doc/source-linkage` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.1`. |
+| `@hia-doc/theme-default` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.4`. |
+| `@hia-doc/browser-panel` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.0`. |
+| `@hia-doc/profiles` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.0`. |
+| `@hia-doc/renderer-html` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.8`. |
+| `@hia-doc/schemas` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.4`. |
+| `@hia-doc/jsondoc` | `1.0.0` | Published with the first system release. |
 | `@hia-doc/lsp` | `0.1.0` | Independent tooling; release-plan status `published` is not a fresh registry query. |
-| `@hia-doc/cli` | `1.0.0` | Unreleased source candidate; prior release-plan identity `0.1.11`. |
-| `@mandolin/jsdoc-plugin-hia-sys` | `1.0.0` | Unreleased independent JSDoc integration source candidate. |
-| `@mandolin/jsdoc-theme-hia` | `1.0.0` | Unreleased independent JSDoc theme source candidate. |
+| `@hia-doc/cli` | `1.0.0` | Published 1.0.0; prior release-plan identity `0.1.11`. |
+| `@mandolin/jsdoc-plugin-hia-sys` | `1.0.0` | Published independent JSDoc integration. |
+| `@mandolin/jsdoc-theme-hia` | `1.0.0` | Published independent JSDoc theme. |
 
-中文：十二个主仓必要包和两个独立JSDoc包为1.0.0源码候选；旧npm身份、独立语言服务器及系统正式发行分别管理。
+中文：正式归档包含十三个主仓必要包及独立 JSDoc 插件和主题。独立语言服务器沿自己的版本，契约按各自身份读取。
 
 Private satellite roots are containers. Child packages have independent versions, and publication must be checked against each owner release manifest. See the [compatibility matrix](compatibility-matrix.md).
 
@@ -43,12 +44,12 @@ Private satellite roots are containers. Child packages have independent versions
 
 | Surface | Version | Stability | Owner |
 | --- | --- | --- | --- |
-| Core document schema | `1.0.0` source candidate; exact legacy `0.2.0` | Source contract candidate | `@hia-doc/core` |
-| Text i18n model | `1.0.0` source candidate; exact legacy `0.2.0` | Source contract candidate | `@hia-doc/core` |
-| Source model | `1.0.0` source candidate; exact legacy `0.2.0` | Source contract candidate | `@hia-doc/core` |
-| Protocol envelope | `1.0.0` source candidate; exact legacy `0.1.0` | Source contract candidate | `@hia-doc/core` |
+| Core document schema | `1.0.0`; exact legacy `0.2.0` | Published contract identity | `@hia-doc/core` |
+| Text i18n model | `1.0.0`; exact legacy `0.2.0` | Published contract identity | `@hia-doc/core` |
+| Source model | `1.0.0`; exact legacy `0.2.0` | Published contract identity | `@hia-doc/core` |
+| Protocol envelope | `1.0.0`; exact legacy `0.1.0` | Published contract identity | `@hia-doc/core` |
 | Config schema | `0.1.0` | Active pre-1.0 contract | `@hia-doc/config` |
-| Documentation profile schema | `1.0.0` | Stable definition candidate; exact legacy `0.1.0-draft` reader support | `@hia-doc/profile` |
+| Documentation profile schema | `1.0.0` | Stable definition; exact legacy `0.1.0-draft` reader support | `@hia-doc/profile` |
 | Official profile catalog | `0.1.0-draft` | Draft | `@hia-doc/profiles` |
 | Official profile set | `0.1.0-draft` | Draft | `@hia-doc/profiles` |
 | Schema distribution catalog | `0.1.0-draft` | Draft | `@hia-doc/schemas` |
@@ -57,20 +58,20 @@ Private satellite roots are containers. Child packages have independent versions
 | JSDoc Integration input | `0.1.0` | Active pre-1.0 contract | `@hia-doc/parser-jsdoc` and `@mandolin/jsdoc-plugin-hia-sys` |
 | JSDoc adapter bridge | `0.1.0` | Active pre-1.0 contract | `@hia-doc/parser-jsdoc` |
 | JSDoc adapter metadata | `0.1.0` | Active pre-1.0 contract | `@hia-doc/parser-jsdoc` |
-| Project docs manifest | `1.0.0` source candidate; exact legacy `0.1.0-draft` | Source contract candidate | `@hia-doc/config` |
-| HTMDoc extraction artifact / profile | `1.0.0`; exact legacy `0.1.0-draft` | Reviewed source candidate with explicit lossless migration | `HIA/hia-htmdoc` |
-| CSSDoc extraction artifact / profile | `1.0.0`; exact legacy `0.1.0-draft` | Reviewed source candidate with explicit lossless migration | `HIA/hia-cssdoc` |
-| JSDoc configuration / umbrella | `1.0.0`; exact legacy `0.1.0-draft` | Reviewed source candidate; Integration/page-map stay fixed `0.1.0` compatibility profiles | `HIA/hia-jsdoc` |
-| .NET configuration / seven domain artifacts | `1.0.0`; exact legacy `0.1.0-draft` | Reviewed source candidate with explicit lossless migration; static-analysis scope unchanged | `HIA/hia-dotnetdoc` |
-| Doc source map | `1.1.0`; exact previous `1.0.0` and legacy `0.1.0-draft` readers | Reviewed source contract candidate; package/host adoption and publication remain separate | `@hia-doc/source-linkage` |
-| Doc source map schema | `1.1.0`; original `1.0.0` and `0.1.0-draft` historical bytes retained | Catalog stable-candidate; unchanged wire/schema identity | `@hia-doc/source-linkage` |
-| Ordinary source map coordinate profile | `0.1.0-draft` | Independent catalog draft; strict per-slot verification remains a release acceptance condition | `@hia-doc/source-linkage` |
-| Generated documentation binding | `0.3.0-draft` source; exact previous `0.2.0-draft` and legacy `0.1.0-draft` readers/schemas | Draft, unreleased source coordination with map `1.1.0` | `@hia-doc/source-linkage` |
-| Documentation presentation profile | `1.0.0` source candidate; exact legacy `0.1.0-draft` | Stable definition candidate | `@hia-doc/core` |
-| Documentation UI locale completeness | `1.0.0` | Stable definition candidate; exact old reader, source-input rebuilding, total result budget 100,000 | `@hia-doc/core` |
+| Project docs manifest | `1.0.0`; exact legacy `0.1.0-draft` | Published contract identity | `@hia-doc/config` |
+| HTMDoc extraction artifact / profile | `1.0.0`; exact legacy `0.1.0-draft` | Published contract with explicit lossless migration | `HIA/hia-htmdoc` |
+| CSSDoc extraction artifact / profile | `1.0.0`; exact legacy `0.1.0-draft` | Published contract with explicit lossless migration | `HIA/hia-cssdoc` |
+| JSDoc configuration / umbrella | `1.0.0`; exact legacy `0.1.0-draft` | Published contract; Integration/page-map stay fixed `0.1.0` compatibility profiles | `HIA/hia-jsdoc` |
+| .NET configuration / seven domain artifacts | `1.0.0`; exact legacy `0.1.0-draft` | Published contract with explicit lossless migration; static-analysis scope unchanged | `HIA/hia-dotnetdoc` |
+| Doc source map | `1.1.0`; exact previous `1.0.0` and legacy `0.1.0-draft` readers | Published contract; host adoption is assessed independently | `@hia-doc/source-linkage` |
+| Doc source map schema | `1.1.0`; original `1.0.0` and `0.1.0-draft` historical bytes retained | Published 1.1.0 schema, with original historical identities preserved | `@hia-doc/source-linkage` |
+| Ordinary source map coordinate profile | `1.0.0`; exact legacy `0.1.0-draft` | Stable independent evidence with strict per-source-slot verification | `@hia-doc/source-linkage` |
+| Generated documentation binding | `0.3.0-draft` source; exact previous `0.2.0-draft` and legacy `0.1.0-draft` readers/schemas | Draft pairing with map `1.1.0` | `@hia-doc/source-linkage` |
+| Documentation presentation profile | `1.0.0`; exact legacy `0.1.0-draft` | Stable definition | `@hia-doc/core` |
+| Documentation UI locale completeness | `1.0.0` | Stable definition; exact old reader, source-input rebuilding, total result budget 100,000 | `@hia-doc/core` |
 | Documentation locale resource | `0.1.0-draft` | Draft | `@hia-doc/core` |
 | Documentation locale-resolution sidecar | `0.1.0-draft` | Draft | `@hia-doc/core` |
-| Documentation producer descriptor/result | `1.0.0` | Stable definition candidate; exact legacy `0.1.0-draft` reader support | `@hia-doc/plugin-sdk` |
+| Documentation producer descriptor/result | `1.0.0` | Stable definition; exact legacy `0.1.0-draft` reader support | `@hia-doc/plugin-sdk` |
 
 ## Change Rules
 
@@ -134,11 +135,10 @@ See `docs/release-gate.md` for exact commands.
 
 Official profile distribution policy is documented in `docs/profile-distribution.md`; schema catalog policy is documented in `docs/schema-distribution.md`. Package versions, catalog versions and individual contract/profile versions remain independent. Publication flags and versions must be read from each package manifest and the release manifest; current registry availability and integrity require release-specific verification.
 
-Producer descriptor/result `1.0.0` definitions are candidates, not proof of a
-published package or formal system release. Their exact legacy reader policy,
-immutable schema identities and migration rules are documented in
-[Documentation Producer API](documentation-producers.md). The catalog's
-`stable-candidate` label preserves that distinction.
+The producer descriptor/result 1.0.0 definitions ship in the required SDK
+package. The catalog retains its established stability label. Exact legacy
+reading, immutable schema identities and migration rules are documented in
+[Documentation Producer API](documentation-producers.md).
 
 Public package release policy is documented in
 [the release plan](public-package-release-plan.md). Source candidates declare

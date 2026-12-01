@@ -40,23 +40,18 @@ its full checks independently of terminal resume.
 
 中文：候选发布、部分恢复、全已发布只读核验是不同路径；只读恢复不取发布凭据、不执行打包/发布，仍做后置消费。
 
-The current source candidate declares Node.js `^22.23.4 || ^24.22.1` across the
-workspace root and fourteen npm packages. This change is unreleased. Existing
-npm contents and engine declarations remain independent; see
-[candidate identity and clean-install guidance](package-candidates.md).
-Published identities remain unavailable for republishing until a new version is
-explicitly assigned and qualified. Current checked-in targets appear below;
-dated publication reports describe their original checkpoints.
+The [formal 1.0.0 release manifest](../release/stable-publication.json) records 45
+published archives from seven repositories, including 13 required main repository
+packages and 32 satellite packages. The independent language server has its own
+version. The required JSON documentation producer, @hia-doc/jsondoc, uses core
+1.0.0, doc-source-map 1.1.0 and producer SDK 1.0.0.
 
-中文：当前源码候选采用已验证22/24补丁下限，十三必要包已设1.0.0候选身份；独立工具与历史发布记录分开，不能重发旧身份。
+Published versions are immutable. A new release needs a separately qualified
+version and its own approval. See the [package and archive guide](package-candidates.md)
+for runtime and local pack checks.
 
-The required first-release scope includes `@hia-doc/jsondoc`, a reusable JSON
-resource documentation producer at target `1.0.0`. The full project scope is
-45 packages, comprising 13 required packages in this repository and 32 satellite
-packages. The standalone LSP remains separately listed in this release plan.
-The JSON producer reuses core 1.0.0, doc-source-map 1.1.0 and producer SDK 1.0.0.
-
-中文补充。JSON生产包纳入同一打包、许可证、安装与CI标准。候选版本身份及范围登记需通过相应发布验收。
+中文：七仓 45 个包已正式发行，含 JSONdoc。语言服务器单独版本化。源码计划、
+正式归档与历史发行记录各有对应清单，新发行须另定版本并完成门禁。
 
 ### Historical Portal tree layout patch — 2026-10-25
 
@@ -110,7 +105,7 @@ The original thirteen-package bootstrap and subsequent Trusted Publisher rehears
 - Registry: `https://registry.npmjs.org/`.
 - Repository: `mandolin/HIA-Documentation`.
 - License: MIT.
-- Current source runtime Node range: `^22.23.4 || ^24.22.1` (unreleased).
+- Current source runtime Node range: `^22.23.4 || ^24.22.1`.
 - First release version: `0.1.0` for every public package.
 - Historical bootstrap patch rehearsal: `@hia-doc/theme-default@0.1.1`.
 - Current package state: public packages with explicit `publishConfig.access: "public"`.
@@ -118,7 +113,7 @@ The original thirteen-package bootstrap and subsequent Trusted Publisher rehears
 
 ## Current checked-in identities
 
-Targets and status below reflect the checked-in release manifest. Twelve necessary packages are unreleased 1.0.0 source candidates; this does not execute or approve publication. Historical package versions above retain their dated scope.
+Targets and status below reflect the checked-in release manifest. The candidate status records source-plan inputs for the 13 required main packages. Consult the formal release manifest for the published archives. Historical package versions above retain their dated scope.
 
 | Order | Package | Kind | Target | Status |
 | --- | --- | --- | --- | --- |

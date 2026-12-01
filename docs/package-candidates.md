@@ -1,21 +1,24 @@
-# Package candidates and runtime support
+# Published packages, development candidates and runtime support
 
-The current checkout declares Node.js **`^22.23.4 || ^24.22.1`** for its private
+The main repository packages in the published 1.0.0 cohort and the current checkout declare Node.js **`^22.23.4 || ^24.22.1`** for its private
 workspace root and all fourteen npm packages. These floors are the tested patches
 on the supported Node.js 22 and 24 lines. CI tests their latest patches on Linux
 and Windows; publishing continues to use Node.js 24. Other major versions and
-earlier patches are outside this candidate's declared support range.
+earlier patches are outside the verified integrated support range. The six .NET packages declare broader 22.x/24.x engine ranges for standalone installs. The integrated release uses the patch floors above.
 
-This is an **unreleased source change**. Existing npm tarballs retain their own
-engine declarations and contents. Package versions and release statuses below
-are checked-in identities, not approval to republish them or a system 1.0.0 release.
+The [formal 1.0.0 release manifest](../release/stable-publication.json) records
+45 published archives from seven repositories with their source commits and digests.
+Install those exact versions for a released build. Historical tarballs keep their
+original engines and contents. Local packs from newer source require their own qualification.
 
-中文：源码候选的主仓根与包含独立语言服务器的14个npm包统一到已实测的Node.js22/24补丁下限；旧npm包不随源码变更。
-包版本、契约版本、系统正式版及发行资格分别管理；通常安装只告警，严格检查须显式启用。
+中文：系统 1.0.0 已发行，七仓 45 份归档以正式清单中的版本和摘要为准。主仓根与包含独立语言服务器的14个npm包在源码上声明相同的 Node.js 22/24 补丁下限。旧归档保留原引擎声明。
 
 ## Checked-in identities
 
-The machine-readable owner is [the release manifest](../release/public-packages.json). The 13 required core packages have completed source-candidate qualification and carry `candidate` status with `1.0.0` targets. The independent language server is separately versioned. Publish preflight, registry/provenance, consumer verification and release approval have their own gates.
+The [source plan](../release/public-packages.json) supplies the table and records
+13 required core packages with 1.0.0 build targets. Its `candidate` values are
+source-plan inputs. The [formal 1.0.0 release manifest](../release/stable-publication.json) records
+the corresponding published archives. The language server is separately versioned.
 
 The previous column records the plan's prior published identity, not a fresh registry query or permission to replace that archive.
 
@@ -36,7 +39,7 @@ The previous column records the plan's prior published identity, not a fresh reg
 | `@hia-doc/lsp` | `0.1.0` | published | Separately versioned tooling |
 | `@hia-doc/cli` | `1.0.0` | candidate | `0.1.11` |
 
-中文：13个必要主仓包的1.0.0是已审源码候选。实际npm身份、系统正式发行及发布资格按对应清单、registry查询和发行验收分别核对。
+中文：表中 candidate 是源码计划字段。核对已发布归档时使用正式清单，核对本地打包时使用源码计划。
 
 ## Reproduce candidate checks
 

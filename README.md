@@ -31,9 +31,9 @@ HIA-Documentation-Sys 的中英产品页面与初始文档入口使用独立静�
 
 ## Contract Baseline
 
-当前 core document schema 为 `1.0.0`，text i18n、source 子模型与 protocol envelope 同为 `1.0.0` 源码候选；精确保留文档/子模型 `0.2.0` 与 envelope `0.1.0` 的旧版读取。config、renderer manifest 和 JSDoc adapter bridge 仍为 `0.1.0`。包版本、工件契约版本和系统正式发行分别管理。
+当前 core document schema 为 `1.0.0`，text i18n、source 子模型与 protocol envelope 均为 `1.0.0`；精确保留文档/子模型 `0.2.0` 与 envelope `0.1.0` 的旧版读取。config、renderer manifest 和 JSDoc adapter bridge 仍为 `0.1.0`。包版本、工件契约版本和系统正式发行分别管理。
 
-13个必要主仓包目前为 `1.0.0` 源码候选，独立语言服务器的源码版本为 `0.1.0`，VS Code开发壳为私有 `0.0.0`。当前源码身份、原发布计划身份及实际归档的核对方法见[候选安装指南](docs/package-candidates.md)。系统正式发行按独立验收管理。
+系统 1.0.0 已发布，七仓共 45 个 npm 包，含 13个必要主仓包。独立语言服务器及私有 VS Code 开发壳单独版本化。见[正式发行清单](release/stable-publication.json)和[版本及归档指南](docs/package-candidates.md)。
 
 开发者入口：
 
@@ -104,7 +104,7 @@ JSDoc 用户侧集成包放在 `../HIA/jsdoc-plugin-hia-sys/`，JSDoc 主题放�
 - `@hia-doc/profiles`: 分发 7 个 official stable/bridge profiles，提供 JSON subpath、catalog 和 defensive-copy API。
 - `@hia-doc/plugin-sdk`: 定义 `documentation-producer@1.0.0` 与结果契约，精确读取旧 `0.1.0-draft`，校验并执行显式加载的单次 producer module；不负责自动发现、进程调度或 watch graph。
 - `@hia-doc/schemas`: 分发 owner-preserving JSON Schema snapshots；不替代各 owner runtime validator。
-- `@hia-doc/source-linkage`: 源码实现 `doc-source-map@1.1.0` 的逐引用范围约定、类别/具体来源与显式迁移，精确兼容 `1.0.0` 和旧 `0.1.0-draft`，导出 Draft 2020-12 schema。普通源码地图的严格坐标核验另有证据与授权要求，不由数值锚点自动保证；源码候选尚未发布。见[范围约定](docs/doc-source-map-range-conventions.md)与[来源和迁移](docs/doc-source-map-provenance.md)。
+- `@hia-doc/source-linkage`: 源码实现 `doc-source-map@1.1.0` 的逐引用范围约定、类别/具体来源与显式迁移，精确兼容 `1.0.0` 和旧 `0.1.0-draft`，导出 Draft 2020-12 schema。普通源码地图的严格坐标核验使用独立的[证据契约](docs/ordinary-source-map-coordinate-profile.md)，需要获准源码与同批地图。见[范围约定](docs/doc-source-map-range-conventions.md)与[来源和迁移](docs/doc-source-map-provenance.md)。
 - `@hia-doc/parser-jsdoc`: 将 `jsdoc-plugin-hia-sys` 的 HIA Integration JSON 转换为 core document，并清理 metadata、diagnostic data 和本机路径。
 - `@hia-doc/lsp`: LSP 服务、diagnostics、resource index、profile-derived completion/hover/capability、authoring location、resource action/preflight、definition 和 folding，只消费 core document 与 normalized profile runtime。
 - `@hia-doc/theme-default`: 默认 CSS/JS 静态主题资产。

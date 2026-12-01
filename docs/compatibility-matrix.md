@@ -4,47 +4,42 @@ This matrix records the current compatibility baseline for the main repository, 
 
 ## Runtime And Tooling
 
-| Surface | Supported / pinned | Status | Verification |
-| --- | --- | --- | --- |
-| Node.js for `main-repo` development / CI | Local `24.22.1`; CI latest `22.x` / `24.x` on Ubuntu 24.04 and Windows Server 2025 | LTS candidate verification matrix | `pnpm run release:gate` in each combination |
-| Current main source candidate engines | `^22.23.4 \|\| ^24.22.1` | Unreleased declaration; existing npm archives retain their own engines | Root, every npm manifest in the release plan and actual archives must agree |
-| pnpm for `main-repo` | `10.34.4` | Pinned | `pnpm install --frozen-lockfile` in CI |
-| Node.js for public JSDoc packages | Current source engines `^22.23.4 \|\| ^24.22.1` | Reviewed source candidates; historical npm engines remain separate | satellite package CI / release gates |
-| VS Code API | `^1.92.0` | Development baseline | `apps/vscode-extension` build and tests |
-| .NET documentation tools | .NET SDK `10.0.403` / runtime `10.0.14`; Node.js 22/24 | Reviewed source toolchain; older project target frameworks remain static inputs | .NET satellite gates and actual four-domain candidate consumers |
+| Surface | Supported / pinned | Verification |
+| --- | --- | --- |
+| 1.0.0 npm packages | Node.js 22.23.4 and later 22.x patches, or 24.22.1 and later 24.x patches | Anonymous clean installs of the same 45 archives on Windows and Ubuntu with Node.js 22.23.4 and 24.22.1 |
+| Development and CI | Node.js 22/24 within the declared ranges; pnpm 10.34.4 in the main repository | Frozen install and release gates on Windows and Ubuntu |
+| .NET documentation tools | .NET 10 and the supported Node.js versions | Static C# / ASP.NET, compiled XML and project metadata tests; older target frameworks can be static inputs |
+| Visual Studio Code API | ^1.92.0 | Separately versioned read-only development host |
 
-These rows identify configuration and verification entry points; they are not results from a current test run. Node.js 18/20 are [end of life](https://nodejs.org/en/about/previous-releases). Legacy engine ranges and pins must not be read as production support recommendations.
+Read the [formal 1.0.0 release manifest](../release/stable-publication.json)
+for versions, source commits and archive digests, and the
+[package and archive guide](package-candidates.md) for local candidate checks.
+Historical npm builds retain their own engine declarations. Publication uses Node.js 24.
 
-The local development pin was researched on 2026-10-23 and aligned with the checked-in candidates on 2026-10-30. Supported release-line
-verification uses the latest 22/24 patches; CI resolves those patches through
-`setup-node`. Windows Server CI does not substitute for a real Windows 11 host
-check. Publication continues to use Node.js 24 and the declared npm baseline.
-
-See [candidate identities](package-candidates.md) for checked-in versions,
-unreleased engine declarations, complete local tarball installation and the
-separate qualification required before assigning new release identities.
-中文：源码候选范围与旧npm归档分开；包版本沿用不表示其源码负载已发布，实际发行需新身份与完整门禁。
+中文摘要：系统 1.0.0 支持上述 Node.js 22/24 补丁范围，正式包在 Windows 与 Ubuntu 四组合实测。
+.NET 工具使用 .NET 10，旧项目框架仍可作为静态输入。Visual Studio Code 的只读开发宿主单独验收。
 
 ## Main Repository Packages
 
-Package versions below come from checked-in manifests, not a fresh registry query. Their publication flags do not prove registry availability or release qualification. Package and contract versions are independent; pre-1.0 and draft surfaces retain their stated limitations.
+This table describes the system 1.0.0 package cohort, with separately versioned IDE tooling shown for context. Contract versions are independent. Pre-1.0 and draft surfaces retain their stated limitations.
 
 | Package | Package version | Contract surfaces | Compatibility status |
 | --- | --- | --- | --- |
-| `@hia-doc/core` | `1.0.0`, MIT; unreleased source candidate | core document / text i18n / source / protocol and UI-locale completeness `1.0.0` candidates; exact legacy document/submodels `0.2.0`, envelope `0.1.0`, UI-locale completeness `0.1.0-draft`; locale-resource/resolution sidecars remain `0.1.0-draft` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/config` | `1.0.0`, MIT; unreleased source candidate | config schema `0.1.0` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/profile` | `1.0.0`, MIT; unreleased source candidate | profile schema `1.0.0` source candidate, exact legacy `0.1.0-draft` reader | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/profiles` | `1.0.0`, MIT; unreleased source candidate | official profile catalog/set `0.1.0-draft` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/plugin-sdk` | `1.0.0`, MIT; unreleased source candidate | documentation producer descriptor/result `1.0.0` candidates; exact `0.1.0-draft` reader support | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/schemas` | `1.0.0`, MIT; unreleased source candidate | schema catalog `0.1.0-draft` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/source-linkage` | `1.0.0`, MIT; unreleased source candidate | map `1.1.0` / binding `0.3.0-draft`, with exact `1.0.0` / `0.2.0-draft` and legacy `0.1.0-draft` pairs retained; coordinate evidence remains an independent draft | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/parser-jsdoc` | `1.0.0`, MIT; unreleased source candidate | JSDoc Integration `0.1.0`, bridge `0.1.0`, metadata `0.1.0` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/theme-default` | `1.0.0`, MIT; unreleased source candidate | default renderer assets | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/renderer-html` | `1.0.0`, MIT; unreleased source candidate | renderer manifest `0.1.0`, project navigation index `0.1.0-draft` | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/cli` | `1.0.0`, MIT; unreleased source candidate | config, core document, JSDoc Integration, project docs manifest `1.0.0` source candidate with exact `0.1.0-draft` legacy reading | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
-| `@hia-doc/lsp` | `0.1.0`, MIT; publishable manifest | resource index, source-linkage request, authoring locations, resource actions, profile capability data | Active IDE/LSP baseline; public release candidate. |
+| `@hia-doc/core` | `1.0.0`, MIT | core document / text i18n / source / protocol and UI-locale completeness `1.0.0`; exact legacy document/submodels `0.2.0`, envelope `0.1.0`, UI-locale completeness `0.1.0-draft`; locale-resource/resolution sidecars remain `0.1.0-draft` | Published 1.0.0 cohort. |
+| `@hia-doc/config` | `1.0.0`, MIT | config schema `0.1.0` | Published 1.0.0 cohort. |
+| `@hia-doc/profile` | `1.0.0`, MIT | profile schema `1.0.0`, exact legacy `0.1.0-draft` reader | Published 1.0.0 cohort. |
+| `@hia-doc/profiles` | `1.0.0`, MIT | official profile catalog/set `0.1.0-draft` | Published 1.0.0 cohort. |
+| `@hia-doc/plugin-sdk` | `1.0.0`, MIT | documentation producer descriptor/result `1.0.0`; exact `0.1.0-draft` reader support | Published 1.0.0 cohort. |
+| `@hia-doc/schemas` | `1.0.0`, MIT | schema catalog `0.1.0-draft` | Published 1.0.0 cohort. |
+| `@hia-doc/source-linkage` | `1.0.0`, MIT | map `1.1.0` / binding `0.3.0-draft`, with exact `1.0.0` / `0.2.0-draft` and legacy `0.1.0-draft` pairs retained; independent coordinate evidence 1.0.0 with exact 0.1.0-draft reading | Published 1.0.0 cohort. |
+| `@hia-doc/parser-jsdoc` | `1.0.0`, MIT | JSDoc Integration `0.1.0`, bridge `0.1.0`, metadata `0.1.0` | Published 1.0.0 cohort. |
+| `@hia-doc/theme-default` | `1.0.0`, MIT | default renderer assets | Published 1.0.0 cohort. |
+| `@hia-doc/renderer-html` | `1.0.0`, MIT | renderer manifest `0.1.0`, project navigation index `0.1.0-draft` | Published 1.0.0 cohort. |
+| `@hia-doc/cli` | `1.0.0`, MIT | config, core document, JSDoc Integration, project docs manifest `1.0.0` with exact `0.1.0-draft` legacy reading | Published 1.0.0 cohort. |
+| `@hia-doc/jsondoc` | `1.0.0`, MIT | JSON resources, document and doc-source-map output | Published 1.0.0 cohort. |
+| `@hia-doc/lsp` | `0.1.0`, MIT; publishable manifest | resource index, source-linkage request, authoring locations, resource actions, profile capability data | Independent IDE/LSP tooling, outside the 45-package cohort. |
 | `@hia-doc/vscode-extension` | private `0.0.0` | LSP client, CLI command pass-through, preview manifest consumption | Development baseline. |
-| `@hia-doc/browser-panel` | `1.0.0`, MIT; unreleased source candidate | Browser panel API | Reviewed source candidate; registry/provenance and formal release acceptance remain separate. |
+| `@hia-doc/browser-panel` | `1.0.0`, MIT | Browser panel API | Published 1.0.0 cohort. |
 
 Profile composition and ownership limits are described in [profile validation](profile-input-validation.md) and [composition](profile-composition.md). Source precision, provenance and complete-bundle migration are described in [range conventions](doc-source-map-range-conventions.md), [map provenance](doc-source-map-provenance.md) and [binding migration](generated-documentation-binding-contract.md). Current package identities do not expand those boundaries.
 
@@ -52,13 +47,13 @@ Profile composition and ownership limits are described in [profile validation](p
 
 | Project | Package / workspace version | Contract surfaces | Compatibility status |
 | --- | --- | --- | --- |
-| `HIA/jsdoc-plugin-hia-sys` | `@mandolin/jsdoc-plugin-hia-sys@1.0.0` | JSDoc Integration `0.1.0` | Publishable package manifest; registry availability is verified per release. |
-| `HIA/jsdoc-theme-hia` | `@mandolin/jsdoc-theme-hia@1.0.0` | JSDoc theme templates/assets | Publishable package manifest; registry availability is verified per release. |
-| `HIA/hia-htmdoc` | private workspace root `1.0.0`; eight child source candidates `1.0.0` | Config/extraction/profile `1.0.0`, exact legacy `0.1.0-draft` readers and explicit migration | Reviewed bounded HTML source candidates; no broader syntax or npm claim. |
-| `HIA/hia-cssdoc` | private workspace root; eight child source candidates `1.0.0` | Config/extraction/profile `1.0.0`, exact legacy `0.1.0-draft` readers and explicit migration | Reviewed bounded CSS/DTCG source candidates; no broader syntax or npm claim. |
+| `HIA/jsdoc-plugin-hia-sys` | `@mandolin/jsdoc-plugin-hia-sys@1.0.0` | JSDoc Integration `0.1.0` | Published 1.0.0 cohort. |
+| `HIA/jsdoc-theme-hia` | `@mandolin/jsdoc-theme-hia@1.0.0` | JSDoc theme templates/assets | Published 1.0.0 cohort. |
+| `HIA/hia-htmdoc` | private workspace root `1.0.0`; eight published child packages `1.0.0` | Config/extraction/profile `1.0.0`, exact legacy `0.1.0-draft` readers and explicit migration | Published 1.0.0 HTML tools with bounded syntax. |
+| `HIA/hia-cssdoc` | private workspace root; eight published child packages `1.0.0` | Config/extraction/profile `1.0.0`, exact legacy `0.1.0-draft` readers and explicit migration | Published 1.0.0 CSS/DTCG tools with bounded syntax. |
 | `HIA/hia-sassdoc` | private workspace `0.0.0` | Sass -> CSSDoc -> doc-source-map bridge outputs | Incubating generated-DSL project. |
-| `HIA/hia-jsdoc` | private workspace root; eight umbrella child source candidates `1.0.0` | Config/umbrella `1.0.0`; Integration/page-map fixed compatibility profile `0.1.0` | Reviewed source candidates plus independently owned plugin/theme; no npm publication claim. |
-| `HIA/hia-dotnetdoc` | private workspace root `1.0.0`; six child source candidates `1.0.0` | Config plus seven domain artifacts `1.0.0`; exact legacy `0.1.0-draft` readers and explicit migration | Node 22/24 and .NET 10 tools; older target frameworks are static input metadata, not runtime support. |
+| `HIA/hia-jsdoc` | private workspace root; eight published umbrella child packages `1.0.0` | Config/umbrella `1.0.0`; Integration/page-map fixed compatibility profile `0.1.0` | Published 1.0.0 tools and independently owned plugin/theme. |
+| `HIA/hia-dotnetdoc` | private workspace root `1.0.0`; six published child packages `1.0.0` | Config plus seven domain artifacts `1.0.0`; exact legacy `0.1.0-draft` readers and explicit migration | Node 22/24 and .NET 10 tools; older target frameworks are static input metadata, not runtime support. |
 | `HIA/hia-pugdoc` | private workspace `0.0.0` | Pug -> HTMDoc/doc-source-map bridge outputs | Incubating generated-DSL project. |
 | `HIA/hia-tsdoc` | private workspace `0.0.0` | TS -> JSDoc/doc-source-map bridge outputs | Incubating generated-DSL project. |
 
@@ -66,19 +61,20 @@ Profile composition and ownership limits are described in [profile validation](p
 
 | Contract | Producer | Consumer | Tracked fixture and verification coverage |
 | --- | --- | --- | --- |
-| Core document `1.0.0` source candidate; `0.2.0` legacy fixture | core helpers, parser adapters, satellite adapters | renderer, CLI, LSP, validators | `fixtures/basic.hia.json`, `fixtures/core-minimal.hia.json` retain old roots; current identity and exact legacy reading are covered by [core document migration](core-document-migration.md). |
-| Text i18n `1.0.0` source candidate; `0.2.0` legacy fixture | core helpers and adapters | renderer, LSP resource index | `fixtures/i18n-resource.hia.json` retains the old submodel; current and legacy rules are in [core document migration](core-document-migration.md). |
-| Source model `1.0.0` source candidate; `0.2.0` legacy fixture | core helpers and adapters | renderer, LSP source navigation | `fixtures/source-reference.hia.json` retains the old submodel; current and legacy rules are in [core document migration](core-document-migration.md). |
+| Core document `1.0.0`; `0.2.0` legacy fixture | core helpers, parser adapters, satellite adapters | renderer, CLI, LSP, validators | `fixtures/basic.hia.json`, `fixtures/core-minimal.hia.json` retain old roots; current identity and exact legacy reading are covered by [core document migration](core-document-migration.md). |
+| Text i18n `1.0.0`; `0.2.0` legacy fixture | core helpers and adapters | renderer, LSP resource index | `fixtures/i18n-resource.hia.json` retains the old submodel; current and legacy rules are in [core document migration](core-document-migration.md). |
+| Source model `1.0.0`; `0.2.0` legacy fixture | core helpers and adapters | renderer, LSP source navigation | `fixtures/source-reference.hia.json` retains the old submodel; current and legacy rules are in [core document migration](core-document-migration.md). |
 | JSDoc Integration `0.1.0` | `jsdoc-plugin-hia-sys` | `@hia-doc/parser-jsdoc`, CLI | `fixtures/jsdoc-integration.*.json` |
-| Documentation profile `1.0.0` candidate and exact legacy `0.1.0-draft` | explicit authors; official JSON remains legacy | profile runtime, LSP capability/completion | mixed-version runtime/type consumers, current/historical schemas and unchanged `packages/profiles/src/profiles/*.json` |
+| Documentation profile `1.0.0` and exact legacy `0.1.0-draft` | explicit authors; official JSON remains legacy | profile runtime, LSP capability/completion | mixed-version runtime/type consumers, current/historical schemas and unchanged `packages/profiles/src/profiles/*.json` |
 | Official profile distribution `0.1.0-draft` | `@hia-doc/profiles` | project manifest authors, LSP/IDE consumers | catalog, package tests and `docs/profile-distribution.md` |
 | Schema distribution `0.1.0-draft` | `@hia-doc/schemas` snapshots | JSON Schema consumers and contract tooling | owner/snapshot equality gate and `docs/schema-distribution.md` |
-| Documentation producer/result `1.0.0` candidates and exact legacy `0.1.0-draft` | `@hia-doc/plugin-sdk`, documentation producers | CLI orchestration, CI and adapter tooling | Current/legacy semantic and type consumers, fixed historical inputs, owner/distribution schemas; [migration guide](documentation-producers.md) |
-| Project docs manifest `1.0.0` source candidate; `0.1.0-draft` legacy fixture | explicit user/fixture manifest | CLI project build | `fixtures/project-mixed.hia-project.json` retains the old root; current and exact legacy identities are in [project manifest migration](project-manifest-migration.md). |
+| Documentation producer/result `1.0.0` and exact legacy `0.1.0-draft` | `@hia-doc/plugin-sdk`, documentation producers | CLI orchestration, CI and adapter tooling | Current/legacy semantic and type consumers, fixed historical inputs, owner/distribution schemas; [migration guide](documentation-producers.md) |
+| Project docs manifest `1.0.0`; `0.1.0-draft` legacy fixture | explicit user/fixture manifest | CLI project build | `fixtures/project-mixed.hia-project.json` retains the old root; current and exact legacy identities are in [project manifest migration](project-manifest-migration.md). |
 | HTMDoc extraction current `1.0.0` / exact legacy `0.1.0-draft` | `hia-htmdoc` / fixtures | CLI project build | Original `fixtures/project-mixed-alert.htmdoc.json` remains legacy; current artifact readers and explicit migrations are owned by the HTML satellite. |
 | CSSDoc extraction current `1.0.0` / exact legacy `0.1.0-draft` | `hia-cssdoc` / fixtures | CLI project build | Original `fixtures/project-mixed-alert.cssdoc.json` remains legacy; current artifact readers and explicit migrations are owned by the CSS satellite. |
-| Doc source map `1.1.0` stable-candidate; `0.1.0-draft` legacy fixture | satellite generators / fixtures | `@hia-doc/source-linkage`, CLI project build, renderer project summary | `fixtures/project-mixed-alert.docmap.json` retains the old root; current and historical distributed schemas are selected by exact identity. Candidate maturity does not imply npm or host adoption. See [range conventions](doc-source-map-range-conventions.md). |
-| Generated documentation binding source `0.3.0-draft` / exact previous `0.2.0-draft` and legacy `0.1.0-draft` | Existing generated-language adapters retain legacy output; current range declarations need producer evidence | `@hia-doc/source-linkage` guarded reader, bidirectional index, safe host projection and complete-bundle migration | Current binding/map `0.3.0-draft`/`1.1.0`, previous `0.2.0-draft`/`1.0.0` and legacy `0.1.0-draft`/`0.1.0-draft` pairs; original historical schema bytes retained; unreleased source, candidate acceptance remains open |
+| Doc source map `1.1.0`; `0.1.0-draft` legacy fixture | satellite generators / fixtures | `@hia-doc/source-linkage`, CLI project build, renderer project summary | `fixtures/project-mixed-alert.docmap.json` retains the old root; current and historical distributed schemas are selected by exact identity. Host adoption is assessed independently. See [range conventions](doc-source-map-range-conventions.md). |
+| Ordinary source map coordinate evidence 1.0.0 / exact legacy 0.1.0-draft | Explicit per-source-slot evidence | Source-linkage strict query | Sass, TypeScript and Vue same-point chains and [migration rules](ordinary-source-map-coordinate-profile.md). |
+| Generated documentation binding source `0.3.0-draft` / exact previous `0.2.0-draft` and legacy `0.1.0-draft` | Existing generated-language adapters retain legacy output; current range declarations need producer evidence | `@hia-doc/source-linkage` guarded reader, bidirectional index, safe host projection and complete-bundle migration | Current binding/map `0.3.0-draft`/`1.1.0`, previous `0.2.0-draft`/`1.0.0` and legacy `0.1.0-draft`/`0.1.0-draft` pairs; original historical schema bytes retained; binding remains a draft contract |
 | Documentation locale resource `0.1.0-draft` | explicit root-bound local DLR profile | core resolver, generic doc-line profiles and future adapters | core/generic-docline security, fallback and legacy-bridge tests; distributed schema |
 | Documentation locale-resolution `0.1.0-draft` | core metadata-only sidecar factory | doc-source-map declaration and future host surfaces | core/source-linkage privacy tests and distributed schema; no resource body or resolved text |
 | Documentation UI locale completeness current `1.0.0` / legacy `0.1.0-draft` | explicit renderer-owner message/surface declarations | core evaluator, schema consumers and renderer/CLI owner reports | contract fixtures and renderer-owner completeness reports; release-specific interactive/no-script, fallback, placeholder, accessibility and privacy results require current verification |
@@ -100,10 +96,10 @@ Profile composition and ownership limits are described in [profile validation](p
 | Profile migration guidance change | public docs review plus profile runtime tests when tag status changes. |
 | User-visible CLI/renderer/IDE workflow change | `docs/user-acceptance-checklist.md` plus targeted tests and `pnpm run release:gate`. |
 
-## Deferred Compatibility Work
+## Compatibility Work For Subsequent Releases
 
 - Verify registry availability, integrity and clean-consumer results for each concrete release.
-- Verify the current `1.0.0` project-manifest source candidate with exact `0.1.0-draft` legacy reading in release consumers, while retaining immutable schema identities.
+- Reverify project-manifest readers, including exact `0.1.0-draft` legacy reading in release consumers, while retaining immutable schema identities.
 - Verify stable contract graduation and retained schema versions across HTML/CSS/source-map consumers.
 - Verify the complete package cohort and its profile/schema/source-linkage/producer compatibility at release time.
 - Workspace profile auto-discovery.
