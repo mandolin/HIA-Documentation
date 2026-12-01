@@ -2,7 +2,7 @@
   "format": "hia-npm-stable-authorization@1",
   "custodySha256": "51f163afaf3b1c56650fcc0abc15229599e84310630935d5d410ca018ca51490",
   "publicationApproved": true,
-  "approvedWave": 3,
+  "approvedWave": 4,
   "verified": [
     {
       "name": "@hia-doc/core",
@@ -191,6 +191,55 @@
       "repository": "mandolin/HIA-Documentation",
       "integrity": "sha512-oBc9/u8B5cUVp/3TEkk7B4jcz8xU9trjhiBohnzEXDvs7zZTYv4E+O2VDWOjSGlTXj9lvuiiiGz5Y+aNOKRmFQ==",
       "attestationsSha256": "4f7e59d61e1bbc0f1c13a978ac41d8a759038c847b58842cb0e5d7f5e864da1b",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/browser-panel",
+      "repository": "mandolin/HIA-Documentation",
+      "integrity": "sha512-syO/6h33hdzPQVAxEV/K8lhtW+kpQJZkx+OepfO4DOKh2NVyXduaHYmydnSb/hzu24s4ZQqkcLh5qvT72FXSFQ==",
+      "attestationsSha256": "1297f030b554d12f2eba2ac08055c3d1963627398720f55d1d68b6d6776305e9",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/css-doc-extractor",
+      "repository": "mandolin/hia-cssdoc",
+      "integrity": "sha512-t+V0uD3fVfLsDGDlpa1T8T8P0awWsR0+MvoTWD4P+ertS9573i8PpP6SqwCaFCxOp31Uu8yBjgqce9idafh5XQ==",
+      "attestationsSha256": "ab3bbab7ead46173c1a3ff84b0c9ba846d3dc67dc02561748b982d3f3af29ab3",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/dotnet-source-extractor",
+      "repository": "mandolin/hia-dotnetdoc",
+      "integrity": "sha512-o2A5nKrYaR6UDhRH44VKaK28j6CIM4R1nMS4EXFU76qX7+OrBWwxeo+sVqicKgLDa7FzE45/zlvsKCicJimEGA==",
+      "attestationsSha256": "aaac77aa365b294377735f090a579d2b9a4471cad3a0fc7c166b3749289abbc2",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/htmdoc-runner",
+      "repository": "mandolin/hia-htmdoc",
+      "integrity": "sha512-ZpqVsByvaqwJyxv054quAXjjvWw4xLlkF5uhh9EW79TB2GmRvCSKhJDW0QAXDnx83W7UJN0itOdRbLNwbZjSLQ==",
+      "attestationsSha256": "d8b1add4fe3bc64f16b46c075605f1876586895ee0d96e45e14f93290be162c1",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/jsondoc",
+      "repository": "mandolin/HIA-Documentation",
+      "integrity": "sha512-mZNctv2rHRTigwkkhBlfUSVC9GUL/mhKHeKI98V9k27hurUO2Jwx+rAw2SurnSySPVXQxaQ//Jfp3Rb+vEIUdA==",
+      "attestationsSha256": "25d849131ebd0adfc8e3ad75795cd1eb7dcdd6ca8b3f6186a65325e5fd20722b",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/profiles",
+      "repository": "mandolin/HIA-Documentation",
+      "integrity": "sha512-ZqYMxn9x1+A7OhJSrxlFn+hrmGIwRdClEcmG9+HFs+YG2mNPInqLDOGjRCbKbYe3hP7GwQSwIlYe290IHacRsw==",
+      "attestationsSha256": "396cf535ee1a77d22ad4360f5bf07459f53a1a4cf45fc951d62d4eb485489849",
+      "signaturesAndProvenanceVerified": true
+    },
+    {
+      "name": "@hia-doc/renderer-html",
+      "repository": "mandolin/HIA-Documentation",
+      "integrity": "sha512-AIjbnmRLAMLuFq537oPwaknfDxpSJuEzmXVx0dnGWnOuMa/Pt9KegCb6Z+y6KEzC98M5u/KfnEzKc9ZaABZp6g==",
+      "attestationsSha256": "c732b53e5f934a694ed22fbe1ff611b81bff2fb3c7ecc931e8d3c515027a3ddd",
       "signaturesAndProvenanceVerified": true
     }
   ]
