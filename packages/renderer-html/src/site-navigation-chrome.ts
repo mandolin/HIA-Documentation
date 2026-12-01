@@ -48,8 +48,12 @@ export function* withSiteNavigation(files: Iterable<RenderedHtmlFile>, navigatio
     const stylesheet = `${"../".repeat(file.path.split("/").length - 1)}${STYLE_PATH}`;
     // <lang><zh-CN>无脚本条目语言入口指向同主题实际页面，所有权未知的目录和源码页继续采用原站点目标。</zh-CN><en>Script-free entry language links target the actual same-topic page, while unowned directories and source viewers retain site-level targets.</en></lang>
     const counterparts = entryLocales.get(file.path) ?? (file.path.startsWith("pages/") ? localesByIdentity.get(originalContents.match(/<article\b[^>]*\bid="([^"]*)"/u)?.[1] ?? "") : undefined);
+    // <lang><zh-CN>静态页有唯一异常小节时可在禁脚本切换同节语言。</zh-CN><en>A unique exception section supports script-free language continuity on a static page.</en></lang>
+    const anchors = originalContents.includes('data-hia-reading-section="exceptions"')
+      ? [...originalContents.matchAll(/<section[^>]*id="([a-zA-Z][\w.:-]*--exceptions)"[^>]*data-hia-reading-section="exceptions"/gu)] : [];
     let pageHeader = counterparts
-      ? header(navigation, locale, Object.fromEntries(Object.entries(counterparts).map(([language, target]) => [language, "../".repeat(file.path.split("/").length - 1) + target])))
+      ? header(navigation, locale, Object.fromEntries(Object.entries(counterparts).map(([language, target]) => [language, "../".repeat(file.path.split("/").length - 1) + target])),
+        anchors.length === 1 ? anchors[0]?.[1] : undefined)
         .replace(/ data-hia-(?:ui-message|ui-aria|site-hrefs)="[^"]*"/gu, "").replace(/<button\b[^>]*data-hia-reading-dialog[^>]*>[\s\S]*?<\/button>/gu, "")
       : staticHeaders[locale];
     // <lang><zh-CN>只去掉本模块生成的纯消息span，带类/ARIA的布局元素和用户正文保持。</zh-CN><en>Unwrap only this module's plain message spans, retaining class/ARIA layout elements and user prose.</en></lang>
@@ -73,9 +77,10 @@ export function* withSiteNavigation(files: Iterable<RenderedHtmlFile>, navigatio
  * @param navigation <lang><zh-CN>调用方已校验的导航快照。</zh-CN><en>Navigation snapshot already validated by its caller.</en></lang>
  * @param locale <lang><zh-CN>明确的界面语言。</zh-CN><en>Explicit UI locale.</en></lang>
  * @param localeTargets <lang><zh-CN>独立页面的实际语言目标，省略时采用站点目标。</zh-CN><en>Actual independent-page locale targets, using site targets when omitted.</en></lang>
+ * @param exceptionAnchor <lang><zh-CN>本页唯一的实际异常区锚点。</zh-CN><en>The only real exception anchor on this page.</en></lang>
  * @returns <lang><zh-CN>纯文本已转义的顶部及栏目HTML。</zh-CN><en>Header and tab HTML with plain text escaped.</en></lang>
  */
-export function header(navigation: DocumentationSiteNavigation, locale: DocumentationPortalUiLocale, localeTargets?: Partial<DocumentationSiteNavigationLocalizedText>): string {
+export function header(navigation: DocumentationSiteNavigation, locale: DocumentationPortalUiLocale, localeTargets?: Partial<DocumentationSiteNavigationLocalizedText>, exceptionAnchor?: string): string {
   // <lang><zh-CN>消息身份与完整性评估共享工厂，译文只在最终HTML中转义，不进入报告。
   // </zh-CN><en>Message identities share their factory with completeness evaluation; translations are escaped only in final HTML and stay out of reports.</en></lang>
   const messages = new Map(createSiteNavigationUiMessages(navigation).map(record => [record.id, record[locale]]));
@@ -96,9 +101,13 @@ export function header(navigation: DocumentationSiteNavigation, locale: Document
   const history = `<a ${href(versions.history.hrefByLocale)}>${text("site.version.history")}</a>`;
   const other = locale === "en" ? "zh-CN" : "en";
   // <lang><zh-CN>独立生成器显式给出实际同页目标；缺页保留禁用状态，默认调用保留原部署入口。</zh-CN><en>Independent generators supply actual same-page targets; absent pages remain disabled while default calls retain deployment entries.</en></lang>
+  const alternate = localeTargets?.[other];
+  const preserveException = exceptionAnchor && alternate && !alternate.includes("#");
+  const exceptionLink = preserveException
+    ? `<a class="hia-site-exception-locale" hidden href="${escape(alternate)}#${encodeURIComponent(exceptionAnchor)}" lang="${other}" hreflang="${other}">${text("site.locale.other")}</a>` : "";
   const counterpart = localeTargets
     ? localeTargets[other]
-      ? `<a href="${escape(localeTargets[other]!)}" data-hia-site-language lang="${other}" hreflang="${other}">${text("site.locale.other")}</a>`
+      ? `<a href="${escape(localeTargets[other]!)}" data-hia-site-language${preserveException ? ' class="hia-site-default-locale"' : ""} lang="${other}" hreflang="${other}">${text("site.locale.other")}</a>${exceptionLink}`
       : `<span aria-disabled="true" lang="${other}">${text("site.locale.other")}</span>`
     : `<a ${href({ "zh-CN": navigation.localeTargets.en, en: navigation.localeTargets["zh-CN"] })} data-hia-site-language lang="${other}" hreflang="${other}">${text("site.locale.other")}</a>`;
   return [
@@ -231,6 +240,9 @@ html[data-hia-site-navigation] {
   min-width:0;
   font-size:.79rem
 }
+.hia-site-exception-locale[hidden] { display: none; }
+body:has(.hia-jsdoc-exceptions:target) .hia-site-default-locale { display: none; }
+body:has(.hia-jsdoc-exceptions:target) .hia-site-exception-locale[hidden] { display: inline-flex !important; }
 .hia-site-language {
   white-space:nowrap
 }

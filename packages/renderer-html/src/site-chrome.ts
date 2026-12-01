@@ -235,7 +235,8 @@ function renderPage(navigation: DocumentationSiteNavigation, page: SiteChromePag
   const scripts = (page.scripts ?? []).map(path => { relative(path); return `<script src="${escape(prefix + path)}" defer></script>`; }).join("");
   // <lang><zh-CN>源码页采用同一原生菜单与静态目录，不附加脚本按钮或正文数据。</zh-CN><en>Source pages use the same native menus and static directory without script controls or prose data.</en></lang>
   const interactive = page.role !== "source";
-  let top = header(navigation, page.uiLocale, localeTargets);
+  const exceptions = page.sections.filter(section => section.id.endsWith("--exceptions"));
+  let top = header(navigation, page.uiLocale, localeTargets, exceptions.length === 1 ? exceptions[0]?.id : undefined);
   if (!interactive) top = top.replace(/<button\b[^>]*data-hia-reading-dialog[^>]*>[\s\S]*?<\/button>/gu, "");
   const messages = escape(JSON.stringify(SITE_READING_MESSAGES));
   const enhancement = interactive ? `${renderSiteReadingDialogs(text)}${page.dataHtml ?? ""}${scripts}<script src="${prefix}assets/hia-site-reading.js" data-hia-reading-messages="${messages}" data-hia-reading-pages="[]" data-hia-reading-static="${prefix}assets/hia-site-search.json" data-hia-reading-base="${prefix || "./"}" data-hia-reading-initial-scheme="${scheme}" data-hia-reading-initial-skin="portal.classic" defer></script>` : "";

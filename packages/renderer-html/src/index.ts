@@ -902,6 +902,11 @@ export interface RenderProjectRelation {
  */
 export interface RenderProjectEntry {
   /**
+   * @lang zh-CN JSDoc 适配器的可选异常读取投影；运行时检查结构后使用。
+   * @lang en Optional JSDoc adapter exception projection, checked at render time.
+   */
+  jsdocExceptions?: unknown;
+  /**
    * @lang zh-CN 可选发布安全聚合作用域，保留原生symbolId且不授权源码读取。
    * @lang en Optional publication-safe aggregation scope, preserving native symbolId and granting no source-read authority.
    */
@@ -4903,7 +4908,7 @@ function renderProjectEntry(entry: RenderProjectEntry, locales: string[], select
   const signature = entry.signature ? `<pre class="hia-signature"><code>${escapeHtml(entry.signature)}</code></pre>` : "";
   const summary = renderProjectEntrySummary(entry, locales, selectedLocale);
   // <lang><zh-CN>只排除已作为主描述显示的一个字段，保留同时存在的summary/description及未知扩展字段。</zh-CN><en>Exclude only the one primary field already shown, retaining coexisting summary/description and unknown extensions.</en></lang>
-  const otherFields = renderAdditionalI18nFields(entry, locales, selectedLocale, getPrimaryI18nFieldPath(entry));
+  const otherFields = renderAdditionalI18nFields(entry, locales, selectedLocale, getPrimaryI18nFieldPath(entry), undefined, entry.id);
   const input = entry.input ? renderProjectEntryInput(entry.input) : "";
   const profile = entry.profile ? renderProjectEntryProfile(entry.profile) : "";
   const hierarchy = entry.hierarchy ? renderProjectEntryHierarchy(entry.hierarchy) : "";
@@ -6786,6 +6791,7 @@ function createProjectEntrySearchText(entry: RenderProjectEntry): string {
     entry.docSourceMap?.artifactSelector,
     // <lang><zh-CN>已审语义标签参与同一检索，包名与默认导出别名可找到原规范页面。</zh-CN><en>Reviewed semantic labels participate in the same search so package names and default-export aliases locate the original canonical page.</en></lang>
     ...(entry.semanticPath?.map(segment => segment.label) ?? []),
+    ...readJSDocReadingExceptions(entry.jsdocExceptions).flatMap(row => [...row.types, row.description]),
     ...collectProjectEntryLocalizedText(entry)
   ].filter((item): item is string => typeof item === "string" && item.length > 0).join(" ").toLowerCase();
 }
@@ -6848,7 +6854,7 @@ function renderSymbol(symbol: HiaSymbol, document: HiaDocument, locales: string[
   // <lang><zh-CN>纯.NET summary与description共用主字段选择，主字段只呈现一次，附加字段全部保留。</zh-CN><en>.NET summary and description share primary-field selection, showing the primary once and retaining every additional field.</en></lang>
   const primaryPath = getPrimaryI18nFieldPath(symbol);
   const description = renderI18nField(symbol, primaryPath, locales, selectedLocale, symbol.summary, document.defaultLocale);
-  const otherFields = renderAdditionalI18nFields(symbol, locales, selectedLocale, primaryPath);
+  const otherFields = renderAdditionalI18nFields({ ...symbol, jsdocExceptions: symbol.metadata?.jsdocExceptions }, locales, selectedLocale, primaryPath, undefined, symbol.id);
   const source = renderSource(symbol);
 
   return [
@@ -6867,7 +6873,44 @@ function renderSymbol(symbol: HiaSymbol, document: HiaDocument, locales: string[
  * @lang zh-CN 正文formatter只依赖i18n；项目entry和core symbol不需要伪造彼此的字段。
  * @lang en Prose formatting depends only on i18n, so project entries and core symbols never fabricate each other's fields.
  */
-type I18nFieldOwner = Pick<HiaSymbol, "i18n"> & Partial<Pick<HiaSymbol, "kind">>;
+type I18nFieldOwner = Pick<HiaSymbol, "i18n"> & Partial<Pick<HiaSymbol, "kind">> & { jsdocExceptions?: unknown };
+
+/**
+ * @lang zh-CN 使用已经过适配的 JSDoc 异常结构，保留支持类型独有或说明独有的行。
+ * @lang en Reads adapted JSDoc exception rows, including entries with only a type or only prose.
+ */
+function readJSDocReadingExceptions(value: unknown): Array<{ types: string[]; description?: string }> {
+  if (!Array.isArray(value) || !value.every(item => Array.isArray(item?.types)
+    && item.types.every((type: unknown) => typeof type === "string" && type.length > 0)
+    && (item.description === undefined || typeof item.description === "string")
+    && (item.types.length > 0 || item.description))) return [];
+  return value;
+}
+
+/**
+ * @lang zh-CN 通过原有语言解析渲染单个可定位异常区，类型按代码处理，说明保持文字数据。
+ * @lang en Renders one linkable exception section using the existing locale resolver, treating types as code and descriptions as text.
+ */
+function renderJSDocReadingExceptions(
+  rows: ReturnType<typeof readJSDocReadingExceptions>, entry: I18nFieldOwner, locales: string[],
+  selectedLocale: string, portalContext: RenderProjectPortalContext | undefined, ownerId: string
+): string {
+  if (!rows.length) return "";
+  const title = portalContext?.siteNavigation
+    ? renderProjectUiMessage(portalContext, "site.field.jsdoc.exceptions")
+    : selectedLocale.toLowerCase().startsWith("zh") ? "可能抛出的异常" : "Exceptions";
+  // <lang><zh-CN>序号只查同一节点的已验证字段，小节地址依赖条目身份。</zh-CN><en>Use ordinals only for lookup within this entry and derive the section address from its identity.</en></lang>
+  const items = rows.map(({ types, description }, index) => {
+    const type = types.length ? "<code>" + types.map(escapeHtml).join(" | ") + "</code>" : "";
+    const prose = description ? renderI18nField(entry, "exceptions." + index + ".description", locales,
+      selectedLocale, description, undefined, true) : "";
+    return '<li' + (types.length ? "" : ' class="hia-exception-description-only"') + ">" + type + prose + "</li>";
+  }).join("");
+  return '<section class="hia-site-field hia-jsdoc-exceptions" id="' + escapeHtml(ownerId) + '--exceptions" tabindex="-1" data-hia-reading-section="exceptions"><h3>'
+    + title + '</h3><ol class="hia-exception-rows" role="list">' + items + "</ol></section>";
+}
+
+
 
 /**
  * @lang zh-CN description优先，其次summary，无模型时仍用description承载普通摘要回退。
@@ -6893,9 +6936,11 @@ function getPrimaryI18nFieldPath(owner: I18nFieldOwner): string {
 function renderAdditionalI18nFields(symbol: I18nFieldOwner, locales: string[], selectedLocale: string, primaryPath = "description", portalContext?: RenderProjectPortalContext, ownerId = "entry"): string {
   const fields = symbol.i18n?.fields || {};
   // <lang><zh-CN>只移除已显示的主字段，允许summary与description同时完整显示。</zh-CN><en>Remove only the already-rendered primary field, allowing summary and description to coexist completely.</en></lang>
-  const fieldEntries = Object.entries(fields).filter(([fieldPath]) => fieldPath !== primaryPath);
+  const exceptions = readJSDocReadingExceptions(symbol.jsdocExceptions);
+  const fieldEntries = Object.entries(fields).filter(([fieldPath]) => fieldPath !== primaryPath
+    && (!exceptions.length || !/^exceptions\.\d+\.description$/u.test(fieldPath)));
 
-  if (fieldEntries.length === 0) {
+  if (fieldEntries.length === 0 && exceptions.length === 0) {
     return "";
   }
 
@@ -6949,10 +6994,17 @@ function renderAdditionalI18nFields(symbol: I18nFieldOwner, locales: string[], s
       return renderedField
         ? `<div class="hia-i18n-field"><dt>${escapeHtml(fieldPath)}</dt><dd>${renderedField}</dd></div>`
         : "";
-    })
-    .join("");
-
-  return items ? portalContext?.siteNavigation ? items : `<section class="hia-i18n-fields"><h3>${renderOptionalProjectUiMessage(portalContext, "portal.section.localizedfields", "Localized Fields")}</h3><dl>${items}</dl></section>` : "";
+    });
+  const renderFields = (parts: string[]) => {
+    const body = parts.join("");
+    return body ? portalContext?.siteNavigation ? body : `<section class="hia-i18n-fields"><h3>${renderOptionalProjectUiMessage(portalContext, "portal.section.localizedfields", "Localized Fields")}</h3><dl>${body}</dl></section>` : "";
+  };
+  const exceptionSection = renderJSDocReadingExceptions(exceptions, symbol, locales, selectedLocale, portalContext, ownerId);
+  if (!exceptionSection) return renderFields(items);
+  // <lang><zh-CN>异常置于示例之前，旧列表仍只接收定义行。</zh-CN><en>Place exceptions before examples and keep definition lists limited to their rows.</en></lang>
+  const firstExample = fieldEntries.findIndex(([fieldPath]) => fieldPath.startsWith("examples."));
+  const boundary = firstExample < 0 ? items.length : firstExample;
+  return renderFields(items.slice(0, boundary)) + exceptionSection + renderFields(items.slice(boundary));
 }
 
 /**
@@ -7023,7 +7075,8 @@ function renderI18nField(
   locales: string[],
   selectedLocale: string,
   fallbackText = "",
-  fallbackLocale?: string
+  fallbackLocale?: string,
+  showOriginalLocale = false
 ): string {
   const field = getI18nField(symbol.i18n, fieldPath);
 
@@ -7038,7 +7091,7 @@ function renderI18nField(
   if (field && !fallbackText && !locales.some((locale) => resolveI18nFieldText(field, locale, resolveOptions).text.length > 0)) return "";
 
   const blocks = locales
-    .map((locale) => renderLocalizedBlock(field, locale, selectedLocale, resolveOptions, fallbackText, sourceLocale))
+    .map((locale) => renderLocalizedBlock(field, locale, selectedLocale, resolveOptions, fallbackText, sourceLocale, showOriginalLocale))
     .join("");
 
   return `<div class="hia-localized-set" data-hia-i18n-field="${escapeHtml(fieldPath)}">${blocks}</div>`;
@@ -7054,7 +7107,8 @@ function renderLocalizedBlock(
   selectedLocale: string,
   options: ReturnType<typeof createI18nResolveOptions>,
   fallbackText: string,
-  sourceLocale?: string
+  sourceLocale?: string,
+  showOriginalLocale = false
 ): string {
   // <lang><zh-CN>字段用既有回退链，裸摘要只用已声明来源，二者均不依赖初始选择推断原文。</zh-CN><en>Fields use existing fallback chains and bare summaries use declared provenance; neither infers source language from initial selection.</en></lang>
   const resolved = field
@@ -7065,8 +7119,14 @@ function renderLocalizedBlock(
   const fallbackAttrs = resolved.usedFallback
     ? ` data-hia-used-fallback="true" data-hia-fallback-from="${escapeHtml(resolved.resolvedLocale)}"`
     : "";
+  const fallbackLanguage = escapeHtml(resolved.resolvedLocale);
+  const originalLabel = locale.toLowerCase().startsWith("zh")
+    ? (resolved.resolvedLocale === "en" ? "英文原文" : "原文 · " + fallbackLanguage)
+    : "Original · " + fallbackLanguage;
   const fallbackBadge = resolved.usedFallback && resolved.resolvedLocale
-    ? `<span class="hia-fallback-badge">fallback: ${escapeHtml(resolved.resolvedLocale)}</span>`
+    ? showOriginalLocale
+      ? `<span class="hia-fallback-badge" lang="${escapeHtml(locale)}">${originalLabel}</span>`
+      : `<span class="hia-fallback-badge">fallback: ${fallbackLanguage}</span>`
     : "";
 
   return [

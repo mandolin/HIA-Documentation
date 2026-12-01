@@ -17,6 +17,39 @@ async function readIntegrationFixture(name = "jsdoc-integration.basic.json") {
   return JSON.parse(await readFile(fixturePath, "utf8")) as unknown;
 }
 
+/** @lang zh-CN 验证新旧版本边界与序号的逐项对应。 @lang en Checks version boundaries and ordinal alignment. */
+it("validates ordered JSDoc exception records only in the explicit version", () => {
+  const node = {
+    id: "jsdoc:method:count", name: "count", kind: "function",
+    jsdoc: { exceptions: [{ type: { names: ["RangeError"] } }, { description: "Out of range." }] },
+    i18n: { defaultLocale: "en", locales: ["en", "zh-CN"], fields: {
+      "exceptions.1.description": {
+        fieldPath: "exceptions.1.description", kind: "exception.description",
+        defaultLocale: "en", defaultText: "Out of range.", localizedText: { en: "Out of range.", "zh-CN": "超出范围。" }
+      }
+    } }
+  };
+  const artifact = { contract: JSDOC_HIA_INTEGRATION_CONTRACT, contractVersion: "0.2.0", ir: { nodes: [node] } };
+  const result = convertJSDocIntegrationToHiaDocumentDetailed(artifact);
+  expect(result.diagnostics).toEqual([]);
+  expect(result.document.symbols[0]?.metadata?.jsdocExceptions).toEqual([
+    { types: ["RangeError"] }, { types: [], description: "Out of range." }
+  ]);
+  expect(result.document.symbols[0]?.i18n?.fields["exceptions.1.description"]?.localizedText["zh-CN"]).toBe("超出范围。");
+  const legacy = convertJSDocIntegrationToHiaDocumentDetailed({ ...artifact, contractVersion: "0.1.0" });
+  expect(legacy.document.symbols[0]?.metadata?.jsdocExceptions).toBeUndefined();
+
+  const invalidType = structuredClone(artifact);
+  invalidType.ir.nodes[0]!.jsdoc.exceptions[0]!.type = { names: [] };
+  const invalidOrdinal = structuredClone(artifact);
+  invalidOrdinal.ir.nodes[0]!.jsdoc.exceptions[1] = { type: { names: ["RangeError"] } };
+  for (const invalid of [invalidType, invalidOrdinal]) {
+    expect(convertJSDocIntegrationToHiaDocumentDetailed(invalid).diagnostics).toContainEqual(
+      expect.objectContaining({ code: "HIA_JSDOC_EXCEPTIONS_INVALID", severity: "error" })
+    );
+  }
+});
+
 it("preserves an explicit source-proven signature without synthesizing old ones",async()=>{
   const input=await readIntegrationFixture() as {ir:{nodes:Record<string,unknown>[]}};
   const before=convertJSDocIntegrationToHiaDocument(input,{includeEmptySymbols:true});

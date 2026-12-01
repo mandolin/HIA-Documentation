@@ -47,3 +47,9 @@ The compatibility fixtures are:
 See `docs/adapter-authoring-notes.md` and `docs/contract-index.md` for the adapter-to-core boundary.
 
 An explicit nonblank integration-node `signature` is preserved as the existing core symbol signature. The adapter does not infer it from parameter comments, read source files or grant source-preview permission. Legacy nodes without the optional field retain their old projection. The producer remains responsible for the signature's provenance and public-safe content.
+
+## Versioned exception input
+
+The reader accepts `hia-jsdoc-integration@0.1.0` and the explicitly selected `0.2.0` format. Version `0.2.0` binds `jsdoc.exceptions` to their ordinal description fields, preserving declaration order and type-only entries. Invalid or misaligned exception data returns an adapter error. Rebuild older artifacts from their original JSDoc sources to obtain these fields.
+
+新版输入保留原生 JSDoc 异常结构，旧格式可继续阅读。缺译按原语言显示。

@@ -76,6 +76,7 @@ export const SITE_READING_MESSAGES = {
   "site.field.typeparameters": ["类型参数", "Type parameters"],
   "site.field.returns": ["返回值", "Returns"],
   "site.field.exceptions": ["异常", "Exceptions"],
+  "site.field.jsdoc.exceptions": ["可能抛出的异常", "Exceptions"],
   "site.field.name": ["名称", "Name"],
   "site.field.description": ["说明", "Description"],
   "site.field.command.summary": ["用途摘要", "Purpose summary"],

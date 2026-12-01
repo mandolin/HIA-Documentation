@@ -881,6 +881,13 @@ a {
   color: var(--hia-muted);
 }
 
+.hia-jsdoc-exceptions { scroll-margin-top: 8rem; }
+.hia-exception-rows { list-style: none; padding: 0 16px; margin: 0; border: 1px solid var(--hia-border); border-radius: 10px; background: var(--hia-surface); }
+.hia-exception-rows li { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 8px 18px; padding: 13px 0; overflow-wrap: anywhere; }
+.hia-exception-rows li + li { border-top: 1px solid var(--hia-border); }
+.hia-exception-rows .hia-exception-description-only > * { grid-column: 1 / -1; }
+.hia-exception-rows .hia-localized-text { margin: 0; }
+@media (max-width: 799px) { .hia-exception-rows li { grid-template-columns: minmax(0, 1fr); } }
 .hia-localized-text[hidden] {
   display: none;
 }

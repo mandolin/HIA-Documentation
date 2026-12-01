@@ -81,6 +81,18 @@ describe("public site-chrome shared entry", () => {
     }
   });
 
+  /** @lang zh-CN 已生成异常小节具有同节语言目标，普通页保持原地址。 @lang en The actual exception section has a same-section language target, while ordinary pages retain their route. */
+  it("provides a native language counterpart for the single actual exception section", () => {
+    const chrome = createSiteChrome({ navigation: createGeneratedSiteNavigation(), entries: [] });
+    const input = page();
+    expect(chrome.renderPage(input)).not.toContain('class="hia-site-exception-locale"');
+    input.bodyHtml += '<section id="greet--exceptions" class="hia-jsdoc-exceptions" tabindex="-1"><h2>异常</h2></section>';
+    input.sections.push({ id: "greet--exceptions", label: "异常" });
+    const html = chrome.renderPage(input);
+    expect(html).toContain('class="hia-site-exception-locale" hidden href="../api/greet.en.html#greet--exceptions"');
+    expect(chrome.assets[0]!.contents).toContain("body:has(.hia-jsdoc-exceptions:target)");
+  });
+
   it("renders explicit nested routes, escaped labels, native landmarks and one shared asset set", () => {
     const chrome = createSiteChrome({ navigation: createGeneratedSiteNavigation(), entries: [] });
     const html = chrome.renderPage(page());

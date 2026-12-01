@@ -358,7 +358,11 @@ export function convertJSDocIntegrationToHiaDocumentDetailed(
     ));
   }
 
-  if (integration.contractVersion && integration.contractVersion !== JSDOC_HIA_INTEGRATION_CONTRACT_VERSION) {
+  const hasExceptionProfile = integration.contractVersion === "0.2.0";
+  if (hasExceptionProfile && integration.contract !== JSDOC_HIA_INTEGRATION_CONTRACT) {
+    diagnostics.push(createDiagnostic("HIA_JSDOC_INTEGRATION_IDENTITY_INVALID", "Integration 0.2.0 requires the exact JSDoc identity.", "error", "contract"));
+  }
+  if (integration.contractVersion && integration.contractVersion !== JSDOC_HIA_INTEGRATION_CONTRACT_VERSION && !hasExceptionProfile) {
     diagnostics.push(createDiagnostic(
       "HIA_JSDOC_CONTRACT_VERSION_UNSUPPORTED",
       publicContractVersion ? `Unsupported JSDoc integration contractVersion: ${publicContractVersion}.` : "Unsupported JSDoc integration contractVersion.",
@@ -376,7 +380,7 @@ export function convertJSDocIntegrationToHiaDocumentDetailed(
   const fallbackLocale = options.fallbackLocale ?? findFirstFallbackLocale(sourceNodes);
   const locales = collectLocales(sourceNodes, options.locales, defaultLocale);
   const mappedSymbols = sourceNodes
-    .map((node, index) => mapIntegrationNodeToSymbol(node, index, defaultLocale, fallbackLocale, locales, diagnostics))
+    .map((node, index) => mapIntegrationNodeToSymbol(node, index, defaultLocale, fallbackLocale, locales, diagnostics, hasExceptionProfile))
     .filter((symbol): symbol is HiaSymbol => Boolean(symbol))
     .filter((symbol) => options.includeEmptySymbols || symbol.name.length > 0);
   const symbols = dedupeSymbols(mappedSymbols
@@ -444,13 +448,47 @@ export function convertJSDocIntegrationToHiaDocumentDetailed(
  */
 export const fromJSDocIntegration = convertJSDocIntegrationToHiaDocument;
 
+/**
+ * @lang zh-CN 按有序原生行验证 0.2.0 异常与正文键，拒绝错位，诊断不带输入正文。
+ * @lang en Validates 0.2.0 exception rows and prose keys by native ordinal, rejecting mismatches without echoing input prose.
+ */
+function mapJSDocExceptions(node: Record<string, unknown>, path: string, diagnostics: HiaDiagnostic[]) {
+  const raw = isRecord(node.jsdoc) ? node.jsdoc.exceptions : undefined;
+  const rows = raw === undefined ? [] : raw;
+  const fields = isRecord(node.i18n) && isRecord(node.i18n.fields) ? node.i18n.fields : {};
+  const allowedFields = new Set<string>();
+  const records: Array<{ types: string[]; description?: string }> = [];
+  if (Array.isArray(rows)) {
+    for (const [index, exception] of rows.entries()) {
+      if (!isRecord(exception) || (exception.type !== undefined && !isRecord(exception.type))) break;
+      const names = exception.type?.names;
+      const description = exception.description;
+      if ((exception.type !== undefined && (!Array.isArray(names) || !names.length
+        || names.some(name => typeof name !== "string" || !name.trim() || isUnsafePathLike(name) || hasLocalFileUrl(name))))
+        || (description !== undefined && (typeof description !== "string" || !description.trim()
+          || isUnsafePathLike(description) || hasLocalFileUrl(description)))
+        || (names === undefined && description === undefined)) break;
+      if (description !== undefined) allowedFields.add("exceptions." + index + ".description");
+      records.push({ types: Array.isArray(names) ? names : [], ...(typeof description === "string" ? { description } : {}) });
+    }
+  }
+  // <lang><zh-CN>类型独有的行不吸收任何语言键，越界或别名键会使本节点的严格读取失败。</zh-CN><en>Type-only rows cannot absorb localization keys, and out-of-range or aliased keys fail strict reading for this node.</en></lang>
+  if (!Array.isArray(rows) || rows.length !== records.length || Object.keys(fields).some(key => key.startsWith("exceptions.")
+    && (!allowedFields.has(key) || !isRecord(fields[key]) || fields[key].fieldPath !== key || !isRecord(fields[key].localizedText)))) {
+    diagnostics.push(createDiagnostic("HIA_JSDOC_EXCEPTIONS_INVALID", "JSDoc exception rows or localized descriptions are invalid.", "error", path));
+    return [];
+  }
+  return records;
+}
+
 function mapIntegrationNodeToSymbol(
   node: unknown,
   index: number,
   defaultLocale: string,
   fallbackLocale: HiaFallbackLocale | undefined,
   locales: string[],
-  diagnostics: HiaDiagnostic[]
+  diagnostics: HiaDiagnostic[],
+  hasExceptionProfile: boolean
 ): HiaSymbol | null {
   if (!isRecord(node)) {
     diagnostics.push(createDiagnostic(
@@ -468,6 +506,7 @@ function mapIntegrationNodeToSymbol(
   const name = stringValue(node.name) || longname || id;
   const i18n = mapI18nModel(node.i18n, defaultLocale, fallbackLocale, locales);
   const summary = chooseSummary(node, i18n, defaultLocale);
+  const exceptions = hasExceptionProfile ? mapJSDocExceptions(node, `ir.nodes.${index}.jsdoc.exceptions`, diagnostics) : [];
   const symbol: HiaSymbol = {
     id,
     name,
@@ -476,6 +515,7 @@ function mapIntegrationNodeToSymbol(
       adapter: JSDOC_ADAPTER_NAME,
       metadataSchemaVersion: JSDOC_ADAPTER_METADATA_SCHEMA_VERSION,
       jsdoc: sanitizeMetadata(node.jsdoc ?? {}),
+      ...(exceptions.length ? { jsdocExceptions: exceptions } : {}),
       hia: sanitizeMetadata(node.hia ?? {})
     }
   };
@@ -1394,6 +1434,7 @@ function hasUserFacingSymbolContent(symbol: HiaSymbol): boolean {
     || countI18nFieldContent(symbol.i18n?.fields) > 0
     || countJSDocArrayMetadata(symbol, "params") > 0
     || countJSDocArrayMetadata(symbol, "returns") > 0
+    || Array.isArray(symbol.metadata?.jsdocExceptions) && symbol.metadata.jsdocExceptions.length > 0
     || countJSDocArrayMetadata(symbol, "properties") > 0
     || countJSDocArrayMetadata(symbol, "examples") > 0
     || Boolean(symbol.diagnostics?.length);

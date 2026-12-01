@@ -2475,6 +2475,7 @@ function hiaSymbolToProjectEntry(
     ...(symbol.summary ? { summary: symbol.summary } : {}),
     ...(symbol.signature ? { signature: symbol.signature } : {}),
     ...(i18n ? { i18n } : {}),
+    ...(Array.isArray(symbol.metadata?.jsdocExceptions) ? { jsdocExceptions: symbol.metadata.jsdocExceptions } : {}),
     ...(input.profile ? { profile: input.profile } : {}),
     input: {
       kind: input.kind ?? "hia-document",

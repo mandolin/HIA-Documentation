@@ -27,7 +27,7 @@ export function associateNativeJsdocBinding({binding,owner,outputs}) {
     if(documents.length!==1 || documents[0].status!=="success") {gaps.push({source,line:expected.line,reason:"missing-or-failed-production"});continue;}
     const output=documents[0];
     assert.equal(output.integration.contract,"hia-jsdoc-integration");
-    assert.equal(output.integration.contractVersion,"0.1.0");
+    assert(["0.1.0", "0.2.0"].includes(output.integration.contractVersion), "Unknown JSDoc integration version.");
     const nodes=output.integration.ir.nodes.filter(node=>node.name===binding.declarationName && (!binding.declarationLongname||node.longname===binding.declarationLongname) && node.source?.definedIn?.relativePath===source && node.source.definedIn.position?.line===expected.line);
     if(nodes.length!==1) {gaps.push({source,line:expected.line,reason:nodes.length ? "ambiguous-native-declaration" : "missing-native-declaration"});continue;}
     const node=nodes[0];
@@ -37,6 +37,13 @@ export function associateNativeJsdocBinding({binding,owner,outputs}) {
     assert.equal(symbol.name,node.name,"Core declaration name changed.");
     if(node.signature) assert.equal(symbol.signature,node.signature,"Native signature changed in core conversion.");
     assert.deepEqual(symbol.metadata?.jsdoc,node.jsdoc,"Native metadata changed in core conversion.");
+    // <lang><zh-CN>显式异常工件逐声明核顺序与字段，避免类型独有的异常在阅读投影中被消失。</zh-CN><en>Check order and fields for explicitly versioned exceptions so type-only records survive into the reading projection.</en></lang>
+    if (output.integration.contractVersion === "0.2.0" && node.jsdoc?.exceptions?.length) {
+      const expectedExceptions = node.jsdoc.exceptions.map(({ type, description }) => ({
+        types: type?.names ?? [], ...(description === undefined ? {} : { description })
+      }));
+      assert.deepEqual(symbol.metadata?.jsdocExceptions, expectedExceptions, "Native exceptions changed in the reading projection.");
+    }
     assert.equal(symbol.source?.definedIn?.relativePath,node.source.definedIn.relativePath,"Core source declaration changed.");
     assert.deepEqual(symbol.source?.definedIn?.position,node.source.definedIn.position,"Core source position changed.");
     assert.deepEqual(symbol.source?.definedIn?.range,node.source.definedIn.range,"Core source range changed.");
