@@ -1,0 +1,932 @@
+{
+  "version": "1.0.0",
+  "packages": [
+    {
+      "name": "@hia-doc/css-doc-adapter",
+      "entries": [
+        {
+          "specifier": "@hia-doc/css-doc-adapter",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/css-doc-extractor",
+      "entries": [
+        {
+          "specifier": "@hia-doc/css-doc-extractor",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/css-doc-source-map",
+      "entries": [
+        {
+          "specifier": "@hia-doc/css-doc-source-map",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/css-parser",
+      "entries": [
+        {
+          "specifier": "@hia-doc/css-parser",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/cssdoc-producer",
+      "entries": [
+        {
+          "specifier": "@hia-doc/cssdoc-producer",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/cssdoc-runner",
+      "entries": [
+        {
+          "specifier": "@hia-doc/cssdoc-runner",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/cssdoc-runner/schemas/cssdoc-config-0.1.0-draft.schema.json",
+          "target": "src/schemas/cssdoc-config-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/cssdoc-runner/schemas/cssdoc-config-1.0.0.schema.json",
+          "target": "src/schemas/cssdoc-config-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/cssdoc-runner/metadata",
+          "target": "src/metadata.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {
+        "cssdoc": "./src/cli.mjs"
+      }
+    },
+    {
+      "name": "@hia-doc/cssdoc-spec",
+      "entries": [
+        {
+          "specifier": "@hia-doc/cssdoc-spec",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/cssdoc-spec/schemas/hia-cssdoc-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/hia-cssdoc-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/cssdoc-spec/schemas/hia-cssdoc-extraction-1.0.0.schema.json",
+          "target": "src/schemas/hia-cssdoc-extraction-1.0.0.schema.json",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/design-token-bridge",
+      "entries": [
+        {
+          "specifier": "@hia-doc/design-token-bridge",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/cem-adapter",
+      "entries": [
+        {
+          "specifier": "@hia-doc/cem-adapter",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/htmdoc-producer",
+      "entries": [
+        {
+          "specifier": "@hia-doc/htmdoc-producer",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/htmdoc-runner",
+      "entries": [
+        {
+          "specifier": "@hia-doc/htmdoc-runner",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/htmdoc-runner/schemas/htmdoc-config-1.0.0.schema.json",
+          "target": "src/schemas/htmdoc-config-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/htmdoc-runner/schemas/htmdoc-config-0.1.0-draft.schema.json",
+          "target": "src/schemas/htmdoc-config-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/htmdoc-runner/metadata",
+          "target": "src/metadata.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {
+        "htmdoc": "./src/cli.mjs",
+        "htmdoc-handoff": "./src/html-authoring-handoff-cli.mjs"
+      }
+    },
+    {
+      "name": "@hia-doc/htmdoc-spec",
+      "entries": [
+        {
+          "specifier": "@hia-doc/htmdoc-spec",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/htmdoc-spec/schemas/hia-htmdoc-extraction-1.0.0.schema.json",
+          "target": "src/schemas/hia-htmdoc-extraction-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/htmdoc-spec/schemas/hia-htmdoc-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/hia-htmdoc-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/html-doc-adapter",
+      "entries": [
+        {
+          "specifier": "@hia-doc/html-doc-adapter",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/html-doc-extractor",
+      "entries": [
+        {
+          "specifier": "@hia-doc/html-doc-extractor",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/html-doc-source-map",
+      "entries": [
+        {
+          "specifier": "@hia-doc/html-doc-source-map",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/html-parser",
+      "entries": [
+        {
+          "specifier": "@hia-doc/html-parser",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-doc-source-map",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-doc-source-map",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-extra-plugin-registry",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-extra-plugin-registry",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-plugin-hia-bridge",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-plugin-hia-bridge",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-preset",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-preset",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-producer",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-producer",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/jsdoc-producer/staged",
+          "target": "src/staged.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-runner",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-runner",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/jsdoc-runner/evidence/hia-jsdoc-config-1.0.0.derivation-evidence-0.1.0-draft.json",
+          "target": "evidence/hia-jsdoc-config-1.0.0.derivation-evidence-0.1.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/jsdoc-runner/schemas/hia-jsdoc-config-1.0.0.schema.json",
+          "target": "schemas/hia-jsdoc-config-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/jsdoc-runner/schemas/hia-jsdoc-config-0.1.0-draft.schema.json",
+          "target": "schemas/hia-jsdoc-config-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/jsdoc-runner/metadata",
+          "target": "src/metadata.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {
+        "hia-jsdoc": "./src/cli.mjs"
+      }
+    },
+    {
+      "name": "@hia-doc/jsdoc-spec",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-spec",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsdoc-theme-bridge",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsdoc-theme-bridge",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/browser-panel",
+      "entries": [
+        {
+          "specifier": "@hia-doc/browser-panel",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/cli",
+      "entries": [
+        {
+          "specifier": "@hia-doc/cli",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {
+        "hia": "./dist/index.js"
+      }
+    },
+    {
+      "name": "@hia-doc/config",
+      "entries": [
+        {
+          "specifier": "@hia-doc/config",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/core",
+      "entries": [
+        {
+          "specifier": "@hia-doc/core",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/jsondoc",
+      "entries": [
+        {
+          "specifier": "@hia-doc/jsondoc",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/parser-jsdoc",
+      "entries": [
+        {
+          "specifier": "@hia-doc/parser-jsdoc",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/plugin-sdk",
+      "entries": [
+        {
+          "specifier": "@hia-doc/plugin-sdk/plain-data-initialization",
+          "target": "dist/plain-data-initialization.js",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/plugin-sdk/plain-data-initialization.schema.json",
+          "target": "dist/plain-data-initialization.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/plugin-sdk/derivation-evidence",
+          "target": "dist/derivation-evidence.js",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/plugin-sdk/artifact-derivation-evidence.schema.json",
+          "target": "dist/artifact-derivation-evidence.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/plugin-sdk",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/profile",
+      "entries": [
+        {
+          "specifier": "@hia-doc/profile",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/profiles",
+      "entries": [
+        {
+          "specifier": "@hia-doc/profiles",
+          "target": "dist/index.js",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/catalog.json",
+          "target": "dist/catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/cssdoc.profile.json",
+          "target": "dist/profiles/cssdoc.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/doc-source-map.profile.json",
+          "target": "dist/profiles/doc-source-map.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/htmdoc.profile.json",
+          "target": "dist/profiles/htmdoc.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/jsdoc.profile.json",
+          "target": "dist/profiles/jsdoc.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/pug-htmdoc-bridge.profile.json",
+          "target": "dist/profiles/pug-htmdoc-bridge.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/sass-cssdoc-bridge.profile.json",
+          "target": "dist/profiles/sass-cssdoc-bridge.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/ts-jsdoc-bridge.profile.json",
+          "target": "dist/profiles/ts-jsdoc-bridge.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/ts-jsdoc-bridge/0.2.0-draft.profile.json",
+          "target": "dist/profiles/versioned/ts-jsdoc-bridge-0.2.0-draft.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/ts-jsdoc-bridge/0.3.0-draft.profile.json",
+          "target": "dist/profiles/versioned/ts-jsdoc-bridge-0.3.0-draft.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/ts-jsdoc-bridge/0.4.0-draft.profile.json",
+          "target": "dist/profiles/versioned/ts-jsdoc-bridge-0.4.0-draft.profile.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/tsdoc-project/catalog.json",
+          "target": "dist/tsdoc-project-catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/tsdoc-project/0.3.0-draft/catalog.json",
+          "target": "dist/tsdoc-structured-project-catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/tsdoc-project/0.4.0-draft/catalog.json",
+          "target": "dist/tsdoc-wrapped-project-catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/profiles/package.json",
+          "target": "package.json",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/renderer-html",
+      "entries": [
+        {
+          "specifier": "@hia-doc/renderer-html",
+          "target": "dist/index.js",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/renderer-html/site-chrome",
+          "target": "dist/site-chrome.js",
+          "canRequire": true
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/schemas",
+      "entries": [
+        {
+          "specifier": "@hia-doc/schemas",
+          "target": "dist/index.js",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/catalog.json",
+          "target": "dist/catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/catalog.json",
+          "target": "dist/tsdoc-project-catalog.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-tsdoc-extraction-0.1.0-draft.json",
+          "target": "dist/tsdoc-project/hia-tsdoc-extraction-0.1.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-tsdoc-extraction-0.2.0-draft.json",
+          "target": "dist/tsdoc-project/hia-tsdoc-extraction-0.2.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-ts-jsdoc-bridge-0.2.0-draft.json",
+          "target": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.2.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-tsdoc-extraction-0.3.0-draft.json",
+          "target": "dist/tsdoc-project/hia-tsdoc-extraction-0.3.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-ts-jsdoc-bridge-0.3.0-draft.json",
+          "target": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.3.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-tsdoc-extraction-0.4.0-draft.json",
+          "target": "dist/tsdoc-project/hia-tsdoc-extraction-0.4.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/tsdoc-project/hia-ts-jsdoc-bridge-0.4.0-draft.json",
+          "target": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.4.0-draft.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/command-documentation.schema.json",
+          "target": "dist/schemas/command-documentation.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/plain-data-initialization.schema.json",
+          "target": "dist/schemas/plain-data-initialization.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/artifact-derivation-evidence.schema.json",
+          "target": "dist/schemas/artifact-derivation-evidence.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/business-flow-documentation.schema.json",
+          "target": "dist/schemas/business-flow-documentation.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/business-flow-documentation-projection.schema.json",
+          "target": "dist/schemas/business-flow-documentation-projection.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-profile.schema.json",
+          "target": "dist/schemas/documentation-profile.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-producer.schema.json",
+          "target": "dist/schemas/documentation-producer.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-producer-result.schema.json",
+          "target": "dist/schemas/documentation-producer-result.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/doc-source-map.schema.json",
+          "target": "dist/schemas/doc-source-map.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/ordinary-source-map-coordinate-profile.schema.json",
+          "target": "dist/schemas/ordinary-source-map-coordinate-profile.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-locale-resource.schema.json",
+          "target": "dist/schemas/documentation-locale-resource.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-locale-resource-declaration.schema.json",
+          "target": "dist/schemas/documentation-locale-resource-declaration.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-locale-resolution.schema.json",
+          "target": "dist/schemas/documentation-locale-resolution.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-terminology.schema.json",
+          "target": "dist/schemas/documentation-terminology.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-quality-review.schema.json",
+          "target": "dist/schemas/documentation-quality-review.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-presentation-profile.schema.json",
+          "target": "dist/schemas/documentation-presentation-profile.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-ui-locale-completeness.schema.json",
+          "target": "dist/schemas/documentation-ui-locale-completeness.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/documentation-source-comment-projection.schema.json",
+          "target": "dist/schemas/documentation-source-comment-projection.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/generated-documentation-binding.schema.json",
+          "target": "dist/schemas/generated-documentation-binding.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/hia-document.schema.json",
+          "target": "dist/schemas/hia-document.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/project-manifest.schema.json",
+          "target": "dist/schemas/project-manifest.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/project-manifest-scoped.schema.json",
+          "target": "dist/schemas/project-manifest-scoped.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/schemas/package.json",
+          "target": "package.json",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/source-linkage",
+      "entries": [
+        {
+          "specifier": "@hia-doc/source-linkage",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/theme-default",
+      "entries": [
+        {
+          "specifier": "@hia-doc/theme-default",
+          "target": "dist/index.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/dotnet-source-extractor",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnet-source-extractor",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/dotnet-xml-doc-extractor",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnet-xml-doc-extractor",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/dotnetdoc-adapter",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnetdoc-adapter",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/dotnetdoc-producer",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnetdoc-producer",
+          "target": "src/index.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@hia-doc/dotnetdoc-runner",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnetdoc-runner",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-runner/schemas/dotnetdoc-config-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-config-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-runner/schemas/dotnetdoc-config-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-config-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-runner/metadata",
+          "target": "src/metadata.mjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {
+        "hia-dotnetdoc": "src/cli.mjs",
+        "dotnetdoc": "src/cli.mjs"
+      }
+    },
+    {
+      "name": "@hia-doc/dotnetdoc-spec",
+      "entries": [
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec",
+          "target": "src/index.mjs",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-aspnet-endpoint-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-aspnet-endpoint-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-aspnet-endpoint-extraction-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-aspnet-endpoint-extraction-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-build-warning-classification-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-build-warning-classification-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-build-warning-classification-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-build-warning-classification-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-csharp-source-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-csharp-source-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-csharp-source-extraction-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-csharp-source-extraction-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-markup-comment-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-markup-comment-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-markup-comment-extraction-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-markup-comment-extraction-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-project-discovery-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-project-discovery-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-project-discovery-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-project-discovery-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-source-relation-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-source-relation-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-source-relation-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-source-relation-1.0.0.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-xml-doc-extraction-0.1.0-draft.schema.json",
+          "target": "src/schemas/dotnetdoc-xml-doc-extraction-0.1.0-draft.schema.json",
+          "canRequire": false
+        },
+        {
+          "specifier": "@hia-doc/dotnetdoc-spec/schemas/dotnetdoc-xml-doc-extraction-1.0.0.schema.json",
+          "target": "src/schemas/dotnetdoc-xml-doc-extraction-1.0.0.schema.json",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@mandolin/jsdoc-plugin-hia-sys",
+      "entries": [
+        {
+          "specifier": "@mandolin/jsdoc-plugin-hia-sys",
+          "target": "src/index.cjs",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    },
+    {
+      "name": "@mandolin/jsdoc-theme-hia",
+      "entries": [
+        {
+          "specifier": "@mandolin/jsdoc-theme-hia",
+          "target": "publish.js",
+          "canRequire": false
+        }
+      ],
+      "bin": {}
+    }
+  ]
+}

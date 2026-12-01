@@ -1,0 +1,3295 @@
+[
+  {
+    "name": "@hia-doc/browser-panel",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "8a99188df3f2fa7ce100b73e723c28a3324ad23e7bf0b7db86bb0319caf72ca9"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "3756f63b91e7c89d992a0292b00fcf3054275067ad5306d8c9a48689df5c5df8"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "46d447ec6a9a8608d876dfca86f326cee1e51d73ae976b1cf3beafe7a9fa5a47"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "7ab700fb5fa11cd7dce93605c769846af70512a7c14efaae32be75ebbc8da7ef"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "2a7a7dcc0315e19145fcb3395a602df91bd1a4eeee00e24f5c61c6942626a7d0"
+      },
+      {
+        "path": "package.json",
+        "sha256": "5ebe6133739e28d4ac0c47954b385ed79644a15cb619ed2d1284193000829d68"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/cli",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "81805f508753493dbe81b5d98ff5dea733c713652def923d5857dc035c52af59"
+      },
+      {
+        "path": "USAGE.md",
+        "sha256": "88917987b9e6f6385170d974f830b2dc3fb1aad94864eeff55ba15c9806f49bc"
+      },
+      {
+        "path": "dist/business-flow-documentation-handoff.d.ts",
+        "sha256": "0a3e215b2eb7fa605afc9e896ff621d41fafc2561d0f2d7bc5ad72a570576f9e"
+      },
+      {
+        "path": "dist/business-flow-documentation-handoff.d.ts.map",
+        "sha256": "185e97197e12312eb9fff795f31c92b2902125ef6c56b5a3cb271558be04091f"
+      },
+      {
+        "path": "dist/business-flow-documentation-handoff.js",
+        "sha256": "0cc4cf9a2971714497a20e814834e823ff6fe2a462a3e39392b53a20c7f4fc37"
+      },
+      {
+        "path": "dist/business-flow-documentation-handoff.js.map",
+        "sha256": "a0f596e70a9c1b5bb4d2ba8ae6d89cbee575c7a5701eb6cde94475c2fa83c4c1"
+      },
+      {
+        "path": "dist/command-content.d.ts",
+        "sha256": "1c6ae4dfc007030b8115e361db0c001b609d371cad08a3e98aec93ecc4917c5f"
+      },
+      {
+        "path": "dist/command-content.d.ts.map",
+        "sha256": "1ddbfe614874805f2c124a97a7e8dc6696aa195919fd82b93f57275e447db7bc"
+      },
+      {
+        "path": "dist/command-content.js",
+        "sha256": "04ed5a931f53ad13c7f1b93c0fbdc9222d223a66755bae56c3ff3062eac680d1"
+      },
+      {
+        "path": "dist/command-content.js.map",
+        "sha256": "f7a657b6ad8ecaf85c08d4a0232d1e2fe88a930c9d149c62bdf64039114918d5"
+      },
+      {
+        "path": "dist/command-documentation/declaration-observations.json",
+        "sha256": "70b9a8907b814a192c0b7ee87b307e0b11328505281987fd00394f5f117aee5a"
+      },
+      {
+        "path": "dist/command-documentation/description.json",
+        "sha256": "996d50390df7ae867a32d769a3056d5207cc653b1dd308497b42fc53039acee5"
+      },
+      {
+        "path": "dist/command-documentation/document.hia.json",
+        "sha256": "fb37152b08b0ffbe520df77923337352210506cba5816c1c1d1f5d6f177a0d62"
+      },
+      {
+        "path": "dist/command-help.d.ts",
+        "sha256": "d58c67d26a3fcf3527867770dcadf18a4646526f393f98513381e89003baf0af"
+      },
+      {
+        "path": "dist/command-help.d.ts.map",
+        "sha256": "e3134ea4a390485cea56a7562bedf526e799fe6da1781c3ded4bbce559e69699"
+      },
+      {
+        "path": "dist/command-help.js",
+        "sha256": "5e6aff1276c794a1e9808da6e612a83260e7bf1bcf2ac258c42b1e1f3f9d548b"
+      },
+      {
+        "path": "dist/command-help.js.map",
+        "sha256": "04c86670192426585733bff240460ba4e84ce34b607e64db77730cf149463ce5"
+      },
+      {
+        "path": "dist/coordinate-verify.d.ts",
+        "sha256": "1a28abb6829ae5548feb808597d4509546bc2f70a968dfac5952bb256a58af7e"
+      },
+      {
+        "path": "dist/coordinate-verify.d.ts.map",
+        "sha256": "061c53f0d27ad648f0a3ce127dc19a64335531900c09654ecfabb2a2a4302ce9"
+      },
+      {
+        "path": "dist/coordinate-verify.js",
+        "sha256": "e8f66b28d3d5e572125dcf80e61e50efc60f4e254ec088cfc62500a7b4fb69e2"
+      },
+      {
+        "path": "dist/coordinate-verify.js.map",
+        "sha256": "8c7f5eee3ef929c02ff52d88087763be58f2176533ef21f39a37fbaefbd6828e"
+      },
+      {
+        "path": "dist/enterprise-owner-workflow.d.ts",
+        "sha256": "98484c6bda78ea4787fa9b0177006e19700ac8ab516519cb751bd6d43b601191"
+      },
+      {
+        "path": "dist/enterprise-owner-workflow.d.ts.map",
+        "sha256": "a70076479c77292b47026fa58c29e17e116334452ae016fc868b36416dca46fc"
+      },
+      {
+        "path": "dist/enterprise-owner-workflow.js",
+        "sha256": "3051be8c95a5e218b236a7f3e9e18fc82e1f5702c25990137de61685b0a54257"
+      },
+      {
+        "path": "dist/enterprise-owner-workflow.js.map",
+        "sha256": "5aec52e11c324f6b4d3a493f005605799b4f9a652b817bd40bb602089b94d0e4"
+      },
+      {
+        "path": "dist/html-authoring-source-comment-integration.d.ts",
+        "sha256": "9361361d82295eb4878d6482c3981fbe8496b5222c0e68e2183c40115ccc477e"
+      },
+      {
+        "path": "dist/html-authoring-source-comment-integration.d.ts.map",
+        "sha256": "6a39de2b4feb13787ce35a1be1079616c3157c2054483eab1d85d6ea38f4cdff"
+      },
+      {
+        "path": "dist/html-authoring-source-comment-integration.js",
+        "sha256": "1dc96ed5936c90eb8436d98e1afc062d9ca0997a1caa4e81a69ff4ed51d22830"
+      },
+      {
+        "path": "dist/html-authoring-source-comment-integration.js.map",
+        "sha256": "285dfb4b5118148d428ef6b9fcbad3751a9bc161011c9c3f9b0f72397ee5fb7e"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "24c596684a5fffa2d25bf58ffda65d226016e96ac2dc255b730be900b14535ae"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "10499c336021e04c1b688521a548035e862d282338a0396abd86fc4223ba4767"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "bc6ce7a7e6fe76970254964e9044897ea3b593683870b28623c04679a1789bf7"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "4aba8015069a164af5d2b3bcf2002f6cb3d77e2d71febf25675905cef928d7a3"
+      },
+      {
+        "path": "dist/owner-adoption-kit.d.ts",
+        "sha256": "680dda60eed3ca6d5f89ee27ff69622bf94590f4ecc3eeba474b3184b073e36a"
+      },
+      {
+        "path": "dist/owner-adoption-kit.d.ts.map",
+        "sha256": "876b50bc2252988acbea9a47926496fc955dd4a65018c433eceab0692f0ea541"
+      },
+      {
+        "path": "dist/owner-adoption-kit.js",
+        "sha256": "ec18c47a3a97dc4573f38db0698beacd7cb2ff402b9afe4e50935317246cf14b"
+      },
+      {
+        "path": "dist/owner-adoption-kit.js.map",
+        "sha256": "2cb4f06cef4fed5eaba2702dc0c1f087c02dcb65c7327bcb20361aba1a17a0d4"
+      },
+      {
+        "path": "dist/project-source.d.ts",
+        "sha256": "d3b2fb6e3bbb779460639e822b0a3fcb292c51729925815622d9e08a65d9a581"
+      },
+      {
+        "path": "dist/project-source.d.ts.map",
+        "sha256": "57bc1adc2a37e56311ca1b33bf8138d9f3d7297386c0a646c377ba9e2fd2551c"
+      },
+      {
+        "path": "dist/project-source.js",
+        "sha256": "f91ed26e0d2fcc123280ad48cfc34e51be88095d7d5ca0ff51d12d25bb95eb65"
+      },
+      {
+        "path": "dist/project-source.js.map",
+        "sha256": "fd06b706b29b8d4a2fd7827bb9f06239cb102f022b3e13978a31fadcf187fad8"
+      },
+      {
+        "path": "dist/route-history-input.d.ts",
+        "sha256": "103bf6f7642fe2725be4d38e5b6b16134dc4bde3920ae5105c662de4ca300bab"
+      },
+      {
+        "path": "dist/route-history-input.d.ts.map",
+        "sha256": "471173dd49745797e9e20ed3bad3a754228b3341b5c12168479f08486dd9bd4d"
+      },
+      {
+        "path": "dist/route-history-input.js",
+        "sha256": "ae3c5c437de79db4cb0ccc2ad5f4a503c4ab03fdc9c68b346cf1e2c07c1d7ee5"
+      },
+      {
+        "path": "dist/route-history-input.js.map",
+        "sha256": "ede97699c89ad9219e69b08329ceecc5ff490f0fedf9ee6b9ee6d67f40295846"
+      },
+      {
+        "path": "dist/target-acceptance.d.ts",
+        "sha256": "14aa7db403a2416c0bbb6826d2b3d75a3e0c17e55e2bf0cc032e120e02e1f51d"
+      },
+      {
+        "path": "dist/target-acceptance.d.ts.map",
+        "sha256": "8bb50b1167ea4abd54bf8f4ba8f4e34fd37d4457891b58d34da5f5a2eede02d0"
+      },
+      {
+        "path": "dist/target-acceptance.js",
+        "sha256": "1d5eb40f5e8601ebdae21c0113a9f75d2044c759ee10089a6aef629470f23b96"
+      },
+      {
+        "path": "dist/target-acceptance.js.map",
+        "sha256": "415495c026720e4a353bdfc78da7e66d09ff7bba50947694fbfc7a87dd90ae02"
+      },
+      {
+        "path": "dist/target-continuity.d.ts",
+        "sha256": "621d207eec0095b066c0145cc8a081b2b74f5d988e47f064a4f982a34c533a00"
+      },
+      {
+        "path": "dist/target-continuity.d.ts.map",
+        "sha256": "b56bd172e1ea7dd0ecc2994961a9f32472d5993cf72a5440a1ca7f014e702be7"
+      },
+      {
+        "path": "dist/target-continuity.js",
+        "sha256": "73de7f69500ecdd6ddd232f453e2a094b7a09e44ecfc26530d879e545ee7db96"
+      },
+      {
+        "path": "dist/target-continuity.js.map",
+        "sha256": "c45a54fffb3a55baed31b6d60620426348fd36194b773277bdf4c0139e6a175c"
+      },
+      {
+        "path": "package.json",
+        "sha256": "6c2b78890ef7a0293556022ab821dc94d0ea61fe128233aecfdbde8954dcd589"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/config",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "9040a967c97f35ca57cae88216d1ea593accd639a43d4ea912ad04ca62f9b83b"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "18915c3eb4c4de3ba3766573769259d8efe1fd1c871cf75633b34a824785d1ce"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "b5cfef5fccbd6c2c78696a1174b2ca90d389bcb669edca989fed0278797ad7ef"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "eaba2419d38e2dac91787d12c9e107a2b3009992d6ebbb3d800dacf8a37edc3a"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "87d62e755513822abde0c1c349bc4379297f1a674db3297668cad443caf47f4c"
+      },
+      {
+        "path": "dist/manifest-json-data.d.ts",
+        "sha256": "d76791c9200745c2e8773f8b9e703d9b404ef40db400596d90aa2ade506dfcc9"
+      },
+      {
+        "path": "dist/manifest-json-data.d.ts.map",
+        "sha256": "e84d5ed1637b2dd8a77d399523612196b732377eeda9836514dbc899af2e96f2"
+      },
+      {
+        "path": "dist/manifest-json-data.js",
+        "sha256": "651857c9b368477ee5675f25893e0f78b0bbc8be25df3e4aa58411932a1a8ceb"
+      },
+      {
+        "path": "dist/manifest-json-data.js.map",
+        "sha256": "084350ce6970c8caa31ec894c9011ce8a2fdbe1d3bf9a1610604de95f05a0ea4"
+      },
+      {
+        "path": "dist/project-manifest.d.ts",
+        "sha256": "4e9dbcbeeed98d2ddae4a1a4fc9597ba6bca67063583a2ff03b9be6afe9ebdde"
+      },
+      {
+        "path": "dist/project-manifest.d.ts.map",
+        "sha256": "be76f7c2a9905ba0a2473a1d4d293e473a0a3c17907635dc693f8c2517dc9d5b"
+      },
+      {
+        "path": "dist/project-manifest.js",
+        "sha256": "2edcd2d701acd917ad1506fd9f089a1ad937545d196f67d0196d659680324fee"
+      },
+      {
+        "path": "dist/project-manifest.js.map",
+        "sha256": "004c44fd4a3526d79039b77265e0c8853ae3efee27298d835f98e9459109b8b5"
+      },
+      {
+        "path": "package.json",
+        "sha256": "818457a891559a8aad5d3812fd924576252a9b41184095e4d04aee7af5cb0000"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/core",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "0b8403ed16c1fc48716bb89edd324facc8df74cbe11f6079f200802273e302aa"
+      },
+      {
+        "path": "dist/business-flow-documentation-projection.d.ts",
+        "sha256": "42ffd377bd72c9b57c67314f6f7dd10003857931ab153be9bdff6755b480b64c"
+      },
+      {
+        "path": "dist/business-flow-documentation-projection.d.ts.map",
+        "sha256": "6d408de414f61e51715fd106b6ab3727ef1ba3aaa5037f1ad524b0e66a83ead7"
+      },
+      {
+        "path": "dist/business-flow-documentation-projection.js",
+        "sha256": "4d464858b0d219bf8bd377fa6a3c962415cd336eb3b734d2e5f049fb4e5eaa41"
+      },
+      {
+        "path": "dist/business-flow-documentation-projection.js.map",
+        "sha256": "916e8bfb766e447ae8283656a1fba946614f0c330b682e14672f43523a6802b5"
+      },
+      {
+        "path": "dist/business-flow-documentation.d.ts",
+        "sha256": "75b1a66fa7d4c59e3ca19a3c504c9a4c1b11854ed94945fc9add3ae314747110"
+      },
+      {
+        "path": "dist/business-flow-documentation.d.ts.map",
+        "sha256": "fd174d403107668acecbd71a27a261842040d1a8820f26bde6dd789a91baf269"
+      },
+      {
+        "path": "dist/business-flow-documentation.js",
+        "sha256": "479ec36d0f03af78bfe5ab612284505933dd12539d7d83d3ca73fa68510f659f"
+      },
+      {
+        "path": "dist/business-flow-documentation.js.map",
+        "sha256": "3412385282415f97dec035140086cc4ed34ad582028601eceae51c300b1f9ca8"
+      },
+      {
+        "path": "dist/command-documentation-model.d.ts",
+        "sha256": "00d8ffd23ac9942370ca85ac264355170e548863c5259142eef2d079c5180b74"
+      },
+      {
+        "path": "dist/command-documentation-model.d.ts.map",
+        "sha256": "b162c687cff1d87670dfe9446625858c0c21f560c69d90e7005c1497ae68d2c5"
+      },
+      {
+        "path": "dist/command-documentation-model.js",
+        "sha256": "94db69df33237af151abfd2c894d96f46c3c962f15aa8770add2d71d224fee92"
+      },
+      {
+        "path": "dist/command-documentation-model.js.map",
+        "sha256": "88bd36fc2a70ba1aaca5e3ae3abcc27d309b1f48aa172262510b6379f5694b18"
+      },
+      {
+        "path": "dist/command-documentation-producer.d.ts",
+        "sha256": "7d45110276eec50668e8111643353fd89690e14af093e36413426b9a87904ccb"
+      },
+      {
+        "path": "dist/command-documentation-producer.d.ts.map",
+        "sha256": "d3d904437e5ff8990d7f7e7ac3022723c1252195287767840921f37f93835aaf"
+      },
+      {
+        "path": "dist/command-documentation-producer.js",
+        "sha256": "eba1df0abdb3b47d4c58d9b1e93726c0a1bce47b83c598536a146769cd5768fe"
+      },
+      {
+        "path": "dist/command-documentation-producer.js.map",
+        "sha256": "ebe9df57450f8f544e80da576651287344218c7b77f80ec11d334b4d44d12705"
+      },
+      {
+        "path": "dist/command-documentation-reader.d.ts",
+        "sha256": "ac0af9eb5fb5253fe32170133643c300d34bd6752e9c72b83e4ad3f27ca050c7"
+      },
+      {
+        "path": "dist/command-documentation-reader.d.ts.map",
+        "sha256": "1a1607e9d0ce6991c0be494dbbff93cf76c17f1a0fc132c853f3802f76b7d69a"
+      },
+      {
+        "path": "dist/command-documentation-reader.js",
+        "sha256": "fca09924b87bf13e40a0f002edc9c58803b8f0a9278443c6055683d7ca800ec4"
+      },
+      {
+        "path": "dist/command-documentation-reader.js.map",
+        "sha256": "5e0cc1f8e91ad93a075b59a22aa8dd3ff87a70bc0a566a48424859d85b011e3a"
+      },
+      {
+        "path": "dist/command-documentation.d.ts",
+        "sha256": "d746ac4325d80034dc793107d792ceca7718ac2af43d0542b1fdd5875b6021bb"
+      },
+      {
+        "path": "dist/command-documentation.d.ts.map",
+        "sha256": "f877744226006e586233e95e9f2877c8cc0402cdbc8bc483aed0de612b48b5c6"
+      },
+      {
+        "path": "dist/command-documentation.js",
+        "sha256": "9ae455c74e4ca01194879d0d3fe8b0bf1b47dc4da2e360ecd9fa3a18a78601c1"
+      },
+      {
+        "path": "dist/command-documentation.js.map",
+        "sha256": "0a96458850e451c5eea1f8f8bd10d8866a5e7086eb8756b46bbc5e8e798e6b8c"
+      },
+      {
+        "path": "dist/diagnostics.d.ts",
+        "sha256": "f0aa668b0e939df9eee2642dbe0b0ed56161d47e599cc2c69ab2fbce19a97607"
+      },
+      {
+        "path": "dist/diagnostics.d.ts.map",
+        "sha256": "1f9cfa25b1c94ecf04512a408046c033d9a9def9c3103b27d70102da0f4bf1af"
+      },
+      {
+        "path": "dist/diagnostics.js",
+        "sha256": "ddda459f12831ad2b126fa182891634f2b01006e3d580eaeec7697da58be78c5"
+      },
+      {
+        "path": "dist/diagnostics.js.map",
+        "sha256": "ecbe03b9a93487e54221dfe6480bedcb693af7d7a54e22b75e60498af948d097"
+      },
+      {
+        "path": "dist/documentation-presentation-profile.d.ts",
+        "sha256": "c8d9b3cc93d5cbff3f48e73049d4b17db7f9b9d58a347f50b67d3e8654dabf43"
+      },
+      {
+        "path": "dist/documentation-presentation-profile.d.ts.map",
+        "sha256": "d971871de4752babf7b75f4fddf808479f3dce9838f994f97af98f298dfb3102"
+      },
+      {
+        "path": "dist/documentation-presentation-profile.js",
+        "sha256": "916634f7e35a0920b3cb9bad0a4193dbb73d65eee3f4b535910938ca7b052041"
+      },
+      {
+        "path": "dist/documentation-presentation-profile.js.map",
+        "sha256": "783c38d32ee7ecd4d553cd4bc1c248014d8efb9516f1bd0a5e9b0d2eb80ce99e"
+      },
+      {
+        "path": "dist/documentation-quality-review.d.ts",
+        "sha256": "ec98e51215c3c2fc1371ce35df1cd1565dce520c2c3e5768cc293a30f9fc519f"
+      },
+      {
+        "path": "dist/documentation-quality-review.d.ts.map",
+        "sha256": "218bdd2ed8ef4930f5c09816ed736ab03dd1af2ab62bf84c8bc403f05e4f049a"
+      },
+      {
+        "path": "dist/documentation-quality-review.js",
+        "sha256": "a9711e4f17e38cf245980fd60da21d406ff93ac159402998c373e8b30dbd1c0a"
+      },
+      {
+        "path": "dist/documentation-quality-review.js.map",
+        "sha256": "715b9915e4630a354144d9edb176522da0fb62d59f01a52ab467d9c105ba194a"
+      },
+      {
+        "path": "dist/documentation-terminology.d.ts",
+        "sha256": "fdf461235a0f2d417771ee1a0dfccecda192aeff43305ea417cff411bf105fcf"
+      },
+      {
+        "path": "dist/documentation-terminology.d.ts.map",
+        "sha256": "88671f77e07293322993c151ab4ecf61eff33bb0070ca0c3c7feb53869bb90df"
+      },
+      {
+        "path": "dist/documentation-terminology.js",
+        "sha256": "74d8e8be44f4f08dea7245bd4b4aa31c04f0791dcf9b60f9cfc7eafcafc3fe6e"
+      },
+      {
+        "path": "dist/documentation-terminology.js.map",
+        "sha256": "f5d335fc3f745be259fbdaf4e2acc17f242a96637947ca0dca54782241893012"
+      },
+      {
+        "path": "dist/documentation-ui-locale-completeness.d.ts",
+        "sha256": "382d774f819fff70e316945523d9a4efdbe2d210ede61a21d641705ebb067da8"
+      },
+      {
+        "path": "dist/documentation-ui-locale-completeness.d.ts.map",
+        "sha256": "7566462aaac55718865da21b79e99f138292e7cf7220c963ff6d06894134bf0b"
+      },
+      {
+        "path": "dist/documentation-ui-locale-completeness.js",
+        "sha256": "7c24acb38b85c6d003318286c1815e5762e2bc4cb821feb964ca954041ad328f"
+      },
+      {
+        "path": "dist/documentation-ui-locale-completeness.js.map",
+        "sha256": "0c10a6cd78e72e50c42ec4a5921f9d989a4b13a1b04bdc26376a29eb9707814a"
+      },
+      {
+        "path": "dist/fixtures.d.ts",
+        "sha256": "be5fb62616a52f14aab2e5a6dea0d30a162a8992e82fed4790eb3ce247c55e4c"
+      },
+      {
+        "path": "dist/fixtures.d.ts.map",
+        "sha256": "abfff3e4b58d132ecd475089c649f399b25ca8ce49d44cf4eaf9b5ecc1cf2b87"
+      },
+      {
+        "path": "dist/fixtures.js",
+        "sha256": "7bd89f6c90308e928a6338e707c524ecdfccea3677e0dda75d4b9d2601bd12da"
+      },
+      {
+        "path": "dist/fixtures.js.map",
+        "sha256": "5dcf5724f65e7f6017a0521eb23fe1f12d7e84f01991c36ad262c09eabe52055"
+      },
+      {
+        "path": "dist/i18n.d.ts",
+        "sha256": "c7e539ca42f5add9b70723510da860ae7b3c991261ede354e5d6095fce1dee59"
+      },
+      {
+        "path": "dist/i18n.d.ts.map",
+        "sha256": "4f43284052c3426ccbf5c3110683937deb11fb69bacd9baabddb481a5525ce35"
+      },
+      {
+        "path": "dist/i18n.js",
+        "sha256": "129ec68e44e56dd87f677b7d9e7968f2dc8b6cd7d7d50b379838e2d5cad9e26d"
+      },
+      {
+        "path": "dist/i18n.js.map",
+        "sha256": "51eb37e3665858bf233f5c623c438c0003cf0152f9733144b60259b132c00444"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "6152a0f25a8ffc3263bd5f2b2eeee8aade4769f6afb8685a5e21aff353d075db"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "cfe39c3ec767464330dd378733b08a1876c73ea63b7f288a83b7ecf168d92593"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "a025fbac3790e199fce95f929f5741d28c528566908269b640af68da136ed7e8"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "312364db89511adafc591c293dbe939c080ab05461dee883921c7096099ca8d2"
+      },
+      {
+        "path": "dist/json-data.d.ts",
+        "sha256": "740e2b6bb2948d496fd06d030a325ab38afb438b109a3fd01ef6624c0a63a763"
+      },
+      {
+        "path": "dist/json-data.d.ts.map",
+        "sha256": "141f429b6327d47020368fa7ee17d0f177f70bb762681145f638d7749276f6dd"
+      },
+      {
+        "path": "dist/json-data.js",
+        "sha256": "e9caee3472252cd55c268c14571c2be5dbc59e02bf55f01f0d08fb300ef91abc"
+      },
+      {
+        "path": "dist/json-data.js.map",
+        "sha256": "4cebdb48793512a04cc6c6572c9392bb3bceafb20016119233fd0130b1e8bf31"
+      },
+      {
+        "path": "dist/locale-resource-declaration.d.ts",
+        "sha256": "3179e94dd2206381292f8dcc93d31df1bac7a7f8bdec92184c516b8c5f685ba0"
+      },
+      {
+        "path": "dist/locale-resource-declaration.d.ts.map",
+        "sha256": "992f11ae2d844cfaeb0569f2898ad06b0d8e9c54249b8600c96657e31546229a"
+      },
+      {
+        "path": "dist/locale-resource-declaration.js",
+        "sha256": "2ab78448ca8d450e7533ce0e1f8d38e3b1ce84d4394474d46d99e1f22e0a04b6"
+      },
+      {
+        "path": "dist/locale-resource-declaration.js.map",
+        "sha256": "5da9b61b05a7d09ae799defd8863ca5f9143f82bfb4269d21b2598aafbf1a3ca"
+      },
+      {
+        "path": "dist/locale-resource.d.ts",
+        "sha256": "1abf7b7121d517ccf4c657fff89c8630f0ffa0a2558065c51580e02de2c28111"
+      },
+      {
+        "path": "dist/locale-resource.d.ts.map",
+        "sha256": "191509fa541392a99cecaafb21a97dded33cf80974bdac7e0664ea7c102c07db"
+      },
+      {
+        "path": "dist/locale-resource.js",
+        "sha256": "4e01b9f6af65a1d7a3a0d3fc2aecc9ba6fcc5b2a3cee789b81857935bacd2b18"
+      },
+      {
+        "path": "dist/locale-resource.js.map",
+        "sha256": "7aac30ade1238e24e3db7e984fc5a2a46248d7b23ef67cc0646b3364557fc5e4"
+      },
+      {
+        "path": "dist/model.d.ts",
+        "sha256": "88e7e6bf8e09184c8fca30231e0445576f9b7e0cef95e0a8f56c78aac5c10e47"
+      },
+      {
+        "path": "dist/model.d.ts.map",
+        "sha256": "6a7982f89ac0eeb95eff8760ce80b5a562a97b73f9b75b692f5f6092a7146e27"
+      },
+      {
+        "path": "dist/model.js",
+        "sha256": "36e28a079bfa3b3fa6938fc926e2cbee86a51f87509c37bd3acf4e0aba8148ac"
+      },
+      {
+        "path": "dist/model.js.map",
+        "sha256": "5f457b9ae44652465eabed3f81acf378bd59c448eb7d3450d230a55511e27951"
+      },
+      {
+        "path": "dist/protocol.d.ts",
+        "sha256": "3ada11f8eea710e47cbab6ed7522c1fa12010bbfb950180af8cbe645ceee1561"
+      },
+      {
+        "path": "dist/protocol.d.ts.map",
+        "sha256": "08ffaee6a95c0a32e4f543fdbaf44585f58d49f1f730533cf0c07e8f198bc23b"
+      },
+      {
+        "path": "dist/protocol.js",
+        "sha256": "220bee634873258a638868cdb46bbb1fe0392c4a7dc3a90da292f1fbb4ebaf99"
+      },
+      {
+        "path": "dist/protocol.js.map",
+        "sha256": "206ec60a8158ddc121f11a8721fd750d838fd8188b928736beeaa32aed3a543c"
+      },
+      {
+        "path": "dist/schema.d.ts",
+        "sha256": "850432697f255ec18fc279f4394db04493934a3ec3f16055fb1599e0e8e021a8"
+      },
+      {
+        "path": "dist/schema.d.ts.map",
+        "sha256": "c02ffb10e3de8298de073c7bd28ca3a35bba81c0d5325883a3b18f6c15591855"
+      },
+      {
+        "path": "dist/schema.js",
+        "sha256": "4132cb41986ac7840858bbbc88d31624a7346113eb40478bd0578e31faba7077"
+      },
+      {
+        "path": "dist/schema.js.map",
+        "sha256": "160b9b0b9e2af7916df6900be8946205b953a4dad379749b97b431a884b57bca"
+      },
+      {
+        "path": "dist/source-comment-projection.d.ts",
+        "sha256": "267b6376f405e5de369cb08841032d7e6ad53d5bd2d7a4d4d20cadb2ce303471"
+      },
+      {
+        "path": "dist/source-comment-projection.d.ts.map",
+        "sha256": "aa5d48ed9a90f51fe1d27407326f95d15de8829353b283af2ac9749b56e1f423"
+      },
+      {
+        "path": "dist/source-comment-projection.js",
+        "sha256": "1b12466c1377abb7aa1ff7d11c81497b2b7e57c5f24e0a1e15136e9cc97ae8f8"
+      },
+      {
+        "path": "dist/source-comment-projection.js.map",
+        "sha256": "97c6050578fa1fef1ce4ca15cdbde57a0e631c71824c4e1eeb0a4bcf2aec5fd2"
+      },
+      {
+        "path": "dist/validator.d.ts",
+        "sha256": "a43e70b957d85db7def8337c6bceb88459a5f66300fd4968be36c1425b0fbba2"
+      },
+      {
+        "path": "dist/validator.d.ts.map",
+        "sha256": "5166399784afd53a22ce9bf8edbc5fa9a69fcfbe24e40f8c5d23fe79f1425c0e"
+      },
+      {
+        "path": "dist/validator.js",
+        "sha256": "1054f0fa7794946853fe5a8e8af9ec4bf115b86da342adf903433454638a4001"
+      },
+      {
+        "path": "dist/validator.js.map",
+        "sha256": "f3b1926226bcc321ee918e2f5b2a8d5ed18e2479993d43899e3c298589848390"
+      },
+      {
+        "path": "package.json",
+        "sha256": "a3e7cd3fc76bed36215949f69d1db76fdc806249b29146ef8cf6c7d1ad8d0f58"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsondoc",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "0bff08f0e8a7e1eec6d768daa09722782f595e65462f368692434ae136ad72a8"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "394fd7aac69303d92feabd192511a40b081cc82c9795b037659d67f383a04b15"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "96abb992a586f53a0a1e52b2ea16db7498f96eeefa614430bd73c10b9b7da4e3"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "5ff1594acfac27bd3a88298a45c9a460c6881e96e8c02997e349929556401799"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "0d2c197969cc7760d82fc04f857652514a0b649944a16677da1182f273e84df5"
+      },
+      {
+        "path": "dist/producer.d.ts",
+        "sha256": "fbbddd88d887f5ca39888b48e5ea54f79fa21834c799c4c2a6eb30b8a4336780"
+      },
+      {
+        "path": "dist/producer.d.ts.map",
+        "sha256": "57d2757c62a079b8cab97f61db05393560b3753794c8430bd65159db3e32a012"
+      },
+      {
+        "path": "dist/producer.js",
+        "sha256": "ce8970c19350898fd1b8efa2b16195564044383bf5c81d3ad6b2042eaa9ec96a"
+      },
+      {
+        "path": "dist/producer.js.map",
+        "sha256": "d7764af11fcbb314e54830a3ee9bcd63e23bb969988cd08119aa14d2cd16a017"
+      },
+      {
+        "path": "dist/resource.d.ts",
+        "sha256": "5bcfc98b9590708a61941143ca594793a70a5ec3e9d727c630268c928869a3dc"
+      },
+      {
+        "path": "dist/resource.d.ts.map",
+        "sha256": "d0da4149b6ea6e597a21de2e625167e286c3307913a40742ef40d156b45c65d5"
+      },
+      {
+        "path": "dist/resource.js",
+        "sha256": "4cd32175d7fb0daba540c2cc228a3a00232e18b550ed966966f69972789b378d"
+      },
+      {
+        "path": "dist/resource.js.map",
+        "sha256": "b3c6d27c0535926b9fa302a1ea2f53a3eb24fdbe3e2f7fce94d44a328acad583"
+      },
+      {
+        "path": "package.json",
+        "sha256": "09be85efbacbb5c4ec3f1b405c58fb2b8e4501f66b0ae6fe9da75524258fb31e"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/parser-jsdoc",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "13455cdfd88d344226032b16e7b5f7b38a42b46d84b5fd308c91d655cd64f5c7"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "7e2cc80aca2403ee202dd518dced56b870e29af8877f57eb8ec4cb20c1ba86fe"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "3d0e7081f8cfad80a897d6b972035eda02de71fe5d951e6effc6e186c7bd0921"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "acce80b8146d5764f81b51ce9ed5f050f81b3a4aeb20aa91af394f7f04239c60"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "61e52c06e4980daba048e166400a75b3d7b09379fe17e38b78c462ff62e00707"
+      },
+      {
+        "path": "package.json",
+        "sha256": "22750be1df7f53ca5ffe5cc4cba7ad51f7ec94c5ce5955d7e2e776ed886af5c4"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/plugin-sdk",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "8e2e0991bd0ae9537c71c1b58a792339b4ca5ee85b5b53e0c675b739195d2b4e"
+      },
+      {
+        "path": "dist/artifact-derivation-evidence.schema.json",
+        "sha256": "cd772b6aab715eaeea8334bbd624105a59c0fe637245c1a1c33b9397cbf56dfc"
+      },
+      {
+        "path": "dist/constants.d.ts",
+        "sha256": "3171be2fb7c6e67cd7931562f254afda6e73a125969f0a827d002a03d44dc93a"
+      },
+      {
+        "path": "dist/constants.d.ts.map",
+        "sha256": "2a959540832bb8f69ec3efcca6470a5bbc9f4e8600128a61c1af8a6a702e54b9"
+      },
+      {
+        "path": "dist/constants.js",
+        "sha256": "79c953600e589ecb5a3999bd2442d539b0f469207949f3842388b9e176789173"
+      },
+      {
+        "path": "dist/constants.js.map",
+        "sha256": "85be1dfdff349263e367ef4270a7159391d435249253735f2c8fa72d0505a7fe"
+      },
+      {
+        "path": "dist/derivation-evidence.d.ts",
+        "sha256": "1601061a29c5508b528c7c1235507dc1e4401309ccb769317b7fae52a32fcdb9"
+      },
+      {
+        "path": "dist/derivation-evidence.d.ts.map",
+        "sha256": "dff0b789992024c078a755ad5b5717cf263dae46c6e73b942331d7a95fb411e0"
+      },
+      {
+        "path": "dist/derivation-evidence.js",
+        "sha256": "b014fd01a912958d88dfb736ef0915814f8f42a3ab4606f48936503f235a1091"
+      },
+      {
+        "path": "dist/derivation-evidence.js.map",
+        "sha256": "2a1c51c6fe24835d9256907ec7fbdd470ce90793e082b9e0a1e32fc500d6bb4b"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "a1e172b36790d04d017c5a944bc0860a8530f5f1fd2647a68fc50ebe15f9ac1b"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "14b11d1ecbf472202216fdd6ba939ca530c452db26687e466fc1d7386272ddfa"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "4bd2f3d9d60b0a4b541564c40c9037bbb0801d027266165a9b2eae308d6b45c5"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "498b10df8b8979eb697b1626421c0abd8ed9bd3750d798ccbd0382bfa1a49e07"
+      },
+      {
+        "path": "dist/plain-data-initialization.d.ts",
+        "sha256": "4377b00188732740fe857cb3b2fd98664665ff4fae5f6e2db9de1a4c92e2df77"
+      },
+      {
+        "path": "dist/plain-data-initialization.d.ts.map",
+        "sha256": "bd7d50a7a35c94d007baa2b0dd37c55ad32a3fddea9bbb78f43ff9798f103baa"
+      },
+      {
+        "path": "dist/plain-data-initialization.js",
+        "sha256": "ab7ad5e1d6f51484cee3425b2e64a9ef90d46668805fa962a48c8c4e1ef9309e"
+      },
+      {
+        "path": "dist/plain-data-initialization.js.map",
+        "sha256": "f21125466f468411cd323cb33374ef904eb433e46b5cac33f4262c66c7cc7b9a"
+      },
+      {
+        "path": "dist/plain-data-initialization.schema.json",
+        "sha256": "5bd6d904266c2e6f618b8d36d847a6078623f2c97cb67741f221f31dafc05a5e"
+      },
+      {
+        "path": "dist/schema.d.ts",
+        "sha256": "82a41d9010bb7285dc6dc8f45bca5c4443aeb61213fa8839ae27bfd1026bfb88"
+      },
+      {
+        "path": "dist/schema.d.ts.map",
+        "sha256": "cdb3dc2626465fc04882e9c0138677dc771cd3e2b5a03525886a86da32e864e7"
+      },
+      {
+        "path": "dist/schema.js",
+        "sha256": "8d8bbd46351162ef801136fdb98625f9c891e5104f351b5125047a9040081cf8"
+      },
+      {
+        "path": "dist/schema.js.map",
+        "sha256": "a24edd074b1a44271f5f34ee97e867b4fcbe82985627e28151fa87cbc92c8b97"
+      },
+      {
+        "path": "package.json",
+        "sha256": "a5436912495c99d865f903fd786344bbec16e699b62b908df9598f6134b2cfb0"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/profile",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "f8840e39cf3679cc6192cec96cf6fc439a9f948d4922e9d6176541f769edd087"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "dbee4e444958c4e6aaee6ffd2e76658169eb0b0d023c7732c0220f22e24e6465"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "9de4cb6ad1d3b037ea99767ab3cfe78fc0c37c30c1740f94af4a773412273c74"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "bd2ee8f3bebc529e7c77f9d614c23cd0f11b6d084c822d7edc1704a8a0202124"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "a0beffcafcfc66fae1145ec4560f781508a6e84c9a9c0f30b6a54bd3abfce8e4"
+      },
+      {
+        "path": "dist/profile-graph.d.ts",
+        "sha256": "c049484c68427a9ac6370bd7697610de4dbe49bd18aeb0d9ca87d40d9b17535d"
+      },
+      {
+        "path": "dist/profile-graph.d.ts.map",
+        "sha256": "5f4b1250c3f1b5ccf416615bfff559f51094f5f1e869680d76524e6291ce531e"
+      },
+      {
+        "path": "dist/profile-graph.js",
+        "sha256": "0181b5717483c640f3ae196e703531cf725e086e3ac1b37b5790b3c10cbc12be"
+      },
+      {
+        "path": "dist/profile-graph.js.map",
+        "sha256": "1f028a8ade316e9672b49b64f9290ede634f21d91900e58f128452933e91450c"
+      },
+      {
+        "path": "dist/profile-json-data.d.ts",
+        "sha256": "8639ff6464361ce45747ce751deb58f6ad19ab18d4ef83b705ab74a621a6a125"
+      },
+      {
+        "path": "dist/profile-json-data.d.ts.map",
+        "sha256": "673a3a1078df4bee6c1e6047391d2dfd6929e437a0cbb1d5fa709189cd228982"
+      },
+      {
+        "path": "dist/profile-json-data.js",
+        "sha256": "ad7941e0edf30ae41d717771e945c04d70e897a3e723b693631c20aaec489614"
+      },
+      {
+        "path": "dist/profile-json-data.js.map",
+        "sha256": "15c77e0ae6829d0eda912c46303a36a5036250935fec53e7219021c3bb467187"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7f29de213ccb2e3e2393933cc9a12a488d4045e08e77554531d40957d6fe028f"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/profiles",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "65f141ef620f90c2540e15740494b8bf9f54b2355320754cf79de2977f8f593b"
+      },
+      {
+        "path": "dist/catalog.json",
+        "sha256": "9c427cc7223934168deaf135f7808c5ada025f0255a6f6862f5fbdcbeeeebde0"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "d406aee33b602215e8b8a2b1ffe1c9460bc020b3b69d20dae5ed1951419fabb4"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "84946a622a556ad0b16af8382f600ec2eba45104122af58adb6f3028026ced02"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "61a214cac8a4c311b01b9d19a0b8ce5c12f951cc19d7550643ca6055f17af874"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "8cce50826c75f27364d35bc8853209e7d2dc776cff043c650e9830eba5bd8f74"
+      },
+      {
+        "path": "dist/profiles/cssdoc.profile.json",
+        "sha256": "f211d0a26476c9dda73605cd95d7d55155cdb5e278beb1a49ee18e8d5a060564"
+      },
+      {
+        "path": "dist/profiles/doc-source-map.profile.json",
+        "sha256": "31798e41ccbce431237719253f08e1359df5667305bebd5fd4d669766327b017"
+      },
+      {
+        "path": "dist/profiles/htmdoc.profile.json",
+        "sha256": "e2103573252182275faa93d3ab84815a40492962ce67bc4e7bbdeb0c3f847455"
+      },
+      {
+        "path": "dist/profiles/jsdoc.profile.json",
+        "sha256": "19ffed03f913dbc83edf47eb9dbda1d29bd9a5add33cdb3c917c15bec36eb274"
+      },
+      {
+        "path": "dist/profiles/pug-htmdoc-bridge.profile.json",
+        "sha256": "2892c27f6c28b164917c39d17e19196ea28c935463bdf73b57a49a28b9797568"
+      },
+      {
+        "path": "dist/profiles/sass-cssdoc-bridge.profile.json",
+        "sha256": "b802cc65642775e4c3b303ca0efe6122072019645369e27b8de2e6a228852aba"
+      },
+      {
+        "path": "dist/profiles/ts-jsdoc-bridge.profile.json",
+        "sha256": "55f678fe2a64631275c72862a43d44a7f9e6ff994ad610ae2cd8713ec51ada6f"
+      },
+      {
+        "path": "dist/profiles/versioned/ts-jsdoc-bridge-0.2.0-draft.profile.json",
+        "sha256": "03733a1a7d18fd484e439a9073685635ac00b28e82a8afa6a0f23959215a5e97"
+      },
+      {
+        "path": "dist/profiles/versioned/ts-jsdoc-bridge-0.3.0-draft.profile.json",
+        "sha256": "215cd1d9c88fd3b24193ab934463169103eaf4385630c869da6c1508a42abcc3"
+      },
+      {
+        "path": "dist/profiles/versioned/ts-jsdoc-bridge-0.4.0-draft.profile.json",
+        "sha256": "098608648833d7287e1e89ef4b89720ee4418fcfac6f16e9a31eefefcbe92af0"
+      },
+      {
+        "path": "dist/tsdoc-project-catalog.json",
+        "sha256": "5b21e169b3de9b37efd22afd4d529b4ac9066c794efae0af1ee2c1a1373b6662"
+      },
+      {
+        "path": "dist/tsdoc-structured-project-catalog.json",
+        "sha256": "7d62d6f1e95f60472a696e026475af105b9f6c77acd39f59d3f0c6f46cd40ed0"
+      },
+      {
+        "path": "dist/tsdoc-wrapped-project-catalog.json",
+        "sha256": "558ecfdfe12de0c9b9be11f8b16a8e3da20f1b6bb565f445411dad12ea47e3b0"
+      },
+      {
+        "path": "package.json",
+        "sha256": "3689d13e0dd45efa10e2988be9da4c58812d154d02dd616be925b3ea767e186d"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/renderer-html",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "f6deb0d292995b75b17777e86d0ce29e9ba1a38d24c9d71e4bdeea2b2df61850"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "bbf7c0aa637503e9295d19e0f849b1d8832d9cdd69fa94d43108b74aefa48e06"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "363f7e3bdc3a949b26a4de42ae3ec7a65ddbc95df6ae213660192003998500d0"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "7b9d4c2593318638724a116842b37e48e8f824d952459322e5c4b878b73d2277"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "37d11693561778227a964a1f4e35723cf0db1d3e4349975eb2e371c81780d718"
+      },
+      {
+        "path": "dist/information-architecture.d.ts",
+        "sha256": "15b669b3af482bd6753421c01d1418b5311b3057db861e7700900ea49ad4d008"
+      },
+      {
+        "path": "dist/information-architecture.d.ts.map",
+        "sha256": "7fa5330be3b674d48d1d7957797953f3938cfb3b358813a2c887d56d76906f45"
+      },
+      {
+        "path": "dist/information-architecture.js",
+        "sha256": "79ca6b2c74a4cd18b15a407158c366df2c25c56ebde45a05694c98cebdf8e243"
+      },
+      {
+        "path": "dist/information-architecture.js.map",
+        "sha256": "40d146244d4f251593d02bca55a9c616e2ab20dd128786061a033a08c5c43e26"
+      },
+      {
+        "path": "dist/portal-ui-locale.d.ts",
+        "sha256": "fa0b9c03490bed124c83ffb7b58a97e8e98f96dc0232a233f2bc516a268d7ff8"
+      },
+      {
+        "path": "dist/portal-ui-locale.d.ts.map",
+        "sha256": "4f49ffc8a97f2bf2c7d01d4e7df0fc2a458405b515c711b61c7f92d674fcae95"
+      },
+      {
+        "path": "dist/portal-ui-locale.js",
+        "sha256": "03c2a5f37c2496139068e4d792ce707f2375e7f5779aebf019f888963599cbc8"
+      },
+      {
+        "path": "dist/portal-ui-locale.js.map",
+        "sha256": "adab14c5ad0f7bf0fe6030c0101386f306aeb9abc9d9da6e2ce43456f44058dd"
+      },
+      {
+        "path": "dist/presentation-profile.d.ts",
+        "sha256": "dd652e4f3a3c0928e72032d4db39ccbea536403d43f56ec1ed2ac52386d1e5e2"
+      },
+      {
+        "path": "dist/presentation-profile.d.ts.map",
+        "sha256": "44477e61f375e46b44d2c149bcb123cddd00c7ce03c9ea8d4453ba68b19d3840"
+      },
+      {
+        "path": "dist/presentation-profile.js",
+        "sha256": "ea13251cfa1ab63d32365d7d185a874b0d3e4d4063a5f873e5a8c18398a3e370"
+      },
+      {
+        "path": "dist/presentation-profile.js.map",
+        "sha256": "06e84d0c627a971663663f86fb5fe22add52ceea847c4388db33672befe30ba0"
+      },
+      {
+        "path": "dist/route-history.d.ts",
+        "sha256": "0b02032d8d518f6a62043041858858826eea32341a26d7399d11c56f1553fcaf"
+      },
+      {
+        "path": "dist/route-history.d.ts.map",
+        "sha256": "6901ec50b31de1bca5002d2fe65c0c927ff5dd3d87dc76bb7e238d6cae8b5474"
+      },
+      {
+        "path": "dist/route-history.js",
+        "sha256": "b7dacd92c9c780e0a0af931d707d89122a5fe7f2f5626db38671d448bd826a49"
+      },
+      {
+        "path": "dist/route-history.js.map",
+        "sha256": "a4aaccc991d7c02adbe8ed6e23fc5686cd6b6be83832494796242e2e3cf34091"
+      },
+      {
+        "path": "dist/site-chrome.d.ts",
+        "sha256": "0bb609d3524ef387b7328dd2e808b91b17fac0d9754aa50ef9540f7e6d892b38"
+      },
+      {
+        "path": "dist/site-chrome.d.ts.map",
+        "sha256": "6c9af4c2365253474491150239c0505d4968dc189eb6e31966aae38cb7420b95"
+      },
+      {
+        "path": "dist/site-chrome.js",
+        "sha256": "d5f5aaa091bcabfdcb80d849c57553ad83123c02a1973eab93ae4977f0535fc5"
+      },
+      {
+        "path": "dist/site-chrome.js.map",
+        "sha256": "94abe111ceb4bc8ae252d0a19317c73cbbff7f609b2d34a23fc22cb99755b30a"
+      },
+      {
+        "path": "dist/site-navigation-chrome.d.ts",
+        "sha256": "f5d7c1ab4dc237eefc285e757358797e3aadc26ae0e6f42c18a2db43b41cd317"
+      },
+      {
+        "path": "dist/site-navigation-chrome.d.ts.map",
+        "sha256": "6e82d96b90b7e0007069815e4fdfc07e2673c201cc1b94ba5c97d84df9a6357b"
+      },
+      {
+        "path": "dist/site-navigation-chrome.js",
+        "sha256": "92297d9ac40e2b52af30d91462077122eafabcdc6dc73c5e8ff50e41dd6c8b2a"
+      },
+      {
+        "path": "dist/site-navigation-chrome.js.map",
+        "sha256": "ff73ccc7140895cdcadf81bf3ce39ad5abbdeff3a895216256df8789f8bb3297"
+      },
+      {
+        "path": "dist/site-navigation.d.ts",
+        "sha256": "ee7b0e0f738d3eb3c5218d1697293ef7bd5fbca2c203f912d72bcfd517f14f13"
+      },
+      {
+        "path": "dist/site-navigation.d.ts.map",
+        "sha256": "a3e380c3139ab2d60c18228636e4411b72681b497fea8eb8337f285682b98e54"
+      },
+      {
+        "path": "dist/site-navigation.js",
+        "sha256": "2c41deec09c8407159c84ca7d0b34b7eb1516a8270743c1e68a236249aaea8fc"
+      },
+      {
+        "path": "dist/site-navigation.js.map",
+        "sha256": "f087f797a24b4a8b023024a64cb85ab5f8045908af90b59d1e72286108906466"
+      },
+      {
+        "path": "dist/site-reading.d.ts",
+        "sha256": "ba9532a84dbbb5a03b4baadc82074c5a1fbc79bb9616fa21b7010742a44d7b69"
+      },
+      {
+        "path": "dist/site-reading.d.ts.map",
+        "sha256": "e93bfde30e292435de398be757baaa218c5f5b43f54238fd661ff09660e1ffba"
+      },
+      {
+        "path": "dist/site-reading.js",
+        "sha256": "688f3445c6b0523a595e0d9f7c40b732b9f3b3847eaeca263af85573b0031ed6"
+      },
+      {
+        "path": "dist/site-reading.js.map",
+        "sha256": "d8f4b7a09a8e3ce7c56de0c96128d2cc5c97942220358a48044b69144e40066e"
+      },
+      {
+        "path": "dist/source-lines.d.ts",
+        "sha256": "4178d6aae9918304ec77839dfdf30b3ab82f966ada6fae1173ef3c626d627052"
+      },
+      {
+        "path": "dist/source-lines.d.ts.map",
+        "sha256": "4a0ac9fcf684f7d1f92f8957c51bae0f38176922c65b20aa528c0572607af2a4"
+      },
+      {
+        "path": "dist/source-lines.js",
+        "sha256": "3bd360aa965185627fab0a9e195e1838b495f429ab12f839b8a7fce979373564"
+      },
+      {
+        "path": "dist/source-lines.js.map",
+        "sha256": "ba3c2d58c63bd04a2123cadb582fe438779468662a49b593729a61169074773e"
+      },
+      {
+        "path": "dist/theme-assets.d.ts",
+        "sha256": "f6c8d2125b190b33ab6409aa7a0534dfadc407a0ccc55f4be4faeaaa3fe8b552"
+      },
+      {
+        "path": "dist/theme-assets.d.ts.map",
+        "sha256": "279306c72215521097cded31edc45299ece991780637f479df777ae464f24d0f"
+      },
+      {
+        "path": "dist/theme-assets.js",
+        "sha256": "23d41e41a324a914e1ac99fcfe8f97038bd62c82b567adf690cfaab33829023f"
+      },
+      {
+        "path": "dist/theme-assets.js.map",
+        "sha256": "d51b3f76e60031574c07b59cfcf3ede68ba8b7669ee03f47ca4acd2a0257fca3"
+      },
+      {
+        "path": "package.json",
+        "sha256": "2451d0dfbdc8dd0dabaef7047daf8a986d9d87e97a0af3d88fb61db2830fb49b"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/schemas",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "e429458020d8a8b16cdce7528d3f8b6a15f51a4fb6dcbc3f74eb575d09a98ac7"
+      },
+      {
+        "path": "dist/catalog.json",
+        "sha256": "8f97e66fd0d21f9080b27b7f28dbda384c378a0d90df396287883942799c9f53"
+      },
+      {
+        "path": "dist/history/doc-source-map-0.1.0-draft.schema.json",
+        "sha256": "26981fe51e91fad06b191a6bed0ee9e17e862542b1e95951a93a30f3f485aa3d"
+      },
+      {
+        "path": "dist/history/doc-source-map-1.0.0.schema.json",
+        "sha256": "6dddbb5151e5d74f62a21bc0bfe217fb1f309402bc594d0dd0e5e062b64786c3"
+      },
+      {
+        "path": "dist/history/documentation-presentation-profile-0.1.0-draft.schema.json",
+        "sha256": "a860db4f272feec7a9e846ccf8b6e4e8d5f472c42b994a41e4dc676c53d40291"
+      },
+      {
+        "path": "dist/history/documentation-producer-0.1.0-draft.schema.json",
+        "sha256": "c7ca78e4fc904b4cad638a430b881cd08a3a2eee84550a7725bed2e2c03e898a"
+      },
+      {
+        "path": "dist/history/documentation-producer-result-0.1.0-draft.schema.json",
+        "sha256": "f9289c91ceebcf5b75863e1ad492371692edc18e21c44bdbe71de3ec411f6a66"
+      },
+      {
+        "path": "dist/history/documentation-profile-0.1.0-draft.schema.json",
+        "sha256": "ddcc684a742da21c898965885a28989b33f2ccaa9f610943b48f77c7be0476a8"
+      },
+      {
+        "path": "dist/history/documentation-ui-locale-completeness-0.1.0-draft.schema.json",
+        "sha256": "49c0a2da49a27207098c342c172a8f3aa5bdb06c36be665fd1afbfd8cababfa2"
+      },
+      {
+        "path": "dist/history/generated-documentation-binding-0.1.0-draft.schema.json",
+        "sha256": "6ea1aca4fcc69f6fab6bf034be6efc4433d8d5d69e3694d101ea7a59a03998d7"
+      },
+      {
+        "path": "dist/history/generated-documentation-binding-0.2.0-draft.schema.json",
+        "sha256": "474c20333ceb5b7e5aaa43ce5dc53e3016d9a0cce4a30eb3e8c0c41d945ba21b"
+      },
+      {
+        "path": "dist/history/hia-document-0.2.0.schema.json",
+        "sha256": "29ba249908238edf8eb2795e64d70528db8e5e7e272560d8d1a6c3a0d80f3c1e"
+      },
+      {
+        "path": "dist/history/hia-project-manifest-0.1.0-draft.schema.json",
+        "sha256": "a527136765ea85a964b82bb441b28999c6069a1c0dae41ef677ad3587ba1e0f7"
+      },
+      {
+        "path": "dist/history/index.json",
+        "sha256": "cf4f01abf970245f6dec04a58fadd1148edae5ba6c3ac7165e6af6960843f7c5"
+      },
+      {
+        "path": "dist/history/ordinary-source-map-coordinate-profile-0.1.0-draft.schema.json",
+        "sha256": "fc1d3ed4846d83c7264389e59b0993d3d3c097ac59bff966eb9b4a0aa633a924"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "11fe01f3ee4a3db5ca1cc656f93117d0b68ef2964988eb6a309d228bb4589bbd"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "ddbd12e65b406f03199050f43c5998fb0b16b9dd034e0bf4e5bed99828d56c21"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "ddd415cad9ad49b2f5e40d081efe8ea6e80ff43d556eff76542218f00544ca46"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "e3d4cbc89e3cc78ae8dddba091fc274c6dabcc3e38936542404e3a19bd58be2c"
+      },
+      {
+        "path": "dist/schemas/artifact-derivation-evidence.schema.json",
+        "sha256": "8947b3bfd4cef5ae25f3c592fa89b80bac4be93af908d39bc3aa39fd9097b529"
+      },
+      {
+        "path": "dist/schemas/business-flow-documentation-projection.schema.json",
+        "sha256": "36a64005d70c6095b36c2aec0b6c0cbae86b16ec24c69979e9b8c99ed2fbeff1"
+      },
+      {
+        "path": "dist/schemas/business-flow-documentation.schema.json",
+        "sha256": "52b202ff7974fe382b18a8bc193778ab3348259fc5fd261945dd4b734433f965"
+      },
+      {
+        "path": "dist/schemas/command-documentation.schema.json",
+        "sha256": "ea4aecceeeb0068e01967b3647c02a6bb8fdde7e71d130c3fa1435d4f672dc32"
+      },
+      {
+        "path": "dist/schemas/doc-source-map.schema.json",
+        "sha256": "733a60fc8ec593fd82456a3dc2b4b3bcd01905855431efb3c21ce3797f10532b"
+      },
+      {
+        "path": "dist/schemas/documentation-locale-resolution.schema.json",
+        "sha256": "5a52e8d748ec10bee682efb4c8ee7f4bce4e016bacf64698d9616c5eb85797ac"
+      },
+      {
+        "path": "dist/schemas/documentation-locale-resource-declaration.schema.json",
+        "sha256": "32378b293ac16f8a34860e0989179e2b160fe660b2763cce9bc0c34d2ba9138d"
+      },
+      {
+        "path": "dist/schemas/documentation-locale-resource.schema.json",
+        "sha256": "55f2f622ef872d8785a57798e56e2525d0a80091f90ec430e8fb82da44ef1134"
+      },
+      {
+        "path": "dist/schemas/documentation-presentation-profile.schema.json",
+        "sha256": "f76aa916ffa5485effb8bb3b3764872d9a1eeb79cf8c9bda9b0e7407e20b1c5d"
+      },
+      {
+        "path": "dist/schemas/documentation-producer-result.schema.json",
+        "sha256": "b622a4ee9a61f41e9a99ea17efdeef28b7f826341e44ba06c66d95e81e5d7630"
+      },
+      {
+        "path": "dist/schemas/documentation-producer.schema.json",
+        "sha256": "e8f5c1529ab0d3c8968aa2e6872d836154e3fd6b511377539226346267b657fe"
+      },
+      {
+        "path": "dist/schemas/documentation-profile.schema.json",
+        "sha256": "69323f24ac2f54d9a7fd92dddcef39c631e54656772c11ee88686051257773d3"
+      },
+      {
+        "path": "dist/schemas/documentation-quality-review.schema.json",
+        "sha256": "da3c51b72b487940bde55f9445621c48a76ed024e112a85ccea551e647aabed9"
+      },
+      {
+        "path": "dist/schemas/documentation-source-comment-projection.schema.json",
+        "sha256": "c89ccc475f76656991ca445a28d78fb0866d8731fc94492cdead9f2f1587ace3"
+      },
+      {
+        "path": "dist/schemas/documentation-terminology.schema.json",
+        "sha256": "f553ff5e14cdc22b59124a2e64c1d13375a7a7d8f9290111a6dad8bb10739113"
+      },
+      {
+        "path": "dist/schemas/documentation-ui-locale-completeness.schema.json",
+        "sha256": "d41d4e5a1baf5553ab8a20edb47b537abe10b81c517c97932b649d2097e93b7a"
+      },
+      {
+        "path": "dist/schemas/generated-documentation-binding.schema.json",
+        "sha256": "245af5280ad4056377570ac07a8e0e4da12c99f8236474c559d64ecb828cd57e"
+      },
+      {
+        "path": "dist/schemas/hia-document.schema.json",
+        "sha256": "aaae52f6c62c52de48a5fb9e0c595bd203a54c5ac1301a9109830c08d9ea95ae"
+      },
+      {
+        "path": "dist/schemas/ordinary-source-map-coordinate-profile.schema.json",
+        "sha256": "587956cb801fcf6e902575ca5f768b5f73e1f4cb6999cce4426ea5a0b55cfc64"
+      },
+      {
+        "path": "dist/schemas/plain-data-initialization.schema.json",
+        "sha256": "5bd6d904266c2e6f618b8d36d847a6078623f2c97cb67741f221f31dafc05a5e"
+      },
+      {
+        "path": "dist/schemas/project-manifest-scoped.schema.json",
+        "sha256": "790080eb562eed103572f1250d2e4711b974bf256be47fd1428190666b2757b2"
+      },
+      {
+        "path": "dist/schemas/project-manifest.schema.json",
+        "sha256": "74eca259abed63d95cbd561b47785b8a22b9b912b67e3844fdac9c1e6f7d2480"
+      },
+      {
+        "path": "dist/tsdoc-project-catalog.json",
+        "sha256": "0a70de4de0e4933d6e5ec29abb670c870898677116de2e09f49aa48feee30231"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.2.0-draft.json",
+        "sha256": "362046adddc38dfa1a112db45223989259aee3aa19ae75598fa7340fca9af255"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.3.0-draft.json",
+        "sha256": "810a8bc7fafd572d71b8af1db8e290e32ecf9e4c87f1206bb9dc603f7547983c"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-ts-jsdoc-bridge-0.4.0-draft.json",
+        "sha256": "8c674a9c5d3915fade644f12210de0161bfe61d94cd624cff0a3927e6fa17815"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-tsdoc-extraction-0.1.0-draft.json",
+        "sha256": "80922b381c1d4b5825f15779021bc9e9a346a0ec345253595946f11d24cc476f"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-tsdoc-extraction-0.2.0-draft.json",
+        "sha256": "58e9af4c9c5bbece2c11ebba6aa3c2a97d7b7ada9813fd93d635795766daf3ba"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-tsdoc-extraction-0.3.0-draft.json",
+        "sha256": "2fa4591ce11a082596c9983dfee0e44bf954a3a8d395c9bff227df91d3a17b02"
+      },
+      {
+        "path": "dist/tsdoc-project/hia-tsdoc-extraction-0.4.0-draft.json",
+        "sha256": "0bfa3447b7679f2e250e5e9637172a9042b821cee381856f0631b37a990484e5"
+      },
+      {
+        "path": "package.json",
+        "sha256": "fd854d810a306bf73ceb1d3a8b93b39e5ab064170a4e05f5a9c1b0616e84dd12"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/source-linkage",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "91dc1003d046ed62cc990870317c8b0d4041dd10c6fc2b3e041f75412ab64c2b"
+      },
+      {
+        "path": "dist/binding-input.d.ts",
+        "sha256": "4311d70153fa0f2c51cef9769fd9d8160d5d544853b1e58d51897566f7eaf041"
+      },
+      {
+        "path": "dist/binding-input.d.ts.map",
+        "sha256": "182a05a43a11d88c8129439f160fa02d1f9676b1276b5971acf22706070e61fe"
+      },
+      {
+        "path": "dist/binding-input.js",
+        "sha256": "d3bc8add9b3bbb112e38621aa1f88d00d0c165b576787c2ed7f6cc159aeb0efa"
+      },
+      {
+        "path": "dist/binding-input.js.map",
+        "sha256": "ab2459aae95f06df572d88f9afea867f3a31c60c24d0637c9ba8773b727879b7"
+      },
+      {
+        "path": "dist/binding-migration.d.ts",
+        "sha256": "455250fe8a020895c43393329ce0d8dba86139959f6ea093dcb513b3892601c5"
+      },
+      {
+        "path": "dist/binding-migration.d.ts.map",
+        "sha256": "30a396fb3f160ec88888c0a26d955c64981127d265ec580d8f951bba16d4c6ab"
+      },
+      {
+        "path": "dist/binding-migration.js",
+        "sha256": "81c9fb302f5bbdb220b75e135f87fab6dd45e5a832f1d3e8bec8535db0234298"
+      },
+      {
+        "path": "dist/binding-migration.js.map",
+        "sha256": "2f0fbd38735136272032c22f39a5c7ed34c9fef5aff47d12c833ff5fde4037ff"
+      },
+      {
+        "path": "dist/constants.d.ts",
+        "sha256": "0b500950eec919ad1df46eb6041f2859de2ed8d26faf377cb56e321dd606f105"
+      },
+      {
+        "path": "dist/constants.d.ts.map",
+        "sha256": "91569f7e6cf36f310eb1ab5a92a2e3cc88d5bc6550f35ef24823c617737f8607"
+      },
+      {
+        "path": "dist/constants.js",
+        "sha256": "b67669ac9c47b600abbcbecbdd0a6a17d13345ebf1885f7d32c1896245427069"
+      },
+      {
+        "path": "dist/constants.js.map",
+        "sha256": "acb356c25750f67d0965a058d535afa503c231ac030b28b4d04b7bebaa15c250"
+      },
+      {
+        "path": "dist/coordinate-profile-schema.d.ts",
+        "sha256": "823bb463402a8b4c2d09512fceebc27b8c9272e9c27598d11377c7f8a60f4803"
+      },
+      {
+        "path": "dist/coordinate-profile-schema.d.ts.map",
+        "sha256": "dc8b7894e0d5dbbd8391afbe38f62b496bf6f9c63da4870064b79732bdc6dcf4"
+      },
+      {
+        "path": "dist/coordinate-profile-schema.js",
+        "sha256": "17a259db53b779375dfb52d9eb321be0a5e6d75a7eb0101784430fd4482e8d47"
+      },
+      {
+        "path": "dist/coordinate-profile-schema.js.map",
+        "sha256": "3c583e4681a1f6a305cbf8d8b6b4508221db41ec286e7ffb21d84593e3850fba"
+      },
+      {
+        "path": "dist/coordinate-profile.d.ts",
+        "sha256": "e9853290dd83920b8d8d54d4e4707cf79267d1dbcf6350fdf54193040ee4d162"
+      },
+      {
+        "path": "dist/coordinate-profile.d.ts.map",
+        "sha256": "7e7d43f4d3e943a37df06c8f6c6b3bce7c7642fe10fcf1a35eee015053d36896"
+      },
+      {
+        "path": "dist/coordinate-profile.js",
+        "sha256": "4c224c5da6033aed66bec5c92185528d869989b58c06122a4dfecddb7553b146"
+      },
+      {
+        "path": "dist/coordinate-profile.js.map",
+        "sha256": "77d915350548325eff77bdd000d856d1070a4d359a43504259f4a5698f193b52"
+      },
+      {
+        "path": "dist/generated-documentation-binding-host-projection.d.ts",
+        "sha256": "e48ba77861404332e846bab0df706b70d8223103ca15e2bc9595888c87b57394"
+      },
+      {
+        "path": "dist/generated-documentation-binding-host-projection.d.ts.map",
+        "sha256": "7668aa87be7f1eb64b7ebd58691ae006a87e5222cc44eb855d19efde476e2bbc"
+      },
+      {
+        "path": "dist/generated-documentation-binding-host-projection.js",
+        "sha256": "7aff98e0baca72619bd6d672cc9a0d0726c16b2f2d5cd6791586e3924378ceed"
+      },
+      {
+        "path": "dist/generated-documentation-binding-host-projection.js.map",
+        "sha256": "77320643076537b8de1eb8253df0fa9d41e4f5ef9bbc3ab9c32293bea8bf4641"
+      },
+      {
+        "path": "dist/generated-documentation-binding-index.d.ts",
+        "sha256": "6a7a26196dfee3accb20cf5cfce10e819f12906ad341326c3563312f207bf980"
+      },
+      {
+        "path": "dist/generated-documentation-binding-index.d.ts.map",
+        "sha256": "48245137fbf23687962295f74536588b6c0e11ccb033131bc0677e0b4435ca5f"
+      },
+      {
+        "path": "dist/generated-documentation-binding-index.js",
+        "sha256": "ef3058ce95b29dca28dfd05ab6a170921c5de6b97b9fca4747d913351e1f8a36"
+      },
+      {
+        "path": "dist/generated-documentation-binding-index.js.map",
+        "sha256": "d633a8bcdd3d6953efe2f2f2dabd126e3ed642be7b55568cd4aadadc472dbf23"
+      },
+      {
+        "path": "dist/generated-documentation-binding.d.ts",
+        "sha256": "732aef5119743a6c6ed7704b238312b24fd1a6f810d0a2f1777fef6eed0ea273"
+      },
+      {
+        "path": "dist/generated-documentation-binding.d.ts.map",
+        "sha256": "06d98f35d29c094f9dd4f0252cf5383bd48fb634ec9668b60cc9b65f7a055b6e"
+      },
+      {
+        "path": "dist/generated-documentation-binding.js",
+        "sha256": "d07c39cdf287efb709982a81a9e97474a81eef650acc986097e255f47fab4a7f"
+      },
+      {
+        "path": "dist/generated-documentation-binding.js.map",
+        "sha256": "bd6f799306da77334d3892adea62ac321cce7e12116c5aa9fbd3ca3de3fcce0a"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "2ebe0d2bdfe6116e983336dd55e512b434f4b08f533e0e04dbaba7754b77ca23"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "924feb4ef151e1ea13ae620238339595989cd1cf71aed16514ba869f78d470f5"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "b7f8553b1f1cbaf69f64a46a2f7aa7087d55aad7de445b3be52ac4178dbb7530"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "579da6fdf0fc8f52729b2e84d81660e34157b2a1242c0c1e7d8e6360549b87c1"
+      },
+      {
+        "path": "dist/manifest-current.d.ts",
+        "sha256": "f7b1eecbf7dfb2ec516a7917134db67b8b9c3cd1f64d14a5bef18f23154eca1a"
+      },
+      {
+        "path": "dist/manifest-current.d.ts.map",
+        "sha256": "14de78bf8b270bd125a1dfbd391d2dd185a52cbf96451cb45cebea524ba8b8e0"
+      },
+      {
+        "path": "dist/manifest-current.js",
+        "sha256": "8137eccc88f1e213ce4fb08d80ab8970855ba4f05a70ae82c4a6d9da4c675ad6"
+      },
+      {
+        "path": "dist/manifest-current.js.map",
+        "sha256": "9542e73c6d8c2631c043b0d9f7d75d5e47441b76422afa4cd16e368e3865a94a"
+      },
+      {
+        "path": "dist/manifest-input.d.ts",
+        "sha256": "78f1447d9e399a1f76d7d772fc0fc200e327e1524fe6fc262c50f83ef31f2add"
+      },
+      {
+        "path": "dist/manifest-input.d.ts.map",
+        "sha256": "d286f6be1f98743322ed4288e364a1c872badb7a4200e411f5933326c429f986"
+      },
+      {
+        "path": "dist/manifest-input.js",
+        "sha256": "87fa8a4cb2bde191f092473e87713290e9ed08a8d34f3a465cd69c9b40cab635"
+      },
+      {
+        "path": "dist/manifest-input.js.map",
+        "sha256": "7677bc88016419ea863adf6fe4910a3da983a1138231a364780f59f4c30a77d9"
+      },
+      {
+        "path": "dist/manifest-json-data.d.ts",
+        "sha256": "20e0317c1cdc36dd10d857e70b4091bbc8e043b680f925bfaf1f39a665d4a97e"
+      },
+      {
+        "path": "dist/manifest-json-data.d.ts.map",
+        "sha256": "52eba8ff625b315c66c78a52e6439e1e3cf83b9adbf82f7c638d19039bb2f1cc"
+      },
+      {
+        "path": "dist/manifest-json-data.js",
+        "sha256": "80256d8b8f2532433976be59810f35029570fcf4d8cb00d357bacae2990fbd06"
+      },
+      {
+        "path": "dist/manifest-json-data.js.map",
+        "sha256": "5fd1a92719f577243c15b05af792cfb6e1368cc7fde99bd62fea90443779e670"
+      },
+      {
+        "path": "dist/manifest-migration.d.ts",
+        "sha256": "55003cd972115ee35d1aaa1ef4b1f0cd46a90b7261e7462a1ab95ebbb505e062"
+      },
+      {
+        "path": "dist/manifest-migration.d.ts.map",
+        "sha256": "d3ec63807addfaef8a376ab49899ca222e84cde782d4af381a0cd8c87d24a075"
+      },
+      {
+        "path": "dist/manifest-migration.js",
+        "sha256": "b593919489055715cdcde9099a35aa7c808cc6fe52d3f4ddebe707a9c44df2b9"
+      },
+      {
+        "path": "dist/manifest-migration.js.map",
+        "sha256": "a283344a109d2f6a7ea18936b33e1fa983fe7b9884dacbb03256e485faf16d27"
+      },
+      {
+        "path": "dist/ordinary-input.d.ts",
+        "sha256": "84bdf878d81852b1a21d38e0d5b312f76c2469e6b65c1640a01e69e919dd585b"
+      },
+      {
+        "path": "dist/ordinary-input.d.ts.map",
+        "sha256": "4321b0131abcd3f2a60c3d44c3b705b4e4567b76f51c960168a58cde7a3ee1a8"
+      },
+      {
+        "path": "dist/ordinary-input.js",
+        "sha256": "6220b582599293972b85dc6810211cf39f4471cd3e329dc9315b6e26793d329e"
+      },
+      {
+        "path": "dist/ordinary-input.js.map",
+        "sha256": "60e4b9d21ad9bdcb531d758b194ce9adfe6c9182301e5fc01e5cd26855546a63"
+      },
+      {
+        "path": "dist/path-options.d.ts",
+        "sha256": "c8690d6de2969151c137d88714d252895d68312c8179bb2fc2a7856b8969a3df"
+      },
+      {
+        "path": "dist/path-options.d.ts.map",
+        "sha256": "9fbd3ee98b1eb1f63c69569dc0e6e91e118d2027627dbe543a414e321a26664a"
+      },
+      {
+        "path": "dist/path-options.js",
+        "sha256": "df02266f5f493034b3dc5964a1391c35831acf4a60694a5174618c1ae6385513"
+      },
+      {
+        "path": "dist/path-options.js.map",
+        "sha256": "8612d671fa44e39b155ff10e6ba42f41f5967d4d7bc83e49bd9e1f9d8f1ea9c3"
+      },
+      {
+        "path": "dist/schema.d.ts",
+        "sha256": "b91c16156652bbd69818155910faaaec8a6f3a4d794e0f5982686aea176ed06a"
+      },
+      {
+        "path": "dist/schema.d.ts.map",
+        "sha256": "583fc25487b721f57952dbb74eb01468bd44e5beb4e50ae95fd722a37186d209"
+      },
+      {
+        "path": "dist/schema.js",
+        "sha256": "c5be570c9732a1073e90706bb7fc801472b29e6f19235f6f9b5d924d7d1a746c"
+      },
+      {
+        "path": "dist/schema.js.map",
+        "sha256": "5d7984bf1d900402697657fa9d4783ccefef7e60cf8ec7204f56aebde763c2db"
+      },
+      {
+        "path": "package.json",
+        "sha256": "97c3534a9d0b9ed8b118d0ec8023107daf313770fe57d5046a8f65bd286c4f63"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/theme-default",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "README.md",
+        "sha256": "3ad04e1f0b95695c2a256e469d2b16432d9a922fbe5dbe0adedb213fe1389d17"
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "ce6d9de8ff79185778f02f5e37e7a67270cc91b6d460cf378a4ab55e2f2fed76"
+      },
+      {
+        "path": "dist/index.d.ts.map",
+        "sha256": "3726c6b316ff2a3557d12cd69050507e0d2884e2cbe5d55dc5f2b4c26b9d98cc"
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "c0040644297384d7f692dca078d50325d36c477ae106b1107fb463ca0f636b55"
+      },
+      {
+        "path": "dist/index.js.map",
+        "sha256": "f00328ebd93c90ffefac43fd8710823e0a355fe7a597d6da6b44766ab5d828b2"
+      },
+      {
+        "path": "package.json",
+        "sha256": "0274cd598a9684e09661fd7854f8a1ca27afbc396d8ebb8d560667042628f81d"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/css-doc-adapter",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "063cb52b5af48a6940e6613bdd7164d4c2242b1a7fa8e6063e6aa5bd97c7b271"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "9c067158e487d8a4a304e8f2f3fed93693d25045a6cd85702ddef5d517d8c4e0"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c126d168b6c38c0e87d9d7a70258bff1201c6f71f75bd1c7c4dbb8f64f9c5e36"
+      },
+      {
+        "path": "package.json",
+        "sha256": "fa84f8de88e83767129056c5352987e54721dd7253f283c81bbf1505881e57f2"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "04228882e852a45dba25230fd830dfa46645b70b83817a7399872da19783fbdc"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/css-doc-extractor",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "c9d00e9a95efde57c8344f2a22740293fff20089375d5dc060a07af79135bfd6"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "d3fdc17db00060b633d0a738b57f60e67c6b2f19ef94faa533799cf307fdb508"
+      },
+      {
+        "path": "README.md",
+        "sha256": "423b4a1c2c70c82d7e1a55d93bd1611ad7204ce128e77a683de44bb229b783c0"
+      },
+      {
+        "path": "package.json",
+        "sha256": "f369e44c510f5b398d54deae895712f1953715e90c0a44cf2d31c433b5cb154f"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "eaa02445517ec2c7c0c0b47c916cd511dcd71ef17757406e8c3b3674682e2652"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/css-doc-source-map",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "152ded4e59193afb200f9a05a14e84c337aa1e3dd5375759b0c547ef799d4ea8"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "d4b414007d91613aaf6179cdc82be3b164e31f5c06011d5959ea0ce42eb9a624"
+      },
+      {
+        "path": "README.md",
+        "sha256": "bd01e025869bb2738f219d28297d1f265515d44154725872aaa39435942a573b"
+      },
+      {
+        "path": "package.json",
+        "sha256": "b1f2ca9421a16f6a9f9d847df0cf7fa31b50e4e46999d0dc26814d9bf210f24b"
+      },
+      {
+        "path": "src/frozen-arrays.mjs",
+        "sha256": "c124ca904545d5e8ea67d7a4c5f4e9d12fd3177d27a771364cfcfaaa8c7dbc3f"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "9593d53eef1bf74e0e41275ab359fe22307c3d719027dcf7d44d7b967f9d80bf"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/css-parser",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "7ffe1e843c18374f1a0867a46d31a1074057a027e045e95bc4908652c7aad181"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "faabf708babc562d38a2ca52e47df76c3a38418fcd1c50fdd955732536294cce"
+      },
+      {
+        "path": "README.md",
+        "sha256": "7eea492948887ef45dea596cef3336d70c035515057ce50202579ea4a6169986"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7f614df1a3792f18eca9e13c835c8312a9e420d53ca218e357e2cf65ce119bf2"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "0017238f7b09ea41234867bbee6c68fa926f911b8fe1399a3ccd3460c496c8e0"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/cssdoc-producer",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "0af509be1deda4367a3a52e01e35f6660de400993d08b145ebe08793f2a743d2"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "2b24809692c5a07e9d3f5462c3535fd056c5679531ab10c47adbd2632ad2a72b"
+      },
+      {
+        "path": "README.md",
+        "sha256": "99d6c7a8b21bacbd62bf0a91c481f86dd64a78cb81b96e9e5e50f729a079b87a"
+      },
+      {
+        "path": "package.json",
+        "sha256": "1e6fb48e5a4d2f99fc7783468ede77227bed33ded4115e9bf0a972103bd7c9e4"
+      },
+      {
+        "path": "src/descriptor.mjs",
+        "sha256": "ebde9ee0c682b54fd3afddc3dee875564d55d8799159f1e8f9c715d2793961a9"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "56db7b0d1791f6b30773b1cf31be1b9b333c4a95e9f298a3624cb5f3d0f1da23"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/cssdoc-runner",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "52faaaeadb4c7a3f93e8280e81257eee323d24645c80058a793645b15405e3b5"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "0836669eb4bca4cbf809853d3dc19c9ec5c29272325fe8b0ce9232e9a10ea387"
+      },
+      {
+        "path": "README.md",
+        "sha256": "ef98236f15a557579ddaeedf78603e8cb4f3c9495d93d1f8aef2a677ca8fc4a2"
+      },
+      {
+        "path": "package.json",
+        "sha256": "152921714e2541ffa5922ef7573c72170ff23585e47f1e86dfc5a19bee8d698e"
+      },
+      {
+        "path": "src/cli.mjs",
+        "sha256": "b8dc623556d60300123586ff0d404f5ad171f06f69d6fc848d2cc91c6c16777b"
+      },
+      {
+        "path": "src/command-content.mjs",
+        "sha256": "97fc8e337e486edf00433c505195704f3d47ebb48cf146b78559d2c123751205"
+      },
+      {
+        "path": "src/command-documentation/command.schema.json",
+        "sha256": "c291f19d9bdbbd61db167edb9d268af83e7f36ec320263b13e211c798db70c32"
+      },
+      {
+        "path": "src/command-documentation/description.json",
+        "sha256": "db86a5dab64faea9576f4728656a0237c4488c6656a306a0fc07bde68b5fadcc"
+      },
+      {
+        "path": "src/command-documentation/document.hia.json",
+        "sha256": "be24faf1890cba15e05e12467c66e72e532fefc39ad8ef823070c9063d6cdd1b"
+      },
+      {
+        "path": "src/command-documentation/document.schema.json",
+        "sha256": "404d90c3bd2b2b90e4723767c75c3a3bf8e713786a81c9583f7c93f5f4938895"
+      },
+      {
+        "path": "src/command-documentation/generation.json",
+        "sha256": "d76559d1685a3786d64be7c566beda30a1de5478fde57d73adc1bded82874f1e"
+      },
+      {
+        "path": "src/command-documentation/help.mjs",
+        "sha256": "07e86d500ab31a5ebed3b6e8f2044611af4e5862f8ad1e97f5efed102d4a0e15"
+      },
+      {
+        "path": "src/command-documentation/observations.json",
+        "sha256": "13896166286bb577a70122ca3a81dee7d34688e3b2d253b23310bdcc69b8a3ae"
+      },
+      {
+        "path": "src/config-compatibility.mjs",
+        "sha256": "48e84ecf7316979854c3ae78fcc38caa7a7dbc78d31f3311856614b7f4369bfc"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "e7b16c94a22b3b6a7335ce3e60a6471d7a79c614ee573c6873d8aba27e529b25"
+      },
+      {
+        "path": "src/metadata.mjs",
+        "sha256": "27aea061883a3105fe28271f6fd2a1e4b554a73cbfd114fdf19e081ed5447e62"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "8b2058accea9612bbed786b31c291cfaa19a97415682e7fb31b7f94cd08068e1"
+      },
+      {
+        "path": "src/schema.mjs",
+        "sha256": "65a9c7f1765206e569d0da91624884b0cebabce64cb91d0ffc7f8aaf6f304894"
+      },
+      {
+        "path": "src/schemas/cssdoc-config-0.1.0-draft.schema.json",
+        "sha256": "7467524764faad0ab3f8a1a9248e022d097198d9584fe179ba9bae9f247a5fe0"
+      },
+      {
+        "path": "src/schemas/cssdoc-config-1.0.0.schema.json",
+        "sha256": "fef1ee7048982d62f69e7cb805eed6f429e66af552a6d87b7070de44e3d739dc"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/cssdoc-spec",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "6ea3cfedf55cc6a20bbf3acf42a1f79e34cc6e092bac0c8c4776199e14dea7d6"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "87a0acd3c56420e24137446c5ad20e06a58248be6f94a527e2fe14f0c13ee082"
+      },
+      {
+        "path": "README.md",
+        "sha256": "736e52872f79fb95c048fab4ce6c3491118337aab4529cd31e4ac95904ad9727"
+      },
+      {
+        "path": "package.json",
+        "sha256": "98ce86b0d3048538b682fd31913ddf4f1f830b828437385f57f35e615d206fc0"
+      },
+      {
+        "path": "src/compatibility.mjs",
+        "sha256": "e2748f85234cf2202ed96621db2c127ab89cefb93c53291a60012525c76a57fb"
+      },
+      {
+        "path": "src/frozen-arrays.mjs",
+        "sha256": "b0b6ef3eafcd68fae365b72964dc4dfb751c7e2d2262feeea25d3548b9867019"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "56587e857cf969d8531f176b7b26fe78f4db3be7600daac56f78d5ab767f4ea9"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "916eb33f53ebd1d19c07a277bf7de881d03f50c41cfe265ba99128cebe29776e"
+      },
+      {
+        "path": "src/schemas/hia-cssdoc-extraction-0.1.0-draft.schema.json",
+        "sha256": "dd78d0f5a4ea3beeff171d832efff4633ed8cb07cd1ced2aa025384ade7bec1b"
+      },
+      {
+        "path": "src/schemas/hia-cssdoc-extraction-1.0.0.schema.json",
+        "sha256": "bba7eb86ddcaa73c24abf3e67a507624acef7a6292e27a6ee6fb36c5c1ae0ec4"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/design-token-bridge",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "3cb4db8a4a30f7f3494fa0a3fa654e322d181de3eb68739d89475e37f03d5109"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "953060c6a421c87ba0fbd9a96105eb99614250074404d4618eaaea7171751fbc"
+      },
+      {
+        "path": "README.md",
+        "sha256": "9273365034070d0a8de6f0eb816e24d8c4a02e420119b8a1a80f20f33080766d"
+      },
+      {
+        "path": "package.json",
+        "sha256": "80ea1f7c2e8f34b8bbcb2b1df552e78f3f771e12631eb79d6a32921067716f0b"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "852ec4c28282e33413061ad89680bae40234c35f138020f6d25e9c27817f525a"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnet-source-extractor",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "7f23bb40380853ccdcd555f030b7cd9f4a22fd73dd49db156073ccce6d860cda"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "cf9233bf0c0d90dd7526f0bb6651926881b0a84f0ba0590f1183debd4d82138d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "f9353c0310120761f59a2ac9f96a92f19b4afbc25248f8bdc130006471303003"
+      },
+      {
+        "path": "global.json",
+        "sha256": "20c93ca7812d0a9825eef71217156f95ab2f4fe5aadfeb22ebc1c24b630018d3"
+      },
+      {
+        "path": "package.json",
+        "sha256": "e84441d6212ce341a1b1300928cb82a4e1aa0882ad75a21d59ed65fa5d731c6e"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "3617dae60487d7e1c560086960015c08f4aa6f6d14d6b0996fc276daa54d072c"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "fcc9e7c0e9fd35634aad7d40273c167270fd1f5424809c0003f2e6c4bf78540e"
+      },
+      {
+        "path": "src/metadata-references.mjs",
+        "sha256": "78538a6649a75e3b4b7033cb05bedc9f3af6af25315feaa25721990f77a01155"
+      },
+      {
+        "path": "tools/DotNetDoc.RoslynSourceExtractor/DotNetDoc.RoslynSourceExtractor.csproj",
+        "sha256": "5bfdd4c70902acfabd55630f83d2dc8bbb8f6d728b18dae2fbbc56397c13bc23"
+      },
+      {
+        "path": "tools/DotNetDoc.RoslynSourceExtractor/Program.cs",
+        "sha256": "0187f56f617c54df4f5766f7021ebe19d53b0d917283b88a3d0bc705bb51eb54"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnet-xml-doc-extractor",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "ae69a730a548ca35c1383e8b710b603cd94c481213958b59eabb0c4628a0c448"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "0b11e4dc81582589b916b2af4eaa4fa97459d62052c56a99ab52f02270c90ee1"
+      },
+      {
+        "path": "README.md",
+        "sha256": "07ccb15855c4f7e75bf475f22fc09ef404d223c6346ef5509448b2f617a89b21"
+      },
+      {
+        "path": "package.json",
+        "sha256": "0cce5ac4f4d32758f710401fb05d15da8c6740c6fe7575be08ad8720a8f85e1e"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "37c9461becce9c51e3961a59156db10c21938b87b32d6e612a51f87c7c3b47ae"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "ff3738de66e4ff1ff352b1a47665f738a1971934349a00130d94ef51599ac118"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnetdoc-adapter",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "0a7e3a83fc2095903db660a55aafe65084ede6ff7b9787620b6828d82792d0af"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "5ac00baea5237aefacd7004a4cdcc8914bebe1bfa5040d944745e340422c1888"
+      },
+      {
+        "path": "README.md",
+        "sha256": "0fa82850400a9bcec1bec886e396699ca03ff17a82746a73aa15980aebcc1f9f"
+      },
+      {
+        "path": "package.json",
+        "sha256": "8db9f61b9f3cc4ff4df3f58fa46f54a59b645c383ee0a1280360813a4ee503fb"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "365c19dea0509ab1b3ee273aef365c4f7cbed318393a077efdb5952c1ad63fdb"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "b702a7964f7d2a37dc320de1c1f5f89b31e56db64c6b34d4b3fdaf27f8ea0572"
+      },
+      {
+        "path": "src/signature.mjs",
+        "sha256": "5b52cb675d26bb584547c496f9969b8dcec64474e55f3a8a2be714c138beb346"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnetdoc-producer",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "1ebb7581a49ef5c8074880bf3b4bbc464548901117e4338b90363c5d6962e175"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "609ba2b86780106e3a1f86c58fec4baebcc7c49f4baaa4d03ab656f8ec16c246"
+      },
+      {
+        "path": "README.md",
+        "sha256": "ff3ab0823627b6916404597f73ac663d5f52a0f7e80576476ab5af4c26ff8098"
+      },
+      {
+        "path": "package.json",
+        "sha256": "b22a521b21d4600c405b2977145ce77f745d8620650dd6269868fd3fe70beaee"
+      },
+      {
+        "path": "src/descriptor.mjs",
+        "sha256": "83371f4c260b0382249a32d24917a9f7d57504c1720f52d5d08be242a2b41fd0"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "d0ec3f36fa4cda0b67f92b83875547cec67361058c66261ec60d8440827337fe"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "a5874262c863c55bb07aad4911eb9ad24c8d7d0ba5fb0f7df7ac30eaf422eb09"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnetdoc-runner",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "b5fbd8888012d13e2cc9473f1a49d709701e90ca63758d19d7731971ebbb53c0"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "31f9a19272dc67c7a27848ef6d311a33df217193d89e22f7c612470576494673"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c62a8f8515e753d331822330cad02a4d5fcc968251800b0156b2f9a9d641ccd6"
+      },
+      {
+        "path": "package.json",
+        "sha256": "e265ac90f58a3709fac99382575c701a85988ebc8add2f65a69a88ec4aa755bd"
+      },
+      {
+        "path": "src/api-types.d.mts",
+        "sha256": "0e87a0530389ac2df974ec85d5013b483474bb54a1f8d67d1ec548f382d62136"
+      },
+      {
+        "path": "src/cli.mjs",
+        "sha256": "98bbcbfc17e37feee2e243690ace48fc0f77d1e7c3fdbe6c850e9da83a38d1d7"
+      },
+      {
+        "path": "src/command-content.mjs",
+        "sha256": "3c7282a7503da5b6c99f3785e6390636a8fc6be4b8c126f84201e94211e9db43"
+      },
+      {
+        "path": "src/command-documentation/command.schema.json",
+        "sha256": "c291f19d9bdbbd61db167edb9d268af83e7f36ec320263b13e211c798db70c32"
+      },
+      {
+        "path": "src/command-documentation/description.json",
+        "sha256": "6bab43c65491a848637ac565c80f1f0814b1f9edfcd8582795e6c1fd8877c20f"
+      },
+      {
+        "path": "src/command-documentation/document.hia.json",
+        "sha256": "8314bc4ed002fd612415f973cbd64c1904b71834167b1d1330b54f46c05d1f53"
+      },
+      {
+        "path": "src/command-documentation/document.schema.json",
+        "sha256": "404d90c3bd2b2b90e4723767c75c3a3bf8e713786a81c9583f7c93f5f4938895"
+      },
+      {
+        "path": "src/command-documentation/generation.json",
+        "sha256": "939c2e4ab0abf80d7fc944317114e70eed9cb9faaa720c524e936ec486b2ec7d"
+      },
+      {
+        "path": "src/command-documentation/help.mjs",
+        "sha256": "f614793b1fef696c10bcde356bdc5093526c7487cda7903c20a79274d88bc59b"
+      },
+      {
+        "path": "src/command-documentation/observations.json",
+        "sha256": "8e93959d8987b06350499d34886e7b90f452a5aca9c32a4fe0fe184a932de334"
+      },
+      {
+        "path": "src/config-compatibility.mjs",
+        "sha256": "5d29bed6587ab1d2a430815e36264ed94e9332c38acbc002ae2437b7bdab79d6"
+      },
+      {
+        "path": "src/doc-source-map.mjs",
+        "sha256": "05a2f330ba7b7459749355358cc6ce290f5fa2a2ec1e09fa2f2ee6eb00b9b0be"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "0ab4b4cd6149605a3b7484ca1324c841e4b9a1a79a16ea83ed1845b72d9c952b"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "7bdec377cb2069878db55e7931898b0759b3f69ee7eea39afd052340db2da0a6"
+      },
+      {
+        "path": "src/metadata-types.d.mts",
+        "sha256": "897d806206d9e527faf5e51a2aae4aa6eb0e091c90e799d0929823bf8bce7d50"
+      },
+      {
+        "path": "src/metadata.mjs",
+        "sha256": "6d27ddcfccfdac5e941cf983645b5fac76114383d5df566edbcec999eda37bfb"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "3869d18e746d315426fce9f60af57359d2eff414196ec6829eb20f59836e45e5"
+      },
+      {
+        "path": "src/schema.mjs",
+        "sha256": "fc58dc8eff5312ce359b1bcad5550fa10b59310768c30558b19888b2e0ff5699"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-config-0.1.0-draft.schema.json",
+        "sha256": "1b97dc60616d2ea2c1215c1dcc04a6e9e396abcfc5d11f5cff6bae1e8559c0bf"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-config-1.0.0.schema.json",
+        "sha256": "2518b2807e9f5703526e8c32cd49826dd1adf50cbf7006ee323b40067d92019d"
+      },
+      {
+        "path": "src/source-locations.mjs",
+        "sha256": "315f06825e02644442f300ef2439b425be3bd8b998197c779aea2f0245f39ff6"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/dotnetdoc-spec",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "2bf8dab6de5c29bf709b9e7f7b681e0ee0ada270fa2e7cbe23ebb12819a0735f"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "de0e1030000523ac27d7b3bc6a8dde4ee67f58867ad5ede64a65a76bf2d8848e"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "0a1b787219dd6ff01604e4f1d8027e40c720b1005c06f1527331f17a12924a18"
+      },
+      {
+        "path": "README.md",
+        "sha256": "85ae013d86d6c143f6d9c22c4dfbd85271e207b1e2669af146bbafa2bbf860e3"
+      },
+      {
+        "path": "package.json",
+        "sha256": "e12706ae8e0037e7ee4dafa2383b7470b269121ad2fe36895b14e8a8d16f24fa"
+      },
+      {
+        "path": "src/artifact-contracts-arrays.mjs",
+        "sha256": "2eba3811f3a06405a91b843c0570caf3b1059bc4ee4ef7a22a899f569609de78"
+      },
+      {
+        "path": "src/artifact-contracts.mjs",
+        "sha256": "9fc774e5d119c0b3b6d4d19cb301cf33411494c79286d18fab7c641a0b40db36"
+      },
+      {
+        "path": "src/contracts.d.mts",
+        "sha256": "be813d0ee886393a8a7ce90f46e468547a8dc57b07517ee8b55f39959eadc8cd"
+      },
+      {
+        "path": "src/frozen-arrays.mjs",
+        "sha256": "b498a83c4d21da34eb64d5aee9180f5963ea320d76a07d8752958979ae352d9f"
+      },
+      {
+        "path": "src/index.d.mts",
+        "sha256": "a50a2600c47aa97bc98b4f4e215d73d28d9872750f74ef465e7b3f5cdf34582d"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "3da418d73fbf5c44473cbd33071ef63a18bdec5db17bf9d1319a27a535ecfcab"
+      },
+      {
+        "path": "src/json-value.mjs",
+        "sha256": "5b48430e93a5d6d6a4df4e3ea4ad58ac98a4dec5346f4a97c6805904bd9d969a"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-aspnet-endpoint-extraction-0.1.0-draft.schema.json",
+        "sha256": "5dbcea029724df1a2a258bfcb045cfdfabbbf879530c726a9bcd6f0586809d4a"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-aspnet-endpoint-extraction-1.0.0.schema.json",
+        "sha256": "6c1c586183e650916a9a707f779842489525387d4db0014e06530131fdbb15b3"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-build-warning-classification-0.1.0-draft.schema.json",
+        "sha256": "1610b716d01057398f63b8f2a3a1c3eee67c94b2208a8974ca10e83a01649819"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-build-warning-classification-1.0.0.schema.json",
+        "sha256": "63f043b7a880f04630692537cf85b6df6a5263b59b46fe9bdbeb1ffad117d91b"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-csharp-source-extraction-0.1.0-draft.schema.json",
+        "sha256": "6b1c5f5c4c51a38258a545dd30d5bda785ce12836e3f441d983b2eb42f2e7bba"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-csharp-source-extraction-1.0.0.schema.json",
+        "sha256": "f67e3f15315d64384b0c0b6bb00d9e9dba0feb4b604d0a893a3d90a00514f263"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-markup-comment-extraction-0.1.0-draft.schema.json",
+        "sha256": "8363015f30a3892fe0d6fbe37f6968e746c6bd85a27e80d51452caba21fa000c"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-markup-comment-extraction-1.0.0.schema.json",
+        "sha256": "b182abaa7c90d4b568538582d4b0ffc5c4c627cdd91ac7c8bccff63784b9d43d"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-project-discovery-0.1.0-draft.schema.json",
+        "sha256": "d113886686680879da92511d6358950e05db0af36377ae27cb35a0f02dbebb89"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-project-discovery-1.0.0.schema.json",
+        "sha256": "528566e1f21e60d00d5e74dc5cb80dec1a96b5ca4d5f7e3d3b3d18162a6c4a5b"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-source-relation-0.1.0-draft.schema.json",
+        "sha256": "316ee37618cc0d67c65a3720b0c54838f69e9f2f224c0a50925a649e742fccea"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-source-relation-1.0.0.schema.json",
+        "sha256": "53e39c4cacd5e04463e91bf758d514f50847ed493c9a0444f048a9b88542245b"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-xml-doc-extraction-0.1.0-draft.schema.json",
+        "sha256": "1028a2a804143f1df5ed6e715dbcdf361440bad5f781d5e37750ae25626c0f35"
+      },
+      {
+        "path": "src/schemas/dotnetdoc-xml-doc-extraction-1.0.0.schema.json",
+        "sha256": "8ead8af5acca2f84a0fd6b7b7ac80fe798ab8c6973770ced49f826b035be94c9"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/cem-adapter",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "0348035ab87772764ac1a3399278333f7e9dd8a8b4660e6494f1044ab8396615"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "6f80e156f61a94b6bc2440e5ec11b10171d6ea8e942b740b82167e1dfa6531e6"
+      },
+      {
+        "path": "package.json",
+        "sha256": "77ec5d179fd6ddb99a095982c945d1c4498adf94fc37fccc6b72847f0dd6ebf0"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "7be29bb3643116895598a957143563b4ec40a5a00f42df23919a4a090ec7575c"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/htmdoc-producer",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "fa87a25985dfc6c6e39dd412dc895fb072a2059197633d20fcac546ce24a0dba"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "2b5545e825a699b5ddfcc7f51fa4536f7d52cd3dc1adbfec57ad3ed45d930923"
+      },
+      {
+        "path": "package.json",
+        "sha256": "226ca047454ce8350b28a4a85862ab8634f382d819bb9a45f9e89c97797caa88"
+      },
+      {
+        "path": "src/descriptor.mjs",
+        "sha256": "bbcfc4e8777aea6cb6fee609adf8c07f429205e58f931523870274af224a55d1"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "8684a94d9b0cc3c2374ee103e001fa359b53e4f856544e9f35ef6fcbbf5a0f84"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/htmdoc-runner",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "01c9813348bb15cf7b141d4384963afe9a5a98d7343d6a32ebf627515a526a46"
+      },
+      {
+        "path": "HANDOFF.md",
+        "sha256": "0b033bcc6c449f26485b7e1cea1ec6255b9f319342c29042851aff73711ce4f7"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "3acaa3b6f218d4320279f2b39a9107fd08d883bbbb0b8303ff2ccde924f345fe"
+      },
+      {
+        "path": "README.md",
+        "sha256": "566f891d3166741869609398552b4d0ab8b8a80a411774f2f3b1c560b0584f9d"
+      },
+      {
+        "path": "examples/handoff.accepted.request.json",
+        "sha256": "5f78d9b1647656f7a45e67f731e8b664b626c948b3501b817e52a4a83fc81192"
+      },
+      {
+        "path": "examples/handoff.refused-version.request.json",
+        "sha256": "dbe0809d4fecd7af9809ff13e9549185cec1bc73b2ac5c4ce88b0e28b7959520"
+      },
+      {
+        "path": "package.json",
+        "sha256": "1be2a58b405a0cf262e1a8b2ce5b6d8fc9e0f9630e62a4049861d4a8037c85a2"
+      },
+      {
+        "path": "src/cli.mjs",
+        "sha256": "a85c37c95c1d3adb96dfdd84a00a6f0a6c8321b62e6957220ac1a4e5ca4ddcc3"
+      },
+      {
+        "path": "src/command-content.mjs",
+        "sha256": "b17e49181663d0b5154c073217808e3802c1b4c73eb14474894ae22ebf5711b3"
+      },
+      {
+        "path": "src/command-documentation/command.schema.json",
+        "sha256": "c291f19d9bdbbd61db167edb9d268af83e7f36ec320263b13e211c798db70c32"
+      },
+      {
+        "path": "src/command-documentation/description.json",
+        "sha256": "d84b65d42b34874bd36fb5c41dd5f12324b2fc23109422c5b66de9908c249f0f"
+      },
+      {
+        "path": "src/command-documentation/document.hia.json",
+        "sha256": "133a8e35ec0c777d0eb78abdb9c555573bc65fdf436eb43956144c731c00490e"
+      },
+      {
+        "path": "src/command-documentation/document.schema.json",
+        "sha256": "404d90c3bd2b2b90e4723767c75c3a3bf8e713786a81c9583f7c93f5f4938895"
+      },
+      {
+        "path": "src/command-documentation/generation.json",
+        "sha256": "4ca125dca51aab4b682379c29d62796fc6ed127b6fa94724e511dc2628d17a58"
+      },
+      {
+        "path": "src/command-documentation/help.mjs",
+        "sha256": "16c1026699f7602299009104d3c1331fc7781f76750a79cea6cae05746fa4adc"
+      },
+      {
+        "path": "src/command-documentation/observations.json",
+        "sha256": "1af3369d2623e732fdfc2517f51d7fd773bb14dc38366e59675f19a388ab9003"
+      },
+      {
+        "path": "src/config-compatibility.mjs",
+        "sha256": "308dbf0c1993ca23593ed735c5354b4f5982f0b270902c7298372f2aab44f1d1"
+      },
+      {
+        "path": "src/html-authoring-handoff-arrays.mjs",
+        "sha256": "acc74a517a59b556112c84c9c550500a4b5b2c5be5ec0ddb11336df4489e5e77"
+      },
+      {
+        "path": "src/html-authoring-handoff-cli.mjs",
+        "sha256": "c704ca846d30c709f08dd06a80034888492c2a09a75db488704b61915ec64fae"
+      },
+      {
+        "path": "src/html-authoring-handoff.mjs",
+        "sha256": "6bd89c472f75cc39c7d5f607c63d7dd36adcd956cdaf1c5b0e6dc8a13943f486"
+      },
+      {
+        "path": "src/html-authoring-source-comment-integration.mjs",
+        "sha256": "d58738bc7bf5e730d0c43f50223d880adc1971e6535e98b725e920f64bedde9a"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "6941e3fa09984f5b486a9ea44682f16a066e6539b5157f5b717882e6b0be0da0"
+      },
+      {
+        "path": "src/metadata.mjs",
+        "sha256": "c4a380d39eb8c355a515a520c935400be25634c706146c82f231810f8d66ac1b"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "7be9b05ff43853eddea051a707d645e6cc21a54779d85719d8fc046b8d0a59e2"
+      },
+      {
+        "path": "src/schema.mjs",
+        "sha256": "4f3bcae4bae7284ef6aa430fec658aea7945ce9aad04d0074eb99e4f10877abf"
+      },
+      {
+        "path": "src/schemas/htmdoc-config-0.1.0-draft.schema.json",
+        "sha256": "a912b47fc325ba040e434ab92f478542d411f859c445dbab6a75a6bb2687561b"
+      },
+      {
+        "path": "src/schemas/htmdoc-config-1.0.0.schema.json",
+        "sha256": "64c6a726a3d1735d28615f12278c714b30c0410a6f1aacee317e86372a9ddb03"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/htmdoc-spec",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "2f295b8b4ddb02275aed96eca056db246bcf57a0323ad2cdf3858a022cc4fdcf"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "4d51e0d87a8da3345f45226a9527b9c7545c51e8b79deb3f2cc1bc45636b4677"
+      },
+      {
+        "path": "package.json",
+        "sha256": "9b246d235595d008e98d36d2d2da7983bbd61e3e3d854b5753a95401db4a6133"
+      },
+      {
+        "path": "src/compatibility.mjs",
+        "sha256": "a6b7873b5e01b370adbf431d98a36682f53d9efff1e52370852b58a90875861b"
+      },
+      {
+        "path": "src/frozen-arrays.mjs",
+        "sha256": "85e08e7fb3dd4972d9ca1c1554fb1e1c35755d9d1fa66d97eb429e9a2d7fc622"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "b70d64c054a416df2cddb40438a7d833d34f43587f8990143b8948fd05d230e0"
+      },
+      {
+        "path": "src/output-conformance-arrays.mjs",
+        "sha256": "ce2b2344fe83f6939588b860c043e4718a51e5c6caa7e36574d1ba174809b039"
+      },
+      {
+        "path": "src/output-conformance.mjs",
+        "sha256": "d6ed51856e7a4cd24ef9e87ce2777a92b3b7868851e899dc22d36e196d91c4fa"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "acec5659f996d22cf5ff1bbb9c276d0a90beb36fac8aee78dad616f1a479fdc7"
+      },
+      {
+        "path": "src/schemas/hia-htmdoc-extraction-0.1.0-draft.schema.json",
+        "sha256": "9ef57c46a677c33ae1285196ca03e1ac6aefcc30ff549afbc21ef3c12365013c"
+      },
+      {
+        "path": "src/schemas/hia-htmdoc-extraction-1.0.0.schema.json",
+        "sha256": "4a1542df3349f1d9f98ff1d32f2cf0b7c6211aa14e1370eb68ee17b158164eac"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/html-doc-adapter",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "97c00fd8c328a8673f8e311ff3caea0d794fdafae2d64ab04b75928e72bc0666"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "9ce218125b25bd7e3ce49fc4d3dc4eb1a5c49d9ed1731f902091cb8333aba167"
+      },
+      {
+        "path": "package.json",
+        "sha256": "3493753476699c0d167adfef1f383df2b6cc82d23465ee13911c90b884351271"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "a3e5c8ae94a5f80cf9547562cd74a95adceb834263cf85150b21cd096113722f"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/html-doc-extractor",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "5cb947dffe65cb92dac870ec3f0214ba08b7e9ec5f4aba80d58f7dc250cabf0d"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c52d411ec5871dd09fecb2b02bfcf63e84204e9264f6c4a8d835df861f118d37"
+      },
+      {
+        "path": "package.json",
+        "sha256": "9cfbdc83ed297f6127c6f8e80d9c15e1a15832d5060e93ce4f81ec2a13d6da65"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "4f23d555e04a7e7c21d95ee58bef3ab022d5930850de5b3a3f0a99e8eae22c52"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/html-doc-source-map",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "21538a8d17b48d59f36bd9fc883858e009dbb38fb4eeea8c405868069b905f0e"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "6c2752c68587fafab5a1e66571201a5d388a988988132e94c0639beada2264b5"
+      },
+      {
+        "path": "package.json",
+        "sha256": "59b86ee7c83edf89a7858792fb3eb019ae3fd65174855e44683dd41272ae1555"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "9cd1ce2da4b47c745670a4223eb280a284b4de45fa19a4e3e60073b0ee5148b0"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/html-parser",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "bd460fa98d00e55ed933d77a97d48465b0861614b555d6961565fb3695f7ec40"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "bc3b39bf760b6cb220bcb5f22befcc46a2cc3f141fcec5e80654a3360fcbb621"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "bc24a699ff769044567329036d970ca1c8b999d46c587da86dae725984010953"
+      },
+      {
+        "path": "README.md",
+        "sha256": "2d2b4ac204811109da2a947abb5d1d0e3bda2c47747bb5b981146a5929a312f8"
+      },
+      {
+        "path": "package.json",
+        "sha256": "3eafce876922a8920b34f2eaeeba47f46638e100339cc55fc0e80830454ab1c7"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "a11ad95a46746af8fc35eb29131a0b071f14d865d07b2edb28e2b20dcc224e48"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-doc-source-map",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "95a35a6e0d9c1ad4e6091e99c0a6ecf76504d6c07d2e21c687515fe50fb73af8"
+      },
+      {
+        "path": "package.json",
+        "sha256": "4d7a4d55969215bfa38908734e0ebe4370a236a289e3ea20a6daf2d7f081b64f"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "5b63b4e0182911b8afc00a21ca1c8321ab9c8341ccf3bcdd9404b91de576bfab"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-extra-plugin-registry",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "94a12214c96ccd434ef14a96fea5ae141cead68ef2aff0ea2a47443f26b97169"
+      },
+      {
+        "path": "package.json",
+        "sha256": "1f251c59d06c6bb78e46ba52f62421b307580d3ee90bc51119442dee93936cbb"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "40cc89e90b13002e13afc2daf2ad97966bb79f13beb291c21e70dfda5aa154a3"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-plugin-hia-bridge",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c5220234778b5bf74b59ccffb0797e18ce7c5abd43c4c157a9943ce2fd034cae"
+      },
+      {
+        "path": "package.json",
+        "sha256": "c22cf46e53a3ea94bec9c37e16cb3eb9afe1fac3e76b91610bd68f5f78196af3"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "6f29ed822ac26fc3a4f6c8bf4f4351452416dd9920e1f3b4b86c329f34ae21c4"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-preset",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "693a3157feb5ae6be55902ca134f0fd28a18cae6c72fc87589733f27c42bf317"
+      },
+      {
+        "path": "package.json",
+        "sha256": "353a088203561d9eb8c52c37956775c8f7a154fd201e83d8e38a94a544a5f620"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "af0ffe8ad6dac6b0b21ea18d301dc96e70d6fe1d44e893367488319c81992eb8"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-producer",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "12a715b609716f4e914213f1911d535f7e454445db7e209e6f332e669338f188"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "16a4bd512f813d2a26cc236f96ab568967572d885fce18dbcc3c4fe895462874"
+      },
+      {
+        "path": "package.json",
+        "sha256": "c5aafe26e37e80d833e5b889a8a851896ce6bf31d4f37789d5e9e7c45c2f6744"
+      },
+      {
+        "path": "src/descriptor.mjs",
+        "sha256": "39a8099269cdd77f873c9392b9df0eccd06d9df3e5a3e1e7099f8c39f17cd9a2"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "8265c1e3213fb6c460184abe79f56bd05e0278fd2908c650a4f61c6e15b898fc"
+      },
+      {
+        "path": "src/staged-descriptor.mjs",
+        "sha256": "cc16f501d9b1d840ab477b11f3df66e7657fb0a66abd82a3357ac5b2ca3fd697"
+      },
+      {
+        "path": "src/staged.mjs",
+        "sha256": "3d80ea44d4a954f6e93228dc19b1280dabcd5bc1b26cf68ff4e41c42f55ebd14"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-runner",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "9a94c134689bed04caf2695ddc0531bdcbf5e324e712f2e5d540663157d9d834"
+      },
+      {
+        "path": "README.md",
+        "sha256": "b44ac3c7d4b9bf57da451aa290342359e12d9c8f5f1ce9eb2bd8943375a82d44"
+      },
+      {
+        "path": "evidence/hia-jsdoc-config-1.0.0.derivation-evidence-0.1.0-draft.json",
+        "sha256": "f5c38386604b6c0c09cf1f67469c5181b215226fc13723df3dfb69cb0fa08e49"
+      },
+      {
+        "path": "package.json",
+        "sha256": "d77069301a0a206ba3a19854982bcd54df97b89094b8f24c1d06f26efb48c37c"
+      },
+      {
+        "path": "schemas/hia-jsdoc-config-0.1.0-draft.schema.json",
+        "sha256": "66a08073e3a07d8a255914edde1f1c73a221b7da5e1c53347e79b2006eae0bd6"
+      },
+      {
+        "path": "schemas/hia-jsdoc-config-1.0.0.schema.json",
+        "sha256": "10242b1c12a7553c63453160cb3a7cea591c1dfaadd2bd42c6a7d372a5b451e4"
+      },
+      {
+        "path": "src/cli.mjs",
+        "sha256": "32447befbb6febf3003764a7596da5dc4040d12c031e3d71fb1a253665d6282e"
+      },
+      {
+        "path": "src/command-content.mjs",
+        "sha256": "fddbbc033638d21106cbf6b03b526dd8281dc385754c271d4e4987e72465ccea"
+      },
+      {
+        "path": "src/command-documentation/command.schema.json",
+        "sha256": "c291f19d9bdbbd61db167edb9d268af83e7f36ec320263b13e211c798db70c32"
+      },
+      {
+        "path": "src/command-documentation/description.json",
+        "sha256": "abcbd772a854671825bc1c18ef2a776c9dd7c024f95bcb2a75bec9f641bd9f54"
+      },
+      {
+        "path": "src/command-documentation/document.hia.json",
+        "sha256": "fdbd0503ce6a52b4f61a1ab5f17f2ab2126c1b8062f34e24706bc2f5fb0d467a"
+      },
+      {
+        "path": "src/command-documentation/document.schema.json",
+        "sha256": "404d90c3bd2b2b90e4723767c75c3a3bf8e713786a81c9583f7c93f5f4938895"
+      },
+      {
+        "path": "src/command-documentation/generation.json",
+        "sha256": "e66bee6de2d8b64f2e71964e00e48b82ccc6c2ef1447750d9dc7da589eda1514"
+      },
+      {
+        "path": "src/command-documentation/help.mjs",
+        "sha256": "7b64c400f1d4ac3178ba3fa74093f4c10665af8db9de73a5f4c48237a23bb3e9"
+      },
+      {
+        "path": "src/command-documentation/observations.json",
+        "sha256": "346aa7569d5f55c2113e7646b9eb2484e9a8dff817d924a29145f82288c3d63b"
+      },
+      {
+        "path": "src/doc-source-map-validation.mjs",
+        "sha256": "0ab6639fdf71ed08bc52c5cf210730f4e9e894b5997cdc7c3487076d78afb786"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "e28f64dac3a86ef6641515e3bbbc2d2237966c6a4108d7d817b872dc3b6eefb1"
+      },
+      {
+        "path": "src/metadata.mjs",
+        "sha256": "46b4c6198825d756674e82b4a3cbb4fd48161d7f53d01daf31b664ff9cd919fe"
+      },
+      {
+        "path": "src/schema-legacy.mjs",
+        "sha256": "f9567dad4d2c576c91a2ff706021e0224d0e0d23f56e09fb81797936d0664a0f"
+      },
+      {
+        "path": "src/schema.mjs",
+        "sha256": "f0096de975fb457d63ee2237bff3f0a20ed53944979ce90c815c01d4cd6618a0"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-spec",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "f17aa2252383d78d5dddd5c12226c30065305c053fe70d0d3a581e8ad82da844"
+      },
+      {
+        "path": "package.json",
+        "sha256": "6c7f73f466ec52a58db81961b14057747f973a2eadbda2876c4b967120901dd1"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "0320108c3b9510e5694a38c35d854bacb96c613ee2e0827f98d165c5c27d1eff"
+      }
+    ]
+  },
+  {
+    "name": "@hia-doc/jsdoc-theme-bridge",
+    "files": [
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "8ecb71dd170743f1b49de405bae3b7e7578241a60d7fdecfb0cd4c4246c7858d"
+      },
+      {
+        "path": "README.md",
+        "sha256": "18d5c273091ef5a446535c687ed94b22c407d8f545b7eda1261fdd61be9d8f67"
+      },
+      {
+        "path": "package.json",
+        "sha256": "60a8ac2b4a8f185ea45a3acc33dfb1ebc236df21f9603d1ef5529706987bc1a6"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "84d7f1b8cfcc2ef47f2a2622b6fad70323a8c6393f029c6a5cbc4a4ecf6e66f8"
+      }
+    ]
+  },
+  {
+    "name": "@mandolin/jsdoc-plugin-hia-sys",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "6aaa3ab007ec63b8e31698ccb62eb604f178bbd5a1f8fd6a6d79be5d6470fc7e"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "55e3b3b48bfe296f48766f4af7fdd62b7d69494c9afa383b0ece2d4f00049e9c"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "ac0ea58a1413a6b99f18cad1d223da863bdd4ee4fd309731611c0beaf88f6e85"
+      },
+      {
+        "path": "README.md",
+        "sha256": "c708ead1f7ee5782533d9d5f676b5e42bc24e053f1b6bf98069d3c497aae4355"
+      },
+      {
+        "path": "RELEASE_CHECKLIST.md",
+        "sha256": "32d2d1e40c49f354d37db67fa0563cfa5d08beffe9e61b56e10a31826ff27694"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "22c2fbee4afb8450efb3db1f2287f61d576b9585101ef2e4ebfe9112373ad307"
+      },
+      {
+        "path": "examples/basic/README.md",
+        "sha256": "31ab68d7f0924aa19afe9162a56e472a23517ad228f390a54ce5f9a1728d9d9a"
+      },
+      {
+        "path": "examples/basic/i18n/docs.hia-i18n.json",
+        "sha256": "b19c024b6c4cb8d47be3eaa9901018474247e6a184d2f439e75c1d2560353581"
+      },
+      {
+        "path": "examples/basic/jsdoc.conf.json",
+        "sha256": "9d93ed7af2ff105278fb49f136088910e47258e03f2072d4c66e94adea0656d0"
+      },
+      {
+        "path": "examples/basic/src/greet.js",
+        "sha256": "46fe5c7ba1ba63d26cd1446d7b1e50cabb187ea145b3c2986cf989d5a82908ee"
+      },
+      {
+        "path": "examples/basic/src/shared.js",
+        "sha256": "4ce3cfc40de1b77d6d2cb0ad9f34c86f00790930f3ac7cf64c56a32e6a0e1fbb"
+      },
+      {
+        "path": "package.json",
+        "sha256": "e6f7698b2a5185c68ccad4e28652ad1784817c2c54e65efda261dccdc1852786"
+      },
+      {
+        "path": "src/config/defaults.cjs",
+        "sha256": "5eb8f7024ceb09fc880e4a02631121c99e1d28237ebc7490cb300a0c495a277d"
+      },
+      {
+        "path": "src/index.cjs",
+        "sha256": "65828682653e7e2c0072c067877e9b9bb0f51672bebe4abaf430c4733da3ed2d"
+      },
+      {
+        "path": "src/micro-plugins/code-fragment.cjs",
+        "sha256": "68a0ba4c1cd41290da48326df3e76cac4bd1b48d4e1fa4ca18f86ac5bcb3b569"
+      },
+      {
+        "path": "src/micro-plugins/diagnostics.cjs",
+        "sha256": "1146023322df35e97f01156abb9de865aa9595f3a280ec5d2747affa85749790"
+      },
+      {
+        "path": "src/micro-plugins/doc-i18n.cjs",
+        "sha256": "10ba0e5363111ee9b26f45a176178ca26064faf4a5bda5261b1ac2db0e7c27b7"
+      },
+      {
+        "path": "src/micro-plugins/doclet-normalizer.cjs",
+        "sha256": "1de640b558b9624ddbaa2c22d927a785e0aed8858390a7695705b024becb1b28"
+      },
+      {
+        "path": "src/micro-plugins/hia-ir-exporter.cjs",
+        "sha256": "c30b2d2529661ba44202556a9cdd4173b7d0c9b1e9fe739c53bb75e1b90f5a37"
+      },
+      {
+        "path": "src/micro-plugins/index.cjs",
+        "sha256": "1efca8dffe4dc150e6da57287e2e8008b8073e45228ddf79656d907753e09fe5"
+      },
+      {
+        "path": "src/micro-plugins/source-link.cjs",
+        "sha256": "2a1382a387fa94dd59a0455b02a32b28fe7b03b6547e73e57575e704c009ccc6"
+      },
+      {
+        "path": "src/micro-plugins/source-preview.cjs",
+        "sha256": "d5d08062b87c04908b49b6a468896e70fbce6cc274a3deb446f1bc830fe3a190"
+      },
+      {
+        "path": "src/runtime/callable-signature.cjs",
+        "sha256": "31f6493aebbcb5d185306f48a06d9c04638675b352a3c7c7625f56c348c91a68"
+      },
+      {
+        "path": "src/runtime/create-plugin-system.cjs",
+        "sha256": "d0297f7fc5f78b12e5a0ea9ed6b20030db7ad305adaa923d942d3037e0df8670"
+      },
+      {
+        "path": "src/runtime/diagnostics.cjs",
+        "sha256": "2d743b09914a68e3ecf12c358f70915ef4613e38661489a5e6b5cff63bf2934e"
+      },
+      {
+        "path": "src/runtime/doc-source-map.cjs",
+        "sha256": "4b99e7071759715e3eb2bfa660c3fccbf36d0daa0e0ba5fabbcd926158713862"
+      },
+      {
+        "path": "src/runtime/i18n.cjs",
+        "sha256": "fafc0a599ca5e4308fa0d3cddcb51a5801a2637891797da03301883d597a50e4"
+      },
+      {
+        "path": "src/runtime/metadata.cjs",
+        "sha256": "54e9c96c9012f6bb1a6dbf5500757a628c73e766ad466ea804ed990c6e523819"
+      },
+      {
+        "path": "src/runtime/output-contract.cjs",
+        "sha256": "929c895121ae4ef5af6128bf56d8af630f49b519fc8826418c5c8fe6bfb82611"
+      },
+      {
+        "path": "src/runtime/source.cjs",
+        "sha256": "d10244cb0ce0c419021e399be2ea2ddcbcb85c0b780e931a5737b9d9fca53871"
+      },
+      {
+        "path": "src/version.cjs",
+        "sha256": "15197b99c12e738fc43f5b201c2561fca7abd3e14d7fb8a66f10db6a2292e1bb"
+      }
+    ]
+  },
+  {
+    "name": "@mandolin/jsdoc-theme-hia",
+    "files": [
+      {
+        "path": "API.md",
+        "sha256": "c3b5db6f286a64ac152f0433460ebb6dd9a35f29f941f8c23def381e8be6e1a6"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "sha256": "e70f5210f2de4c290744c4998d4b1f5e864693709019e921a58f6ce799dec5b1"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "e6b5272438a44e4c74f8cc2c95fe299f5cf0cade01303f02cf43a2dc1350d33c"
+      },
+      {
+        "path": "MIGRATION.md",
+        "sha256": "fae4dc7ee512ac12eb9606451ceb17daf0692ccea2d1f624b084bebc9239818e"
+      },
+      {
+        "path": "README.md",
+        "sha256": "03e4a68e2c5cb92feb785bb8d4529f0908e31c5ff70a87205079445d1436aea7"
+      },
+      {
+        "path": "RELEASE_CHECKLIST.md",
+        "sha256": "a9f03ae538ae92d905c670b5591940e103741923de3bb5c2622a318e55a44b38"
+      },
+      {
+        "path": "THIRD_PARTY_NOTICES.md",
+        "sha256": "457c4e211c14980b6c06e9c0c7088549e5e7ec207107f770864fad8b04de4e54"
+      },
+      {
+        "path": "examples/basic/README.md",
+        "sha256": "45f40fc3bcb4a3ecf9a0e2c519d7d5e90ca13af974d0b89539ce31557acfe876"
+      },
+      {
+        "path": "examples/basic/jsdoc.conf.json",
+        "sha256": "3161ee2cce200b57dc69ba8701e6cb5f2e2715a13b4737cd911da635c0e9bc1b"
+      },
+      {
+        "path": "examples/basic/src/demo.js",
+        "sha256": "da7b543e6cf16de6b9e6a54850a32c559e87219f5f950a08a2021b9c8e6bd02c"
+      },
+      {
+        "path": "package.json",
+        "sha256": "96cc328db4e714097d71d1489efc3ac783cb3dd2116329d4363b1006f7007ca0"
+      },
+      {
+        "path": "publish.js",
+        "sha256": "76bb473f3b53832012acdaf07b61fb490401dfab27e0d470d8e76d6a4f019858"
+      },
+      {
+        "path": "src/metadata-reader.cjs",
+        "sha256": "e2effd2ec92eaa41c4f69ed43a2208c5753404e37cb06353edac984cc4b11b38"
+      },
+      {
+        "path": "src/presentation-profile.cjs",
+        "sha256": "54e01b97130e3bb9c53d20c46c4791a3e6c543eaa8a64e22bbe7c23a41c0388a"
+      },
+      {
+        "path": "src/render.cjs",
+        "sha256": "60bd71ed93a70be77e298130cd172ed9eaa81f7e9ab05514ef017e2b92b344e8"
+      },
+      {
+        "path": "src/site-chrome.cjs",
+        "sha256": "1c2867b7bb04dee17b22900f36edf9026d009d66c4203d83205bb8204c3f1ecb"
+      },
+      {
+        "path": "static/hia-site-adapter.css",
+        "sha256": "3426a5b81b2c32a242a47ab35db6b287dcd0321e5b07f28c4e08f9a3e6707940"
+      },
+      {
+        "path": "static/hia-theme.css",
+        "sha256": "31333f4f5d9b730db09b57a11952eff46ea589a2546843d14305860451628301"
+      },
+      {
+        "path": "static/hia-theme.js",
+        "sha256": "c2d717dbdbefe14e8d6dede2286ade1fffc19b0f39c8e71259da4b6fd8c96d0d"
+      }
+    ]
+  }
+]
