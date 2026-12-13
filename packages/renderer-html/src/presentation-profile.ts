@@ -89,6 +89,11 @@ export interface PortalPresentationSourceInput {
    * @lang en Optional one-based end line participating in the stable identity seed, with the excerpt body supplied beforehand by the caller.
    */
   endLine?: number;
+  /**
+   * @lang zh-CN 构建器为真实公开查看页提供的同源条目回链。
+   * @lang en Builder-supplied same-origin entry return link for a published viewer.
+   */
+  returnHref?: string;
 }
 
 /**
@@ -396,6 +401,8 @@ function createPortalSourceArtifacts(
   const diagnostics: HiaDiagnostic[] = [];
   const assetsBySourceId = new Map<string, { asset: DocumentationPresentationSourceAsset; artifact?: PortalPresentationArtifact; viewer?: PortalPresentationArtifact; projection: PortalPreparedSourceAsset; contentHash: string }>();
   const sourceByEntryId = new Map<string, PortalPreparedSourceAsset>();
+  // <lang><zh-CN>同一公开片段被多个条目共享时合并回链，不改变内容摘要和资源路径。</zh-CN><en>Combine return links on a shared public excerpt without changing its digest or paths.</en></lang>
+  const returnBySourceId = new Map<string, Set<string>>();
   // <lang zh-CN>缺正文可能覆盖数千 topic；只记录计数并在循环后发出一个有界诊断，避免突破 contract 的 128 项上限。</lang>
   // <lang en>A missing body can affect thousands of topics; retain only a count and emit one bounded diagnostic after the loop to stay within the contract's 128-item limit.</lang>
   let missingAuthorizedAssetCount = 0;
@@ -429,6 +436,12 @@ function createPortalSourceArtifacts(
         { targetPath: `source.assets.${sourceId}` }
       ));
       continue;
+    }
+    const returnHref = source.returnHref;
+    if (returnHref && /^\.\.\/(?:index\.html|pages\/[A-Za-z0-9_.-]+\.html)#[A-Za-z0-9_.%~!-]+$/u.test(returnHref)) {
+      const links = returnBySourceId.get(sourceId) ?? new Set<string>();
+      links.add(returnHref);
+      returnBySourceId.set(sourceId, links);
     }
     if (existing) {
       sourceByEntryId.set(source.entryId, existing.projection);
@@ -479,7 +492,7 @@ function createPortalSourceArtifacts(
       contentHash,
       ...(artifact ? { artifact } : {}),
       // <lang><zh-CN>查看页正文只在写入者读取contents时纯函数生成，不在bundle阶段把所有行号HTML驻留内存。</zh-CN><en>Viewer bodies are generated purely when writers read contents, avoiding retention of every line-numbered HTML page during bundle preparation.</en></lang>
-      ...(mode === "fetch" || mode === "link" ? { viewer: { path: viewerPath, get contents() { return renderPublicSourcePage(content, source.sourcePath, firstLine); }, contentType: "text/html; charset=utf-8", role: "asset" as const } } : {})
+      ...(mode === "fetch" || mode === "link" ? { viewer: { path: viewerPath, get contents() { return renderPublicSourcePage(content, source.sourcePath, firstLine, [...(returnBySourceId.get(sourceId) ?? [])]); }, contentType: "text/html; charset=utf-8", role: "asset" as const } } : {})
     });
     sourceByEntryId.set(source.entryId, projection);
   }

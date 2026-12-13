@@ -2498,6 +2498,11 @@ function hiaSymbolToProjectEntry(
   fallbackView?: RenderProjectView
 ): RenderProjectEntry {
   const sourceRef = createProjectSourceFromHiaSymbol(symbol).source;
+  const java = readJavaDocProjectReading(symbol, document, index);
+  // <lang><zh-CN>只有注释起点的 Java 工件最多能公开这一行。仅文件信息保存在阅读投影。</zh-CN><en>Java artifacts with only a comment start can publish at most that line. File-only facts stay in the reading projection.</en></lang>
+  if (java && sourceRef?.range && !sourceRef.range.end) {
+    sourceRef.range = { ...sourceRef.range, end: sourceRef.range.start };
+  }
   const dotnetdoc = isRecord(symbol.metadata?.dotnetdoc) ? symbol.metadata.dotnetdoc : undefined;
   const semantic = isRecord(dotnetdoc?.semantic) ? dotnetdoc.semantic : undefined;
   const semanticHierarchy = createProjectEntryHierarchyFromDotNetSemantic(semantic);
@@ -2520,12 +2525,13 @@ function hiaSymbolToProjectEntry(
 
   return {
     id: createProjectEntryId(input.kind ?? "hia-document", symbol.id || symbol.name, index),
-    name: symbol.name || symbol.id,
+    name: java?.displayName ?? (symbol.name || symbol.id),
     kind: symbol.kind,
     symbolId: symbol.id,
     ...(input.identityScope ? { identityScope: input.identityScope } : {}),
     view,
     ...(dotnetReading ? { dotnetReading } : {}),
+    ...(java ? { javaReading: java.reading } : {}),
     ...(symbol.summary ? { summary: symbol.summary } : {}),
     ...(symbol.signature ? { signature: symbol.signature } : {}),
     ...(i18n ? { i18n } : {}),
@@ -2539,6 +2545,60 @@ function hiaSymbolToProjectEntry(
     ...(sourceCommentProjection ? { sourceCommentProjection } : {}),
     ...(hierarchy ? { hierarchy } : {}),
     ...(input.semanticPath ? { semanticPath: input.semanticPath } : {})
+  };
+}
+
+/**
+ * @lang zh-CN 从既有 JavaDoc 元数据选择阅读事实。该投影不推断符号归属，也不授予源码读取。
+ * @lang en Selects reading facts from JavaDoc metadata without inferring ownership or authorizing source reads.
+ */
+function readJavaDocProjectReading(symbol: HiaSymbol, document: HiaDocument, index: number): {
+  displayName?: string;
+  reading: NonNullable<RenderProjectEntry["javaReading"]>;
+} | undefined {
+  if (!symbol.kind.startsWith("java-")) return undefined;
+  const java = isRecord(symbol.metadata?.javadoc) ? symbol.metadata.javadoc : undefined;
+  const declaration = isRecord(java?.reading) ? java.reading : undefined;
+  const displayName = stringValue(declaration?.displayName);
+  const origin = stringValue(java?.summaryInheritedFrom);
+  const referenceIds = [...new Set((Array.isArray(java?.references) ? java.references : [])
+    .flatMap((ref: unknown) => isRecord(ref) && ["link", "linkplain", "see"].includes(String(ref.tag))
+      ? [stringValue(ref.targetSymbolId)].filter((id): id is string => Boolean(id)) : []))];
+  const typeRelations = (Array.isArray(declaration?.typeRelations) ? declaration.typeRelations : []).flatMap((relation: unknown) => {
+    if (!isRecord(relation) || (relation.kind !== "base" && relation.kind !== "interface")) return [];
+    const label = stringValue(relation.label);
+    const target = stringValue(relation.targetSymbolId);
+    return label ? [{ kind: relation.kind, label, ...(target ? { targetSymbolId: target } : {}) } as const] : [];
+  });
+  // <lang><zh-CN>仅文件位置经过相对路径校验，且绝不传给读取源码的 source 字段。</zh-CN><en>Validate file-only paths and keep them out of the source-reading field.</en></lang>
+  const file = isRecord(symbol.metadata?.sourceFile) ? stringValue(symbol.metadata.sourceFile.relativePath) : undefined;
+  const safeFile = file?.endsWith(".java") && !/^[A-Za-z][A-Za-z0-9+.-]*:|^[/\\]|[\\\u0000-\u001f]/u.test(file)
+    && file.split("/").every(part => Boolean(part) && part !== ".." && part !== ".") ? file : undefined;
+  const sourceLabel = stringValue(declaration?.declaration);
+  // <lang><zh-CN>只保留当前条目的诊断代码和数值位置，避免把诊断数据中的内容转入公开页面。</zh-CN><en>Keep only code and numeric position on the current entry, without copying diagnostic payloads into public pages.</en></lang>
+  const diagnosticStart = `symbols.${index}`;
+  const readingDiagnostics = (document.diagnostics ?? []).filter(item =>
+    item.targetPath === diagnosticStart && (item.code.startsWith("JAVADOC_REFERENCE_") || item.code.startsWith("JAVADOC_INHERIT_"))
+  ).map(item => {
+    const line = item.data?.line;
+    const column = item.data?.column;
+    return {
+      code: item.code,
+      ...(typeof line === "number" && Number.isSafeInteger(line) && line > 0 ? { line } : {}),
+      ...(typeof column === "number" && Number.isSafeInteger(column) && column > 0 ? { column } : {})
+    };
+  });
+  return {
+    ...(displayName ? { displayName } : {}),
+    reading: {
+      ...(declaration?.unnamedModule === true && symbol.kind === "java-module" ? { unnamedModule: true } : {}),
+      ...(origin ? { summaryOrigin: origin } : {}),
+      ...(referenceIds.length ? { referenceIds } : {}),
+      ...(typeRelations.length ? { typeRelations } : {}),
+      ...(safeFile ? { sourceFile: safeFile } : {}),
+      ...(sourceLabel ? { declaration: sourceLabel } : {}),
+      ...(readingDiagnostics.length ? { diagnostics: readingDiagnostics } : {})
+    }
   };
 }
 
