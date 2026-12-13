@@ -17,6 +17,8 @@ on:
           - candidate-audit
           - candidate-publish
           - portal-maintenance-audit
+          - portal-maintenance-publish
+          - portal-maintenance-reconcile
       package_name:
         description: Exact package name; leave empty only to audit all owned packages
         required: false
@@ -32,7 +34,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: npm-trusted-publish-${{ inputs.package_name }}
+  group: npm-trusted-publish-${{ (github.ref == 'refs/heads/release/wp174-portal-maintenance') && 'portal-maintenance-1.1.0' || inputs.package_name }}
   cancel-in-progress: false
 
 jobs:
@@ -94,5 +96,36 @@ jobs:
         with:
           name: portal-maintenance-1.1.0
           path: maintenance-archives/
+          if-no-files-found: error
+          retention-days: 30
+
+  portal-maintenance-publication:
+    # 中文：在候选发布分支逐包显式执行。 English: Each package requires an explicit dispatch on the authorized release branch.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release/wp174-portal-maintenance' && (inputs.operation == 'portal-maintenance-publish' || inputs.operation == 'portal-maintenance-reconcile')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.22.1
+          package-manager-cache: false
+      - name: Test maintenance authorization and registry guards
+        run: node --test scripts/portal-maintenance-candidate.test.mjs scripts/publish-portal-maintenance.test.mjs
+      - name: Verify custody, publish the selected package and check public consumption
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PORTAL_PACKAGE: ${{ inputs.package_name }}
+          PORTAL_CONFIRMATION: ${{ inputs.confirm_publish }}
+          PORTAL_MODE: ${{ inputs.operation == 'portal-maintenance-publish' && 'publish' || 'reconcile' }}
+        run: |
+          npm install --global npm@11.18.0 --registry https://registry.npmjs.org/
+          node scripts/publish-portal-maintenance.mjs portal-wave
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portal-maintenance-wave
+          path: portal-wave/
           if-no-files-found: error
           retention-days: 30
