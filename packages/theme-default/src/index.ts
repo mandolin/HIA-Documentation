@@ -648,7 +648,7 @@ a {
 
 .hia-shell {
   /* <lang><zh-CN>宿主可覆写层级缩进；紧凑默认值为深命名空间保留阅读宽度。</zh-CN><en>Hosts may override tree indentation; the compact default preserves reading width for deep namespaces.</en></lang> */
-  --hia-tree-indent: .6rem;
+  --hia-tree-indent: .625rem;
   display: grid;
   grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
   min-height: 100vh;
@@ -697,7 +697,7 @@ a {
   list-style: none;
   margin: 0;
   min-width: 8rem;
-  padding-left: var(--hia-tree-indent);
+  padding-inline-start: .25rem;
 }
 
 .hia-sidebar nav small {
@@ -1014,18 +1014,22 @@ details > summary:focus-visible,
   --hia-tree-guide: #7f95b2;
   --hia-tree-guide: light-dark(#7f95b2, #8198ba);
   --hia-tree-elbow: 2px;
-  --hia-tree-step: calc(var(--hia-tree-indent) + .6rem);
-  --hia-tree-toggle: 1.5rem;
+  --hia-tree-step: var(--hia-tree-indent, .625rem);
+  --hia-tree-toggle: .75rem;
+  --hia-tree-hit: 1.5rem;
+  --hia-tree-hit-inset: calc(var(--hia-tree-hit) - var(--hia-tree-toggle));
   --hia-tree-row: 1.875rem;
   --hia-tree-stem: calc(var(--hia-tree-toggle) / 2 - var(--hia-tree-step));
   --hia-tree-joint: calc(var(--hia-tree-row) / 2);
 }
 
-/* <lang><zh-CN>窄栏减小层级步距，同时保留完整的收展点击区及局部滚动。</zh-CN><en>Reduce the depth step in a narrow directory while keeping the complete disclosure target and local scrolling.</en></lang> */
-@container (max-width: 14.5rem) {
-  .hia-project-hierarchy-list {
-    --hia-tree-step: calc(var(--hia-tree-indent) + .2rem);
-  }
+/* <lang><zh-CN>为根节点或紧缩缩进的分支留足点击区，避免被目录滚动边界裁切。</zh-CN><en>Keep the disclosure target inside the scrolling boundary for root entries and host-defined shallow steps.</en></lang> */
+.hia-sidebar [data-hia-project-tree] > .hia-project-hierarchy-list {
+  padding-inline-start: max(.25rem, calc(var(--hia-tree-hit-inset) - var(--hia-tree-step)));
+}
+
+.hia-sidebar [data-hia-project-tree] > .hia-project-hierarchy-list:has(> .hia-project-tree-entry-branch) {
+  padding-inline-start: var(--hia-tree-hit-inset);
 }
 
 .hia-sidebar .hia-project-hierarchy-list > li,
@@ -1058,6 +1062,10 @@ details > summary:focus-visible,
   inset-inline-start: var(--hia-tree-stem);
 }
 
+.hia-sidebar .hia-project-hierarchy-list .hia-project-hierarchy-list > li:not(:has(> details))::before {
+  inline-size: calc(var(--hia-tree-toggle) + .25rem - var(--hia-tree-stem));
+}
+
 .hia-project-hierarchy-list .hia-project-hierarchy-list > li:has(~ li:not([hidden]))::after {
   inset-block: calc(var(--hia-tree-joint) - var(--hia-tree-elbow)) 0;
   inset-inline-start: var(--hia-tree-stem);
@@ -1065,7 +1073,7 @@ details > summary:focus-visible,
 
 .hia-project-hierarchy-list details[open]:has(> .hia-project-hierarchy-list) > summary::after {
   inset-block: calc(var(--hia-tree-joint) + .375rem) 0;
-  inset-inline-start: calc(var(--hia-tree-toggle) / 2);
+  inset-inline-start: calc(var(--hia-tree-toggle) / 2 + var(--hia-tree-summary-inset, 0px));
 }
 
 .hia-project-hierarchy-list details > summary {
@@ -1098,11 +1106,15 @@ details > summary:focus-visible,
 .hia-project-tree-label {
   align-items: start;
   display: grid;
-  gap: .375rem;
+  gap: .25rem;
   grid-template-columns: .875rem minmax(0, 1fr);
   min-block-size: var(--hia-tree-row);
   min-inline-size: 0;
   padding: .25rem;
+}
+
+.hia-project-hierarchy-list summary > .hia-project-tree-label {
+  padding-inline-start: calc(.25rem + 1px);
 }
 
 .hia-project-tree-label > span:last-child {
@@ -1151,7 +1163,23 @@ details > summary:focus-visible,
   padding: 0;
 }
 
-/* <lang><zh-CN>原生收展保留其独立焦点区；视觉上只有一个标题。summary 的等宽占位保持两控件的首行与换行对齐。</zh-CN><en>Native disclosure keeps a separate focus target and the row displays one title. The summary's equal-width spacer keeps the controls aligned when the title wraps.</en></lang> */
+/* <lang><zh-CN>叶节点与纯文字关系保留箭头列，让同级标题对齐。</zh-CN><en>Reserve the chevron column on leaves and text-only relations to align sibling labels.</en></lang> */
+.hia-sidebar .hia-project-hierarchy-list > li > .hia-project-tree-label,
+.hia-project-hierarchy-list > li > .hia-project-entry-link:not(.hia-project-tree-open) {
+  inline-size: calc(100% - var(--hia-tree-toggle));
+  margin-inline-start: var(--hia-tree-toggle);
+}
+
+.hia-sidebar .hia-project-hierarchy-list > li > .hia-project-tree-label {
+  padding-inline-start: calc(.25rem + 1px);
+}
+
+/* <lang><zh-CN>向左扩展原生收展区，再把箭头、标题占位与导线放回原列。</zh-CN><en>Extend the native disclosure target to the left, then align its chevron, label spacer, and guide with the original columns.</en></lang> */
+.hia-project-tree-entry-branch > details > summary {
+  --hia-tree-summary-inset: var(--hia-tree-hit-inset);
+  margin-inline-start: calc(-1 * var(--hia-tree-summary-inset));
+  padding-inline-start: var(--hia-tree-summary-inset);
+}
 .hia-project-tree-entry-branch > details > summary > .hia-project-tree-label {
   padding: calc(.25rem + 1px);
   visibility: hidden;
@@ -1196,7 +1224,7 @@ details > summary:focus-visible,
   border-radius: 4px;
   block-size: var(--hia-tree-row);
   content: "";
-  inline-size: var(--hia-tree-toggle);
+  inline-size: var(--hia-tree-hit);
   inset-block-start: 0;
   inset-inline-start: 0;
   pointer-events: none;

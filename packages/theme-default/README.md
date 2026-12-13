@@ -52,15 +52,15 @@ See [shared assets and branding](../../docs/shared-theme-assets.md).
 
 ## Deep navigation trees
 
-The Portal directory uses compact icons and 1px branch guides with 2px elbows. A separate chevron expands a branch, and selecting its title opens the article when the branch also has one. Tab and Enter or Space operate the native controls. The static page index remains available with JavaScript disabled.
+The Portal directory uses a 12px chevron column, 10px depth steps and 1px branch guides with 2px elbows at the default root font size. A separate chevron expands a branch, and selecting its title opens the article when the branch also has one. Tab and Enter or Space operate the native controls. The static page index remains available with JavaScript disabled.
 
-Set the base indentation on the shell in your stylesheet. The theme allows for the chevron and uses a smaller step in narrow directories. Very deep trees scroll within the directory.
+Set the base indentation on the shell in your stylesheet. The theme uses the same depth step across the tree and keeps the disclosure control separate from the article action. Very deep trees scroll within the directory.
 
 ```css
-.hia-shell { --hia-tree-indent: .6rem; }
+.hia-shell { --hia-tree-indent: .625rem; }
 ```
 
-中文说明：通用 Portal 目录使用紧凑图标和 1px 分支线，折角半径为 2px。箭头负责收展，有正文的分支可通过标题直接打开正文。窄栏自动缩小层级步距，极深层级可在目录内滚动。禁用 JavaScript 后可继续使用静态页面索引。
+中文说明：通用 Portal 目录使用紧凑图标和 1px 分支线，折角半径为 2px。箭头负责收展，有正文的分支可通过标题直接打开正文。默认字号下箭头列宽 12px，每级缩进 10px，带正文的分支保留 24px 收展区。同层的图标和文字对齐，极深层级可在目录内滚动。禁用 JavaScript 后可继续使用静态页面索引。
 
 ## Font Policy
 

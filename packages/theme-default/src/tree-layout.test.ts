@@ -28,13 +28,23 @@ describe("Portal deep-tree layout", () => {
     expect(rule(".hia-project-tree-label > span:last-child")).toContain("min-inline-size: 0;");
     expect(rule(".hia-project-tree-label > span:last-child")).toContain("overflow-wrap: break-word;");
     expect(rule(".hia-project-tree-entry-branch > .hia-project-tree-open")).toContain("inset-inline-start: var(--hia-tree-toggle);");
-    expect(rule(".hia-project-tree-entry-branch > details > summary:focus-visible::before")).toContain("var(--hia-color-focus-ring)");
+    const hit = rule(".hia-project-tree-entry-branch > details > summary");
+    expect(hit).toContain("margin-inline-start: calc(-1 * var(--hia-tree-summary-inset));");
+    expect(hit).toContain("padding-inline-start: var(--hia-tree-summary-inset);");
+    const focus = rule(".hia-project-tree-entry-branch > details > summary:focus-visible::before");
+    expect(focus).toContain("var(--hia-color-focus-ring)");
+    expect(focus).toContain("inline-size: var(--hia-tree-hit);");
+    expect(rule(".hia-project-hierarchy-list > li > .hia-project-entry-link:not(.hia-project-tree-open)"))
+      .toContain("margin-inline-start: var(--hia-tree-toggle);");
   });
 
   it("preserves compact indentation and limits guides to the visible sibling range", () => {
     const guides = rule(".hia-project-hierarchy-list");
-    expect(DEFAULT_THEME_CSS).toContain("--hia-tree-indent: .6rem;");
-    expect(DEFAULT_THEME_CSS).toContain("padding-left: var(--hia-tree-indent);");
+    expect(DEFAULT_THEME_CSS).toContain("--hia-tree-indent: .625rem;");
+    expect(guides).toContain("--hia-tree-step: var(--hia-tree-indent, .625rem);");
+    expect(guides).toContain("--hia-tree-toggle: .75rem;");
+    expect(guides).toContain("--hia-tree-hit: 1.5rem;");
+    expect(DEFAULT_THEME_CSS).toContain("padding-inline-start: var(--hia-tree-step);");
     expect(DEFAULT_THEME_CSS).toContain("min-width: 8rem;");
     expect(rule(".hia-sidebar [data-hia-project-tree]")).toContain("overflow-x: auto;");
     expect(guides).toContain("--hia-tree-elbow: 2px;");
