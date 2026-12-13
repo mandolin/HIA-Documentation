@@ -992,6 +992,18 @@ export interface RenderProjectEntry {
    * @lang en Owner-reviewed semantic prefix explicitly supplied by the manifest input.
    */
   semanticPath?: DocumentationPortalSemanticPathSegment[];
+  /**
+   * @lang zh-CN 仅用于生成 HTML 的领域阅读事实，不进入项目索引或授予源码读取。
+   * @lang en Domain reading facts for HTML only, never serialized in the project index or used to grant source reads.
+   */
+  dotnetReading?: {
+    /** 最终摘要提供方的精确身份。Exact identity of the final summary provider. */
+    summaryOrigin?: { assembly: string; documentationId: string };
+    /** 静态路由事实和处理程序类别。Static routing facts and handler category. */
+    endpoint?: { methods: string[]; route: string; framework: string; handlerKind: string };
+    /** 声明定位缺失或含糊，文档仍可阅读。Declaration location is missing or ambiguous, while documentation remains readable. */
+    unlocatedSource?: boolean;
+  };
 }
 
 /**
@@ -2473,6 +2485,9 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
   const includeThemeAssets = options.includeThemeAssets ?? true;
   const portalContext = resolveProjectPortalContext(normalizedProjectInput, options, siteLayout);
   if (historyProjection) portalContext.routeHistory = historyProjection.history;
+  portalContext.dotnetReading = indexDotNetProjectReading(normalizedProjectInput.entries);
+  portalContext.dotnetLinkMode = siteLayout === "single-page" ? "anchor" : "root";
+  portalContext.dotnetDiagnostics = (normalizedProjectInput.diagnostics ?? []).filter(item => item.code === "DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED");
   // <lang><zh-CN>颜色由主题owner单点校验，和普通文档使用同一个品牌资源工厂。</zh-CN><en>The theme owner validates colors centrally through the same branded-asset factory used by documents.</en></lang>
   const assets = getDefaultThemeAssets(options.theme ?? {});
   // <lang><zh-CN>bundle 是 profile、source asset 和 owner mapping 的唯一生成点；后续 HTML 只消费 body-free mapping。</zh-CN><en>The bundle is the sole generation point for profiles, source assets, and owner mappings; later HTML consumes only body-free mappings.</en></lang>
@@ -2534,7 +2549,7 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
   return {
     files: portalContext.siteNavigation ? withSiteNavigation(produceFiles(), portalContext.siteNavigation, portalContext.uiLocale, renderedProjectInput.entries.map(entry => ({
       id: entry.id,
-      name: entry.name,
+      name: formatDotNetProjectReadingName(entry),
       page: portalContext.uiLocaleAdoption ? createProjectLocalizedNoScriptPagePath(entry.id, portalContext.uiLocale) : createProjectNoScriptPagePath(entry.id),
       ...(portalContext.uiLocaleAdoption ? { localePages: { "zh-CN": createProjectLocalizedNoScriptPagePath(entry.id, "zh-CN"), en: createProjectLocalizedNoScriptPagePath(entry.id, "en") } } : {}),
       ...(entry.source?.publicAsset?.linkUrl ? { sourceUrl: entry.source.publicAsset.linkUrl } : {})
@@ -2573,6 +2588,12 @@ interface RenderProjectPortalContext {
    * @lang en Static navigation pages resolve their UI language and omit only runtime bindings.
    */
   runtimeUiMessages?: false;
+  /** 同作用域程序集的声明索引。Declaration index within each scope and assembly. */
+  dotnetReading?: ReturnType<typeof indexDotNetProjectReading>;
+  /** 区分内联、交互根及同目录静态页面。Distinguishes inline, interactive root and neighboring static pages. */
+  dotnetLinkMode?: "anchor" | "root" | "static";
+  /** 可公开的静态端点缺口。Public static endpoint coverage gaps. */
+  dotnetDiagnostics?: HiaDiagnostic[];
   informationArchitecture?: DocumentationPortalInformationArchitectureContract;
   labels: DocumentationPortalLabels;
   sourceCommentProjection?: Required<RenderProjectSourceCommentProjectionOptions>;
@@ -3104,7 +3125,7 @@ function createProjectNavigationIndex(
     entries: projectInput.entries
       .map((entry) => ({
         id: entry.id,
-        name: entry.name,
+        name: formatDotNetProjectReadingName(entry),
         kind: entry.kind,
         view: entry.view,
         ...(entry.summary ? { summary: entry.summary } : {}),
@@ -3221,7 +3242,7 @@ function* createProjectSplitSiteFiles(
         contractVersion: "0.1.0-draft",
         entries: projectInput.entries.map((entry) => ({
           id: entry.id,
-          name: entry.name,
+          name: formatDotNetProjectReadingName(entry),
           kind: entry.kind,
           view: entry.view,
           contentPath: createProjectEntryContentPath(entry.id),
@@ -3249,9 +3270,10 @@ function* createProjectSplitSiteFiles(
   // <lang><zh-CN>no-script 入口与逐 topic 页面保持独立，不把数千节点重新塞回应用壳。</zh-CN><en>The no-script index and per-topic pages stay separate so thousands of nodes are not embedded back into the application shell.</en></lang>
   const noScriptProjectInput = createProjectNoScriptProjectInput(projectInput);
   // <lang><zh-CN>静态导航仍使用完整语言目录及可见译文，交互入口和可加载片段继续携带动态绑定。</zh-CN><en>Static navigation retains its full locale catalog and visible translations. Interactive entries and loadable fragments retain dynamic bindings.</en></lang>
-  const noScriptContext: RenderProjectPortalContext = portalContext.siteNavigation
-    ? { ...portalContext, runtimeUiMessages: false }
-    : portalContext;
+  const noScriptContext: RenderProjectPortalContext = {
+    ...portalContext, dotnetLinkMode: "static",
+    ...(portalContext.siteNavigation ? { runtimeUiMessages: false } : {})
+  };
   // <lang><zh-CN>按稳定 entry id 建立单次索引，避免大型项目为每页线性扫描全部节点。</zh-CN><en>Build a one-time stable-entry index so large projects do not scan every node for every page.</en></lang>
   const noScriptEntryById = new Map(noScriptProjectInput.entries.map((entry) => [entry.id, entry]));
   // <lang><zh-CN>本地化页面多一层目录，单次重定位全部条目也覆盖随父项呈现的成员来源。</zh-CN><en>Localized pages add one directory level; rebasing all entries once also covers sources of members rendered with their parent.</en></lang>
@@ -3311,7 +3333,7 @@ function* createProjectSplitSiteFiles(
             portalContext,
             informationArchitecture.memberPlacement === "with-parent"
           )
-        : renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale),
+        : renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale, portalContext),
       contentType: "text/html; charset=utf-8",
       role: "asset"
     });
@@ -3388,7 +3410,7 @@ function* createProjectSplitSiteFiles(
 function renderProjectRouteTarget(entry: RenderProjectEntry, project: RenderProjectHtmlInput, context: RenderProjectPortalContext, locale: ReturnType<typeof resolveProjectLocaleModel>): string {
   return context.informationArchitecture
     ? renderProjectSemanticTopic(entry, project, locale.locales, locale.selectedLocale, context, context.informationArchitecture.memberPlacement === "with-parent")
-    : renderProjectEntry(entry, locale.locales, locale.selectedLocale);
+    : renderProjectEntry(entry, locale.locales, locale.selectedLocale, context);
 }
 
 /**
@@ -3983,7 +4005,7 @@ function renderProjectSplitSiteHtml(
     `<section class="hia-project-summary hia-project-hierarchy"><h2>${renderProjectUiMessage(portalContext, "portal.navigation.hierarchy", {}, labels.hierarchy)}</h2><div data-hia-project-tree><p class="hia-project-loading" role="status">${renderProjectUiMessage(portalContext, "portal.navigation.loading", {}, labels.loading)}</p></div></section>`,
     `<button type="button" class="hia-project-secondary-action" data-hia-project-relations>${renderProjectUiMessage(portalContext, "portal.navigation.relations", {}, labels.relations)}</button>`,
     "</aside>",
-    `<main class="hia-main hia-project-main" data-hia-project-content><p class="hia-project-empty">${renderProjectUiMessage(portalContext, "portal.navigation.select", {}, labels.select)}</p><noscript><p class="hia-noscript-notice"><a href="pages/index.html">${renderProjectUiMessage(portalContext, "portal.navigation.noscriptlink", {}, "No-script page index / 无脚本页面索引")}</a></p></noscript></main>`,
+    `<main class="hia-main hia-project-main" data-hia-project-content><p class="hia-project-empty">${renderProjectUiMessage(portalContext, "portal.navigation.select", {}, labels.select)}</p>${renderDotNetRouteCoverage(portalContext)}<noscript><p class="hia-noscript-notice"><a href="pages/index.html">${renderProjectUiMessage(portalContext, "portal.navigation.noscriptlink", {}, "No-script page index / 无脚本页面索引")}</a></p></noscript></main>`,
     "</div>",
     `<script src="${escapeHtml(DEFAULT_THEME_JS_PATH)}"></script>`,
     renderProjectSplitSiteScript(portalContext, portalContext.informationArchitecture?.loadingStrategy ?? "lazy", portalContext.siteNavigation ? navigationTree : []),
@@ -4007,7 +4029,7 @@ function renderProjectNoScriptIndexHtml(
   const links = [...projectInput.entries].sort(compareProjectNavigationEntries).map((entry) => {
     // <lang><zh-CN>page path 是由固定 `pages/` 前缀与 opaque basename 组成，不需要平台路径 API。</zh-CN><en>The page path consists of the fixed `pages/` prefix and an opaque basename, so no platform path API is needed.</en></lang>
     const relativePage = `./${createProjectNoScriptPagePath(entry.id).slice("pages/".length)}`;
-    return `<li><a href="${escapeHtml(relativePage)}">${escapeHtml(entry.name)}</a> <small>${escapeHtml(entry.kind)} / ${escapeHtml(formatProjectViewLabel(entry.view))}</small></li>`;
+    return `<li><a href="${escapeHtml(relativePage)}">${escapeHtml(formatDotNetProjectReadingName(entry))}</a> <small>${escapeHtml(entry.kind)} / ${escapeHtml(formatProjectViewLabel(entry.view))}</small></li>`;
   }).join("");
   const documentLocale = portalContext.uiLocaleAdoption ? portalContext.uiLocale : selectedContentLocale;
   const interactivePath = localizedRoute ? "../../index.html" : "../index.html";
@@ -4040,6 +4062,7 @@ function renderProjectNoScriptIndexHtml(
     alternateLinks ? `<p>${alternateLinks}</p>` : "",
     `<p>${renderProjectUiMessage(portalContext, "portal.theme.skinlabel", {}, "Skin")}：${renderProjectUiMessage(portalContext, skinMessageId, {}, getPortalThemeSkinLabel(portalContext.theme.skinId))} · ${renderProjectUiMessage(portalContext, "portal.theme.schemelabel", {}, "Scheme")}：${renderProjectUiMessage(portalContext, schemeMessageId, {}, getPortalThemeSchemeLabel(portalContext.theme.scheme))}</p>`,
     `</aside><main class="hia-main hia-project-main"><h2>${renderProjectUiMessage(portalContext, "portal.noscript.pagesheading", {}, "Documentation pages / 文档页面")}</h2>`,
+    renderDotNetRouteCoverage(portalContext),
     `<nav aria-label="${escapeHtml(resolveProjectUiPlainText(portalContext, "portal.noscript.pagesaccessible", {}, "Documentation pages"))}"${portalContext.uiLocaleAdoption && portalContext.runtimeUiMessages !== false ? " data-hia-ui-aria=\"portal.noscript.pagesaccessible\"" : ""}><ul>${links}</ul></nav>`,
     "</main></div></body></html>"
   ].join("");
@@ -4067,7 +4090,7 @@ function renderProjectNoScriptEntryHtml(
         portalContext,
         informationArchitecture.memberPlacement === "with-parent"
       )
-    : renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale);
+    : renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale, portalContext);
   const documentLocale = portalContext.uiLocaleAdoption ? portalContext.uiLocale : localeModel.selectedLocale;
   const pageIndexPath = "./index.html";
   const interactivePath = localizedRoute ? "../../index.html" : "../index.html";
@@ -4090,7 +4113,7 @@ function renderProjectNoScriptEntryHtml(
     "<!doctype html>",
     `<html lang="${escapeHtml(documentLocale)}" ${renderDefaultThemeRootAttributes(portalContext.theme)}>`,
     "<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
-    `<title>${escapeHtml(entry.name)} - ${escapeHtml(pageTitle)}</title>`,
+    `<title>${escapeHtml(formatDotNetProjectReadingName(entry))} - ${escapeHtml(pageTitle)}</title>`,
     `<link rel="icon" href="data:,"><link rel="stylesheet" href="${escapeHtml(stylesheetPath)}"></head>`,
     "<body><div class=\"hia-shell hia-project-shell\"><aside class=\"hia-sidebar\">",
     `<h1>${escapeHtml(projectInput.project.title ?? projectInput.project.name)}</h1>`,
@@ -4733,7 +4756,7 @@ function renderProjectIndexHtml(
     .map((entry) => renderProjectNavItem(entry))
     .join("");
   const entries = projectInput.entries
-    .map((entry) => renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale))
+    .map((entry) => renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale, portalContext))
     .join("");
   const profileSummary = renderProjectProfiles(projectInput.profiles ?? []);
   const docSourceMapSummary = renderProjectDocSourceMaps(projectInput.docSourceMaps ?? []);
@@ -4905,7 +4928,7 @@ function renderProjectNavItem(entry: RenderProjectEntry): string {
   return [
     `<li data-hia-project-nav="${escapeHtml(entry.view)}" data-hia-project-search-text="${escapeHtml(searchText)}">`,
     `<a href="#${escapeHtml(entry.id)}">`,
-    `<span>${escapeHtml(entry.name)}</span>`,
+    `<span>${escapeHtml(formatDotNetProjectReadingName(entry))}</span>`,
     `<small>${escapeHtml(formatProjectViewLabel(entry.view))} / ${escapeHtml(entry.kind)}</small>`,
     "</a>",
     "</li>"
@@ -4916,7 +4939,170 @@ function renderProjectNavItem(entry: RenderProjectEntry): string {
  * @lang zh-CN 将项目条目作为完整API参考渲染；本地化正文与单文档复用同一formatter，不将导航摘要当完整正文。
  * @lang en Renders a project entry as a complete API reference, sharing the document field formatter rather than treating a navigation summary as full prose.
  */
-function renderProjectEntry(entry: RenderProjectEntry, locales: string[], selectedLocale: string): string {
+
+/**
+ * @lang zh-CN 构建同聚合作用域、程序集及精确文档 ID 的查找表。重复身份保留为歧义，不能用于生成链接。
+ * @lang en Indexes exact documentation IDs within each aggregation scope and assembly. Duplicate identities are ambiguous and never link targets.
+ */
+function indexDotNetProjectReading(entries: RenderProjectEntry[]) {
+  const declarations = new Map<string, RenderProjectEntry | null>();
+  const members = new Map<string, RenderProjectEntry[]>();
+  for (const entry of entries) {
+    const assembly = entry.hierarchy?.assembly;
+    const documentationId = entry.hierarchy?.symbolDocumentationId;
+    if (entry.view !== "dotnet" || !assembly || !documentationId) continue;
+    const key = dotNetDeclarationKey(entry, assembly, documentationId);
+    declarations.set(key, declarations.has(key) ? null : entry);
+    const parent = entry.hierarchy?.parentSymbolId;
+    if (parent) {
+      const parentKey = dotNetDeclarationKey(entry, assembly, parent);
+      const group = members.get(parentKey) ?? [];
+      group.push(entry);
+      members.set(parentKey, group);
+    }
+  }
+  return { declarations, members };
+}
+
+/** 程序集和聚合作用域共同约束链接。Assembly and aggregation scope jointly constrain links. */
+function dotNetDeclarationKey(entry: RenderProjectEntry, assembly: string, documentationId: string): string {
+  return JSON.stringify([entry.identityScope ?? null, assembly, documentationId]);
+}
+
+/**
+ * @lang zh-CN 使用生产器的 C# 显示名称和 ASP.NET 路由事实；标题变化不用于计算 ID、分组键或地址。
+ * @lang en Uses producer C# display names and ASP.NET routing facts; labels never determine IDs, grouping keys or addresses.
+ */
+function formatDotNetProjectReadingName(entry: RenderProjectEntry): string {
+  if (entry.view !== "dotnet") return entry.name;
+  const endpoint = entry.dotnetReading?.endpoint;
+  if (endpoint) return `${endpoint.methods.join(" / ")} ${endpoint.route}`;
+  const label = entry.hierarchy?.displayName;
+  const container = entry.kind === "dotnet-type" ? entry.hierarchy?.namespace
+    : entry.kind === "dotnet-method" ? entry.hierarchy?.containingType : undefined;
+  if (label && container && label.startsWith(`${container}.`)) return label.slice(container.length + 1);
+  return entry.kind === "dotnet-type" && label && !container ? label : entry.name;
+}
+
+/**
+ * @lang zh-CN 成员列表仅取唯一类型声明下的唯一子身份，兼容显式的父页内嵌成员方式。
+ * @lang en Lists only unambiguous child identities of an unambiguous type, including for the explicit inline-member layout.
+ */
+function collectDeclaredDotNetReadingMembers(entry: RenderProjectEntry, context: RenderProjectPortalContext): RenderProjectEntry[] {
+  const assembly = entry.hierarchy?.assembly;
+  const id = entry.hierarchy?.symbolDocumentationId;
+  const index = context.dotnetReading;
+  if (entry.kind !== "dotnet-type" || !assembly || !id || !index) return [];
+  const key = dotNetDeclarationKey(entry, assembly, id);
+  if (index.declarations.get(key)?.id !== entry.id) return [];
+  return (index.members.get(key) ?? []).filter(member =>
+    index.declarations.get(dotNetDeclarationKey(entry, assembly, member.hierarchy?.symbolDocumentationId ?? ""))?.id === member.id
+  );
+}
+
+/** .NET 新标签沿原目录注册，兼容普通项目构建的固定语言。New .NET labels use the existing catalog, with fixed language for legacy builds. */
+function renderDotNetReadingLabel(context: RenderProjectPortalContext, id: string, zh: string, en: string): string {
+  return renderProjectUiMessage(context, `portal.dotnet.${id}`, {}, context.uiLocale === "zh-CN" ? zh : en);
+}
+
+/**
+ * @lang zh-CN 各入口使用原生链接进入同一规范条目。独立页面使用同目录路径，正文片段按门户根解释。
+ * @lang en Every surface uses native links to the same canonical entry. Standalone pages use sibling paths; fragments resolve from the Portal root.
+ */
+function renderDotNetReadingLink(target: RenderProjectEntry | null | undefined, fallback: string, context: RenderProjectPortalContext, label?: string): string {
+  if (!target) return `<code>${escapeHtml(fallback)}</code>`;
+  const name = escapeHtml(label ?? formatDotNetProjectReadingName(target));
+  const anchor = `#${encodeURIComponent(target.id)}`;
+  const path = context.dotnetLinkMode === "anchor" ? ""
+    : context.dotnetLinkMode === "static" ? `./${stableProjectArtifactName(target.id)}.html`
+    : context.uiLocaleAdoption ? createProjectLocalizedNoScriptPagePath(target.id, context.uiLocale)
+    : createProjectNoScriptPagePath(target.id);
+  return `<a href="${escapeHtml(path + anchor)}">${name}</a>`;
+}
+
+/**
+ * @lang zh-CN 共享四项 .NET 阅读视图的数据逻辑。歧义和外部引用保留文档 ID，成员只来自本类型的显式声明。
+ * @lang en Shares .NET reading logic across entry surfaces. Ambiguous/external references retain documentation IDs and member lists use only explicit declarations.
+ */
+function renderDotNetProjectReading(entry: RenderProjectEntry, context: RenderProjectPortalContext, nestedMembers = false): string {
+  if (entry.view !== "dotnet") return "";
+  const endpoint = entry.dotnetReading?.endpoint;
+  if (endpoint) {
+    const framework = renderDotNetReadingLabel(context, "endpoint.framework", "框架", "Framework");
+    const handler = renderDotNetReadingLabel(context, "endpoint.handler", "处理程序类型", "Handler kind");
+    const title = renderDotNetReadingLabel(context, "endpoint.details", "端点详情", "Endpoint details");
+    return `<section class="hia-project-topic-section" id="${escapeHtml(entry.id)}--dotnet-endpoint" data-hia-reading-section="dotnet-endpoint" data-hia-dotnet-endpoint><h3>${title}</h3><dl class="hia-project-meta"><dt>${framework}</dt><dd><code>${escapeHtml(endpoint.framework)}</code></dd><dt>${handler}</dt><dd><code>${escapeHtml(endpoint.handlerKind)}</code></dd></dl></section>${renderDotNetRouteCoverage(context)}`;
+  }
+
+  // <lang><zh-CN>无可靠程序集和文档 ID 的旧内容仍沿原通用呈现，不为其推断关系。</zh-CN><en>Legacy entries without reliable assembly and documentation IDs retain generic presentation without inferred relations.</en></lang>
+  const assembly = entry.hierarchy?.assembly;
+  const id = entry.hierarchy?.symbolDocumentationId;
+  const index = context.dotnetReading;
+  if (!assembly || !id || !index) return "";
+  const lookup = (target: string, owner = assembly) => index.declarations.get(dotNetDeclarationKey(entry, owner, target));
+  const relationRow = (label: string, target: string, owner?: string) => `<dt>${label}</dt><dd>${renderDotNetReadingLink(lookup(target, owner), target, context)}</dd>`;
+  const parent = entry.hierarchy?.parentSymbolId;
+  const relations = [
+    ...(entry.hierarchy?.baseTypeIds ?? []).map(target => relationRow(renderDotNetReadingLabel(context, "type.base", "基类", "Base type"), target)),
+    ...(entry.hierarchy?.interfaceIds ?? []).map(target => relationRow(renderDotNetReadingLabel(context, "type.interface", "实现的接口", "Implemented interface"), target)),
+    parent ? relationRow(renderDotNetReadingLabel(context, "member.declaringtype", "声明类型", "Declaring type"), parent) : ""
+  ].join("");
+
+  const declaration = lookup(id);
+  const siblings = parent && lookup(parent) ? index.members.get(dotNetDeclarationKey(entry, assembly, parent)) ?? [] : [];
+  const declared = nestedMembers ? [] : collectDeclaredDotNetReadingMembers(entry, context);
+  const overloads = entry.kind === "dotnet-method" && declaration
+    ? siblings.filter(candidate => candidate.id !== entry.id && candidate.kind === entry.kind && candidate.name === entry.name)
+    : [];
+  const renderList = (items: RenderProjectEntry[], title: string, section: "members" | "overloads") => items.length
+    ? `<section class="hia-project-topic-section" id="${escapeHtml(entry.id)}--dotnet-${section}" data-hia-reading-section="dotnet-${section}" data-hia-dotnet-members><h3>${title}</h3><ul class="hia-project-member-list">${[...items].sort(compareProjectNavigationEntries).map(item => {
+        const memberId = item.hierarchy?.symbolDocumentationId ?? "";
+        return `<li>${renderDotNetReadingLink(lookup(memberId), formatDotNetProjectReadingName(item), context)}</li>`;
+      }).join("")}</ul></section>`
+    : "";
+  const title = renderDotNetReadingLabel(context, "type.relationships", "类型与声明关系", "Type and declaration relationships");
+  return [
+    relations ? `<section class="hia-project-topic-section" id="${escapeHtml(entry.id)}--dotnet-relationships" data-hia-reading-section="dotnet-relationships" data-hia-dotnet-relationships><h3>${title}</h3><dl class="hia-project-meta">${relations}</dl></section>` : "",
+    renderList(declared, renderDotNetReadingLabel(context, "type.members", "已文档化的声明成员", "Documented declared members"), "members"),
+    renderList(overloads, renderDotNetReadingLabel(context, "member.overloads", "同类型的其他重载", "Other overloads on this type"), "overloads")
+  ].join("");
+}
+
+/**
+ * @lang zh-CN 显示已知静态覆盖差距，仅输出固定原因和安全相对位置，诊断不产生源码授权或链接。
+ * @lang en Shows known static coverage gaps using fixed copy and safe relative locations, without creating source authority or links.
+ */
+function renderDotNetRouteCoverage(context: RenderProjectPortalContext): string {
+  const diagnostics = context.dotnetDiagnostics;
+  if (!diagnostics?.length) return "";
+  const locations = new Set(diagnostics.map(diagnostic => {
+    const path = diagnostic.targetPath;
+    const line = diagnostic.data?.line;
+    if (!path || path.startsWith("/") || /[:\\\u0000-\u001f]/u.test(path) || path.split("/").includes("..")) return "";
+    return typeof line === "number" && Number.isSafeInteger(line) && line > 0 ? `${path}:${line}` : path;
+  }));
+  const title = renderDotNetReadingLabel(context, "endpoint.coverage", "端点静态覆盖", "Static endpoint coverage");
+  const description = renderDotNetReadingLabel(context, "endpoint.unresolved", "无法静态解析路由或分组前缀。", "The route or route-group prefix could not be resolved statically.");
+  return `<section class="hia-project-topic-section" data-hia-dotnet-route-coverage><h3>${title}</h3><p>${description} <code>DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED</code></p><ul>${[...locations].filter(Boolean).map(location => `<li><code>${escapeHtml(location)}</code></li>`).join("")}</ul></section>`;
+}
+
+/**
+ * @lang zh-CN 将提供方紧邻原摘要，限定声明类型来区分同名成员。
+ * @lang en Shows the documented provider beside the summary and qualifies same-name members with their declaring type.
+ */
+function renderDotNetSummaryOrigin(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
+  const origin = entry.dotnetReading?.summaryOrigin;
+  if (entry.view !== "dotnet" || !origin) return "";
+  const provider = context.dotnetReading?.declarations.get(dotNetDeclarationKey(entry, origin.assembly, origin.documentationId));
+  const owner = provider?.hierarchy?.containingType;
+  const namespace = provider?.hierarchy?.namespace;
+  const qualifier = owner && namespace && owner.startsWith(`${namespace}.`) ? owner.slice(namespace.length + 1) : owner;
+  const label = provider && qualifier ? `${qualifier}.${formatDotNetProjectReadingName(provider)}` : undefined;
+  return `<p data-hia-dotnet-summary-origin>${renderDotNetReadingLabel(context, "member.summaryorigin", "摘要继承自", "Summary inherited from")} · ${renderDotNetReadingLink(provider, origin.documentationId, context, label)}</p>`;
+}
+
+/** 复用兼容条目及 .NET 阅读内容。Renders legacy entries with shared .NET reading content. */
+function renderProjectEntry(entry: RenderProjectEntry, locales: string[], selectedLocale: string, context: RenderProjectPortalContext): string {
   const signature = entry.signature ? `<pre class="hia-signature"><code>${escapeHtml(entry.signature)}</code></pre>` : "";
   const summary = renderProjectEntrySummary(entry, locales, selectedLocale);
   // <lang><zh-CN>只排除已作为主描述显示的一个字段，保留同时存在的summary/description及未知扩展字段。</zh-CN><en>Exclude only the one primary field already shown, retaining coexisting summary/description and unknown extensions.</en></lang>
@@ -4924,27 +5110,30 @@ function renderProjectEntry(entry: RenderProjectEntry, locales: string[], select
   const input = entry.input ? renderProjectEntryInput(entry.input) : "";
   const profile = entry.profile ? renderProjectEntryProfile(entry.profile) : "";
   const hierarchy = entry.hierarchy ? renderProjectEntryHierarchy(entry.hierarchy) : "";
-  const source = entry.source ? renderProjectEntrySource(entry.source) : "";
+  const source = entry.source ? renderProjectEntrySource(entry.source, true, entry.view === "dotnet" ? context : undefined) : "";
   const sourceUsability = entry.sourceUsability ? renderProjectEntrySourceUsability(entry.sourceUsability) : "";
   const docSourceMap = entry.docSourceMap ? renderProjectEntryDocSourceMap(entry.docSourceMap) : "";
   const diagnostics = renderProjectDiagnostics(entry.diagnostics ?? []);
   const searchText = createProjectEntrySearchText(entry);
+  const isDotNetReading = entry.view === "dotnet" && Boolean(entry.hierarchy?.symbolDocumentationId || entry.dotnetReading);
+  const heading = context.siteNavigation && isDotNetReading ? "h1" : "h2";
+  const domainReading = renderDotNetProjectReading(entry, context);
+
+  // <lang><zh-CN>领域正文优先呈现说明、关系及来源，技术输入细节保留在原生可展开区。</zh-CN><en>Lead domain reading with prose, relationships, and sources, retaining technical input details in a native disclosure.</en></lang>
+  const technicalMetadata = input + profile + hierarchy + sourceUsability + docSourceMap;
+  const dotnetMetadata = technicalMetadata ? `<details class="hia-project-topic-section"><summary>${renderDotNetReadingLabel(context, "metadata", "工件与技术信息", "Artifact and technical details")}</summary>${technicalMetadata}</details>` : "";
 
   return [
     `<article class="hia-symbol hia-project-entry" id="${escapeHtml(entry.id)}" data-hia-project-entry="${escapeHtml(entry.view)}" data-hia-project-search-text="${escapeHtml(searchText)}">`,
-    `<h2>${escapeHtml(entry.name)}</h2>`,
+    isDotNetReading && context.siteNavigation && entry.hierarchy?.namespace
+      ? `<p class="hia-site-breadcrumbs">.NET / ${escapeHtml(entry.hierarchy.namespace)}</p>` : "",
+    `<${heading}>${escapeHtml(formatDotNetProjectReadingName(entry))}</${heading}>`,
     `<span class="hia-kind">${escapeHtml(entry.kind)}</span>`,
     `<span class="hia-kind">${escapeHtml(formatProjectViewLabel(entry.view))}</span>`,
-    signature,
-    summary,
-    otherFields,
-    input,
-    profile,
-    hierarchy,
-    source,
-    sourceUsability,
-    docSourceMap,
-    diagnostics,
+    ...(isDotNetReading
+      ? [summary, renderDotNetSummaryOrigin(entry, context), signature, domainReading, otherFields,
+          renderProjectSourceAvailabilityFeedback(entry, context), source, dotnetMetadata, diagnostics]
+      : [signature, summary, otherFields, input, profile, hierarchy, source, sourceUsability, docSourceMap, diagnostics]),
     "</article>"
   ].join("");
 }
@@ -4985,7 +5174,8 @@ function renderProjectSemanticTopicInternal(
   const labels = portalContext.labels;
   const nextAncestors = new Set(ancestors);
   nextAncestors.add(entry.id);
-  const members = collectProjectEntryMembers(entry, projectInput.entries);
+  const members = entry.view === "dotnet" && entry.hierarchy?.assembly && entry.hierarchy.symbolDocumentationId
+    ? collectDeclaredDotNetReadingMembers(entry, portalContext) : collectProjectEntryMembers(entry, projectInput.entries);
   // <lang><zh-CN>站点采用保留原kind/view数据，用已登记标题呈现徽标，并按确认稿将说明置于徽标之前。</zh-CN><en>Site adoption retains kind/view facts, presenting registered badge labels after the description as confirmed in the design.</en></lang>
   const kindMessageId = `site.kind.${entry.kind.replaceAll("-", ".")}`;
   const kindLabel = portalContext.siteNavigation && portalContext.uiLocaleAdoption?.bundles[portalContext.uiLocale][kindMessageId]
@@ -5004,7 +5194,7 @@ function renderProjectSemanticTopicInternal(
   const topicDiagnostics = sourceFeedback ? (entry.diagnostics ?? []).filter(item => !["HIA_CLI_SOURCE_NOT_AUTHORIZED", "HIA_CLI_SOURCE_NOT_FOUND", "HIA_CLI_SOURCE_READ_FAILED", "HIA_CLI_SOURCE_NOT_PROVIDED"].includes(item.code)) : entry.diagnostics ?? [];
   const sections = [
     // <lang><zh-CN>显式IA保留既有section顺序，在正文分区内加入完整字段，避免建立第二条内容降级路径。</zh-CN><en>Explicit IA retains section order while including full fields inside the prose section, avoiding a second content-loss route.</en></lang>
-    renderProjectTopicSection("summary", "portal.section.summary", labels.summary, primarySummary + summaryBadges + (portalContext.siteNavigation ? "" : additionalFields), portalContext),
+    renderProjectTopicSection("summary", "portal.section.summary", labels.summary, primarySummary + renderDotNetSummaryOrigin(entry, portalContext) + summaryBadges + (portalContext.siteNavigation ? "" : additionalFields), portalContext),
     renderProjectTopicSection(
       "declaration",
       "portal.section.declaration",
@@ -5013,6 +5203,7 @@ function renderProjectSemanticTopicInternal(
       portalContext
     ),
     portalContext.siteNavigation ? additionalFields : "",
+    renderDotNetProjectReading(entry, portalContext, includeMemberBodies),
     renderProjectTopicSection("metadata", "portal.section.metadata", labels.metadata, renderProjectTopicMetadata(entry, projectInput.project.productVersion, portalContext), portalContext),
     renderProjectTopicSection("contract", "portal.section.contract", labels.contract, renderProjectTopicContract(entry, portalContext), portalContext),
     renderProjectTopicSection("coverage", "portal.section.coverage", labels.coverage, renderProjectTopicCoverage(projectInput.documentationContinuity, projectInput.ownerAdoption, portalContext), portalContext),
@@ -5022,7 +5213,8 @@ function renderProjectSemanticTopicInternal(
       "portal.section.members",
       labels.members,
       renderProjectTopicMembers(
-        members,
+        entry.view === "dotnet" && entry.hierarchy?.assembly && entry.hierarchy.symbolDocumentationId && !includeMemberBodies
+          ? [] : members,
         projectInput,
         locales,
         selectedLocale,
@@ -5044,7 +5236,7 @@ function renderProjectSemanticTopicInternal(
       `<p class="hia-site-breadcrumbs">${renderProjectUiMessage(portalContext, "site.reading.directory")} / ${escapeHtml(entry.hierarchy?.namespace ?? projectInput.project.title ?? projectInput.project.name)}</p>`,
       `<p class="hia-site-eyebrow">${renderProjectUiMessage(portalContext, "site.reading.api")} · ${escapeHtml(formatProjectViewLabel(entry.view))}</p>`
     ] : []),
-    `<header class="hia-project-topic-header"><${headingTag}>${escapeHtml(entry.name)}</${headingTag}>${portalContext.siteNavigation && primarySummary ? "" : badges}</header>`,
+    `<header class="hia-project-topic-header"><${headingTag}>${escapeHtml(formatDotNetProjectReadingName(entry))}</${headingTag}>${portalContext.siteNavigation && primarySummary ? "" : badges}</header>`,
     // <lang><zh-CN>采用站点阅读布局时为实际小节建立逐条目稳定锚点，旧输出精确保留。</zh-CN><en>Create entry-specific stable section anchors for adopted reading layouts, preserving legacy output exactly.</en></lang>
     portalContext.siteNavigation ? sections.replace(/data-hia-topic-section="([^"]+)"/gu, (_, section: string) => `id="${escapeHtml(entry.id)}--${section}" tabindex="-1" data-hia-topic-section="${section}"`) : sections,
     "</article>"
@@ -5273,10 +5465,21 @@ function renderProjectSourceAvailabilityFeedback(entry: RenderProjectEntry, cont
   } as const;
   // <lang><zh-CN>有公开原因才区分失败，缺少证据保持未提供；正文入口与普通阅读不受影响。</zh-CN><en>Distinguish failures only with a public reason; missing evidence remains an absent excerpt and ordinary prose stays readable.</en></lang>
   const diagnostic = entry.diagnostics?.find(item => Object.hasOwn(known, item.code));
-  const [state, messageId, fallback] = diagnostic ? known[diagnostic.code as keyof typeof known] : ["unavailable", "portal.source.status.notprovided", "This entry has no public source excerpt."] as const;
+  const unlocated = entry.view === "dotnet" && entry.dotnetReading?.unlocatedSource && !entry.source
+    && (!diagnostic || diagnostic.code === "HIA_CLI_SOURCE_NOT_PROVIDED");
+  const [state, messageId, fallback] = unlocated
+    ? ["unlocated", "portal.dotnet.source.unlocated", context.uiLocale === "zh-CN" ? "C# 定义未定位。仍可阅读文档。" : "The C# definition could not be located. The documentation is available."]
+    : diagnostic ? known[diagnostic.code as keyof typeof known] : ["unavailable", "portal.source.status.notprovided", "This entry has no public source excerpt."] as const;
   // <lang><zh-CN>公开代码只作为已转义的状态元数据，原诊断消息不重复进入视觉正文。</zh-CN><en>The public code remains escaped status metadata; original diagnostic messages are not repeated in visual prose.</en></lang>
   const code = diagnostic ? ` data-hia-source-diagnostic="${escapeHtml(diagnostic.code)}"` : "";
-  return `<div data-hia-source-state="${state}"${code}><p class="hia-project-loading" data-hia-source-fetch-status role="status">${renderOptionalProjectUiMessage(context, messageId, fallback)}</p></div>`;
+  const dotnetChineseFallback: Record<string, string> = {
+    denied: "源码请求被拒绝。",
+    "not-found": "源码资源不存在。",
+    "network-error": "源码暂时无法读取。",
+    unavailable: "此条目未提供可公开的源码。"
+  };
+  const message = entry.view === "dotnet" && context.uiLocale === "zh-CN" ? dotnetChineseFallback[state] ?? fallback : fallback;
+  return `<div data-hia-source-state="${state}"${code}><p class="hia-project-loading" data-hia-source-fetch-status role="status">${renderOptionalProjectUiMessage(context, messageId, message)}</p></div>`;
 }
 
 /**
@@ -5407,15 +5610,15 @@ function renderProjectEntrySource(
     ? `<a href="${escapeHtml(source.linkUrl)}">${escapeHtml(label)}</a>`
     : escapeHtml(label);
   const sourceDetails = [
-    `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.section.source", "Source")}</dt><dd>${sourceLabel}</dd>`,
-    source.language ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.language", "Language")}</dt><dd>${escapeHtml(source.language)}</dd>` : "",
-    source.rangeSource ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.rangesource", "Range Source")}</dt><dd>${escapeHtml(source.rangeSource)}</dd>` : "",
-    source.confidence ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.confidence", "Confidence")}</dt><dd>${escapeHtml(source.confidence)}</dd>` : ""
+    `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.section.source", portalContext?.uiLocale === "zh-CN" ? "源码" : "Source")}</dt><dd>${sourceLabel}</dd>`,
+    source.language ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.language", portalContext?.uiLocale === "zh-CN" ? "语言" : "Language")}</dt><dd>${escapeHtml(source.language)}</dd>` : "",
+    source.rangeSource ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.rangesource", portalContext?.uiLocale === "zh-CN" ? "范围来源" : "Range Source")}</dt><dd>${escapeHtml(source.rangeSource)}</dd>` : "",
+    source.confidence ? `<dt>${renderOptionalProjectUiMessage(portalContext, "portal.source.confidence", portalContext?.uiLocale === "zh-CN" ? "置信度" : "Confidence")}</dt><dd>${escapeHtml(source.confidence)}</dd>` : ""
   ].join("");
   const preview = source.preview ? renderProjectSourcePreview(source.preview, source.path, portalContext) : "";
   const fetchPreview = source.fetchUrl ? renderProjectSourceFetch(source, portalContext) : "";
 
-  const heading = includeHeading ? `<h3>${renderOptionalProjectUiMessage(portalContext, "portal.section.source", "Source")}</h3>` : "";
+  const heading = includeHeading ? `<h3>${renderOptionalProjectUiMessage(portalContext, "portal.section.source", portalContext?.uiLocale === "zh-CN" ? "源码" : "Source")}</h3>` : "";
   return `<section class="hia-source-section">${heading}<dl class="hia-project-meta">${sourceDetails}</dl>${preview}${fetchPreview}</section>`;
 }
 
@@ -6599,7 +6802,9 @@ function getDotNetNavigationParts(entry: RenderProjectEntry): {
   const segments = normalizedSymbol.split(".").filter((segment) => segment.length > 0);
 
   if (segments.length >= 2) {
-    const memberLabel = entry.kind === "dotnet-type" ? entry.name : segments[segments.length - 1] ?? entry.name;
+    const readingName = formatDotNetProjectReadingName(entry);
+    const memberLabel = entry.kind === "dotnet-type" || readingName !== entry.name
+      ? readingName : segments[segments.length - 1] ?? entry.name;
     const typeIndex = entry.kind === "dotnet-type" ? segments.length - 1 : Math.max(0, segments.length - 2);
     const typeLabel = segments[typeIndex] ?? entry.name;
     const namespaceLabel = segments.slice(0, typeIndex).join(".") || "(global namespace)";
@@ -6618,11 +6823,11 @@ function getDotNetNavigationParts(entry: RenderProjectEntry): {
     : undefined;
   return {
     assemblyLabel,
-    memberLabel: entry.name,
+    memberLabel: formatDotNetProjectReadingName(entry),
     namespaceLabel: semanticNamespace || fallback.namespaceLabel,
     rootKind: entry.hierarchy?.assembly ? "assembly" : fallback.rootKind,
     typeId: canonicalTypeId || (semanticContainingType ? `T:${semanticContainingType}` : symbolId || entry.id),
-    typeLabel: semanticTypeLabel || sourceStem || entry.name
+    typeLabel: entry.dotnetReading?.endpoint ? formatDotNetProjectReadingName(entry) : semanticTypeLabel || sourceStem || entry.name
   };
 }
 
@@ -6780,6 +6985,7 @@ function createProjectEntrySearchText(entry: RenderProjectEntry): string {
   return [
     entry.id,
     entry.name,
+    formatDotNetProjectReadingName(entry),
     entry.kind,
     entry.summary,
     entry.signature,

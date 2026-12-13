@@ -15284,10 +15284,15 @@
               "name": "semanticPath",
               "optional": true,
               "type": "DocumentationPortalSemanticPathSegment[]"
+            },
+            {
+              "name": "dotnetReading",
+              "optional": true,
+              "type": "{\n    summaryOrigin?: {\n        assembly: string;\n        documentationId: string;\n    };\n    endpoint?: {\n        methods: string[];\n        route: string;\n        framework: string;\n        handlerKind: string;\n    };\n    unlocatedSource?: boolean;\n}"
             }
           ],
           "declarationFingerprints": [
-            "ee8e4b855f4cb19a6590a5421dcac6d0d2e47e68c83a12263becb2be59096c7d"
+            "83e4cf12604ba5fadb9ed4bc47c8d717973c3f00b138677210cca8c352424949"
           ]
         },
         {

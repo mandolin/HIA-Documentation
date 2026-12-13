@@ -61,8 +61,56 @@ it.each([false, true])("joins generic type/member identities with reversed input
   const types = typeNodes(reversed ? [...entries].reverse() : entries);
   expect(types).toHaveLength(1);
   expect(types[0]).toMatchObject({label: "Box<T>", entryId: entries[0].id, entryCount: 2});
-  expect(types[0].children).toContainEqual(expect.objectContaining({entryId: entries[1].id, label: "Run"}));
+  expect(types[0].children).toContainEqual(expect.objectContaining({entryId: entries[1].id, label: "Run()"}));
   expect(entries).toEqual(original);
+});
+
+
+/**
+ * @lang zh-CN 复验站点与静态条目共用阅读内容，并拒绝跨作用域的同名基类链接。
+ * @lang en Exercises shared reading output for entry fragments and standalone pages, rejecting cross-scope base-type links.
+ */
+it("links same-scope .NET declarations and preserves native static reading addresses", () => {
+  const [type, member] = genericEntries().map(entry => ({...entry, identityScope: "owner:local"}));
+  type.hierarchy!.baseTypeIds = ["T:Fixture.Base", "T:System.Object"];
+  member.dotnetReading = {summaryOrigin: {assembly: "Fixture", documentationId: "M:Fixture.Base.Run"}, unlocatedSource: true};
+  const base: RenderProjectEntry = {
+    ...type, id: "type:base", name: "Base", symbolId: "dotnet:t:fixture.base",
+    hierarchy: {assembly: "Fixture", namespace: "Fixture", symbolDocumentationId: "T:Fixture.Base", displayName: "Fixture.Base"}
+  };
+  const inherited: RenderProjectEntry = {
+    ...member, id: "member:base", symbolId: "dotnet:m:fixture.base.run",
+    hierarchy: {assembly: "Fixture", namespace: "Fixture", symbolDocumentationId: "M:Fixture.Base.Run", containingType: "Fixture.Base", displayName: "Fixture.Base.Run()"}
+  };
+  delete inherited.dotnetReading;
+  const overload: RenderProjectEntry = {
+    ...member, id: "member:run-with-int", symbolId: "dotnet:m:fixture.box-1.run-int",
+    hierarchy: {...member.hierarchy, symbolDocumentationId: "M:Fixture.Box`1.Run(System.Int32)", displayName: "Fixture.Box<T>.Run(int)"}
+  };
+  delete overload.dotnetReading;
+  const result = renderProjectHtmlDocument({
+    project: {name: ".NET reading fixture", locales: ["en", "zh-CN"]},
+    entries: [type, member, base, inherited, overload, {...base, id: "type:other-base", identityScope: "owner:other"}]
+  }, {locale: "en"});
+  const files = new Map(result.files.map(file => [file.path, file.contents]));
+  const index = JSON.parse(files.get("project-index.json")!) as {
+    entries: Array<{id: string; name: string; contentPath: string; noScriptPagePath: string}>;
+  };
+  const read = index.entries.find(entry => entry.id === member.id)!;
+  const owner = index.entries.find(entry => entry.id === type.id)!;
+  const overloadRoute = index.entries.find(entry => entry.id === overload.id)!;
+  const baseRoute = index.entries.find(entry => entry.id === base.id)!;
+  const foreignRoute = index.entries.find(entry => entry.id === "type:other-base")!;
+  const page = files.get(read.noScriptPagePath)!;
+  expect(read.name).toBe("Run()");
+  expect(overloadRoute.name).toBe("Run(int)");
+  expect(page).toContain(`href="./${overloadRoute.noScriptPagePath.split("/").pop()}#member%3Arun-with-int"`);
+  expect(page).toContain("Base.Run()");
+  expect(page).toContain('data-hia-source-state="unlocated"');
+  expect(files.get(owner.contentPath)).toContain(`href="${baseRoute.noScriptPagePath}#type%3Abase"`);
+  expect(files.get(owner.contentPath)).toContain("T:System.Object");
+  expect(files.get(owner.contentPath)).not.toContain(foreignRoute.noScriptPagePath);
+  expect(files.get("project-index.json")).not.toContain("summaryOrigin");
 });
 
 it("uses the member documentation owner when parent metadata is absent", () => {

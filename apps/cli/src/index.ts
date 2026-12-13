@@ -1662,6 +1662,10 @@ async function aggregateProjectDocs(
       }
 
       entries.push(...document.symbols.map((symbol, index) => hiaSymbolToProjectEntry(symbol, document, input, index, diagnostics)));
+      // <lang><zh-CN>覆盖警告属于输入文档；未解析的路由没有可承载诊断的符号条目。</zh-CN><en>Coverage warnings belong to the document because an unresolved route has no symbol entry.</en></lang>
+      if (input.domain === "dotnet" || document.symbols.some(symbol => symbol.kind.startsWith("aspnet-"))) {
+        diagnostics.push(...readDotNetRouteCoverage(document));
+      }
       continue;
     }
 
@@ -2406,6 +2410,54 @@ function mergeProjectEntryHierarchy(
   };
 }
 
+/**
+ * @lang zh-CN 从 DotNetDoc 的现有领域元数据选出阅读字段；来源状态不授予源码读取权限。
+ * @lang en Selects reading facts from existing DotNetDoc metadata; resolution status grants no source-read permission.
+ */
+function readDotNetProjectReading(metadata: Record<string, unknown> | undefined): RenderProjectEntry["dotnetReading"] {
+  if (!metadata) return undefined;
+  // <lang><zh-CN>摘要提供方取生产器已判定的最终成员身份，不从当前注释猜测。</zh-CN><en>Use the producer's final summary provider, without guessing from current prose.</en></lang>
+  const inheritance = isRecord(metadata.summaryInheritance) ? metadata.summaryInheritance : undefined;
+  const assembly = stringValue(inheritance?.assemblyName);
+  const documentationId = stringValue(inheritance?.memberName);
+  const summaryOrigin = assembly && documentationId ? { assembly, documentationId } : undefined;
+  // <lang><zh-CN>只投影静态可路由端点的展示事实，省略框架的授权和响应推断。</zh-CN><en>Project only display facts for statically routable endpoints, omitting framework authorization and response hypotheses.</en></lang>
+  const endpoint = isRecord(metadata.aspnetEndpoint) ? metadata.aspnetEndpoint : undefined;
+  const route = isRecord(endpoint?.route) ? stringValue(endpoint.route.template) : undefined;
+  const methods = stringArrayValue(endpoint?.httpMethods).filter(method => /^[A-Z][A-Z0-9-]*$/u.test(method));
+  const framework = stringValue(endpoint?.framework);
+  const handlerKind = isRecord(endpoint?.handler) ? stringValue(endpoint.handler.kind) : undefined;
+  const endpointReading = endpoint?.routable === true && route?.startsWith("/") && methods.length && framework && handlerKind
+    ? { route, methods, framework, handlerKind }
+    : undefined;
+  const location = isRecord(metadata.sourceLocationResolution) ? metadata.sourceLocationResolution : undefined;
+  const unlocatedSource = location?.status === "missing" || location?.status === "ambiguous";
+  return summaryOrigin || endpointReading || unlocatedSource
+    ? { ...(summaryOrigin ? { summaryOrigin } : {}), ...(endpointReading ? { endpoint: endpointReading } : {}), ...(unlocatedSource ? { unlocatedSource: true } : {}) }
+    : undefined;
+}
+
+/**
+ * @lang zh-CN 将已知端点缺口转换为固定文案与可公开相对位置；不生成来源链接。
+ * @lang en Converts known endpoint coverage gaps to fixed copy and public relative locations; never creates source links.
+ */
+function readDotNetRouteCoverage(document: HiaDocument): HiaDiagnostic[] {
+  return (document.diagnostics ?? []).flatMap(diagnostic => {
+    if (diagnostic.code !== "DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED") return [];
+    // <lang><zh-CN>旧工件在原生 source/range 携带位置，通用诊断也允许 targetPath。</zh-CN><en>Native artifacts carry source/range, while generic diagnostics can carry targetPath.</en></lang>
+    const raw = diagnostic as HiaDiagnostic & { source?: unknown; range?: unknown };
+    const file = isRecord(raw.source) ? stringValue(raw.source.path) : raw.targetPath;
+    const relative = file ? toPosix(file) : undefined;
+    const sourcePath = relative && !relative.startsWith("/") && !/[:\u0000-\u001f]/u.test(relative)
+      && !relative.split("/").some(segment => segment === "..") ? relative : undefined;
+    const line = isRecord(raw.range) && isRecord(raw.range.start) ? raw.range.start.line : undefined;
+    return [createHiaDiagnostic(diagnostic.code, "Minimal API route could not be resolved statically.", "warning", {
+      ...(sourcePath ? { targetPath: sourcePath } : {}),
+      ...(sourcePath && typeof line === "number" && Number.isSafeInteger(line) && line > 0 ? { data: { line } } : {})
+    })];
+  });
+}
+
 function stringArrayValue(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === "string" && item.length > 0)
@@ -2454,6 +2506,8 @@ function hiaSymbolToProjectEntry(
     semanticHierarchy
   );
   const sourceCommentProjection = readHiaSymbolSourceCommentProjection(symbol, document, diagnostics);
+  const view = resolveProjectEntryView(symbol.kind, input.kind, input.domain, fallbackView);
+  const dotnetReading = view === "dotnet" ? readDotNetProjectReading(dotnetdoc) : undefined;
   // <lang><zh-CN>空字段且disabled的既有模型只携带文档来源语言；显式符号模型优先并原样保留。</zh-CN><en>An existing disabled model with empty fields carries only document source language; explicit symbol models take precedence unchanged.</en></lang>
   const i18n = symbol.i18n ?? (symbol.summary ? {
     enabled: false,
@@ -2470,7 +2524,8 @@ function hiaSymbolToProjectEntry(
     kind: symbol.kind,
     symbolId: symbol.id,
     ...(input.identityScope ? { identityScope: input.identityScope } : {}),
-    view: resolveProjectEntryView(symbol.kind, input.kind, input.domain, fallbackView),
+    view,
+    ...(dotnetReading ? { dotnetReading } : {}),
     ...(symbol.summary ? { summary: symbol.summary } : {}),
     ...(symbol.signature ? { signature: symbol.signature } : {}),
     ...(i18n ? { i18n } : {}),

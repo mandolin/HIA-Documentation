@@ -657,7 +657,8 @@ describe("@hia-doc/cli", () => {
       expect(entryHtml).toContain("PortalSecurity");
       expect(entryHtml).toContain("Portal security helper surface produced by DotNetDoc.");
       expect(entryHtml).toContain("src/Portal.Components/PortalSecurity.cs:12");
-      expect(entryHtml).toContain("<dt>Language</dt><dd>csharp</dd>");
+      expect(entryHtml).toContain("<dt>语言</dt><dd>csharp</dd>");
+      expect(entryHtml).toContain('data-hia-source-state="denied"');
       expect(entryHtml).toContain("Source Usability");
       expect(entryHtml).toContain("src/Portal.Components/Portal.Components.csproj");
       expect(entryHtml).toContain("project-relative-owner-resolved");
