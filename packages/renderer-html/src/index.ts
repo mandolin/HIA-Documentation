@@ -66,6 +66,7 @@ import {
   DOCUMENTATION_PORTAL_UI_LOCALE_SURFACE_ID,
   DOCUMENTATION_PORTAL_UI_CATALOG_LOCALES,
   createDocumentationPortalUiLocaleAdoption,
+  createDotNetSourceReaderFallback,
   createSiteNavigationUiLocaleAdoption,
   resolveDocumentationPortalUiMessage,
   type DocumentationPortalUiLocaleAdoption
@@ -2487,6 +2488,7 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
   if (historyProjection) portalContext.routeHistory = historyProjection.history;
   portalContext.dotnetReading = indexDotNetProjectReading(normalizedProjectInput.entries);
   portalContext.dotnetLinkMode = siteLayout === "single-page" ? "anchor" : "root";
+  portalContext.dotnetEntries = normalizedProjectInput.entries.some(entry => entry.view === "dotnet");
   portalContext.dotnetDiagnostics = (normalizedProjectInput.diagnostics ?? []).filter(item => item.code === "DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED");
   // <lang><zh-CN>颜色由主题owner单点校验，和普通文档使用同一个品牌资源工厂。</zh-CN><en>The theme owner validates colors centrally through the same branded-asset factory used by documents.</en></lang>
   const assets = getDefaultThemeAssets(options.theme ?? {});
@@ -2594,6 +2596,8 @@ interface RenderProjectPortalContext {
   dotnetLinkMode?: "anchor" | "root" | "static";
   /** 可公开的静态端点缺口。Public static endpoint coverage gaps. */
   dotnetDiagnostics?: HiaDiagnostic[];
+  /** 当前输出包含 .NET 条目。The current output contains .NET entries. */
+  dotnetEntries?: boolean;
   informationArchitecture?: DocumentationPortalInformationArchitectureContract;
   labels: DocumentationPortalLabels;
   sourceCommentProjection?: Required<RenderProjectSourceCommentProjectionOptions>;
@@ -4131,14 +4135,21 @@ function renderProjectNoScriptEntryHtml(
  * @lang en Generates the constrained fetch reader shared by split-site and single-page output, loading on expansion by default while retaining explicit manual mode.
  *
  * @param rootExpression - reader 扫描 `document` 或异步载入的 `contentHost`。Reader scan root: `document` or the asynchronously loaded `contentHost`.
+ * @param context - 已验证的界面语言及领域范围。Validated UI language and domain scope.
  * @returns 可直接嵌入 owner script 的确定性 JavaScript 行。Deterministic JavaScript lines embeddable in the owner script.
  */
-function renderProjectSourceFetchClientLines(rootExpression: "contentHost" | "document"): string[] {
+function renderProjectSourceFetchClientLines(rootExpression: "contentHost" | "document", context: RenderProjectPortalContext): string[] {
+  // <lang><zh-CN>单次在 HTML 壳提供 .NET 的回退字典；优先完整 UI catalog，只影响 .NET 条目的源码控件。</zh-CN><en>Supply the .NET fallback catalog once in the shell; full UI adoption takes precedence and fallback applies only to .NET source controls.</en></lang>
+  const sourceFallback = context.dotnetEntries && context.uiLocale !== "en" && !context.uiLocaleAdoption
+    ? JSON.stringify(createDotNetSourceReaderFallback(context.uiLocale)).replaceAll("<", "\\u003c") : "{}";
   return [
     "  const sourceControllers = new WeakMap();",
+    `  const dotnetSourceFallback = ${sourceFallback};`,
     "  const sourceTerminalStates = new Set(['ready', 'empty', 'denied', 'not-found', 'integrity-error', 'network-error', 'aborted']);",
-    "  function sourceUiMessage(messageId, fallback, values = {}) {",
-    "    return typeof uiMessage === 'function' && typeof config !== 'undefined' && config.ui ? uiMessage(messageId, values, fallback) : fallback;",
+    "  function sourceUiMessage(details, messageId, fallback, values = {}) {",
+    "    if (typeof uiMessage === 'function' && typeof config !== 'undefined' && config.ui) return uiMessage(messageId, values, fallback);",
+    "    const message = details.closest?.('[data-hia-project-entry=dotnet]') ? dotnetSourceFallback[messageId] : undefined;",
+    "    return message ? message.replace(/\\{([a-zA-Z_]+)\\}/g, (token, name) => String(values[name] ?? token)) : fallback;",
     "  }",
     "  function setSourceState(details, state, messageId = '', fallback = '', values = {}) {",
     "    const loadButton = details.querySelector('[data-hia-source-fetch-button]');",
@@ -4152,14 +4163,14 @@ function renderProjectSourceFetchClientLines(rootExpression: "contentHost" | "do
     "      status.hidden = state === 'idle';",
     "      if (messageId) status.dataset.hiaUiMessage = messageId; else delete status.dataset.hiaUiMessage;",
     "      if (Object.keys(values).length > 0) status.dataset.hiaUiValues = JSON.stringify(values); else delete status.dataset.hiaUiValues;",
-    "      status.textContent = messageId ? sourceUiMessage(messageId, fallback, values) : '';",
+    "      status.textContent = messageId ? sourceUiMessage(details, messageId, fallback, values) : '';",
     "    }",
     "    if (loadButton) loadButton.hidden = state !== 'idle';",
     "    if (resetButton) {",
     "      resetButton.hidden = state === 'idle';",
     "      const resetMessageId = state === 'loading' ? 'portal.source.cancel' : 'portal.source.reset';",
     "      resetButton.dataset.hiaUiMessage = resetMessageId;",
-    "      resetButton.textContent = sourceUiMessage(resetMessageId, state === 'loading' ? 'Cancel' : 'Reset');",
+    "      resetButton.textContent = sourceUiMessage(details, resetMessageId, state === 'loading' ? 'Cancel' : 'Reset');",
     "    }",
     "    /* <lang><zh-CN>加载交给现有取消控件；重置交回手动加载或原生summary，默认聚焦滚动揭示目标，并尊重用户已移走的焦点。</zh-CN><en>Loading hands off to the existing cancel control; reset restores manual load or the native summary, using default focus scrolling to reveal it and respecting user-moved focus.</en></lang> */",
     "    if (focusedControl === loadButton && loadButton?.hidden) resetButton?.focus();",
@@ -4532,7 +4543,7 @@ function renderProjectSplitSiteScript(
     "      block.hidden = block.getAttribute('data-hia-locale') !== selected;",
     "    }",
     "  }",
-    ...renderProjectSourceFetchClientLines("contentHost"),
+    ...renderProjectSourceFetchClientLines("contentHost", portalContext),
     "  async function ensureEagerFragments() {",
     "    if (config.loadingStrategy !== 'eager') return null;",
     "    if (eagerFragments) return eagerFragments;",
@@ -4801,7 +4812,7 @@ function renderProjectIndexHtml(
     "</main>",
     "</div>",
     `<script src="${escapeHtml(DEFAULT_THEME_JS_PATH)}"></script>`,
-    renderProjectViewScript(),
+    renderProjectViewScript(portalContext),
     "</body>",
     "</html>"
   ].join("");
@@ -5953,7 +5964,7 @@ function renderProjectDiagnostics(diagnostics: HiaDiagnostic[]): string {
   return `<section class="hia-project-diagnostics"><h3>Diagnostics</h3><ul>${items}</ul></section>`;
 }
 
-function renderProjectViewScript(): string {
+function renderProjectViewScript(context: RenderProjectPortalContext): string {
   return [
     "<script>",
     "(() => {",
@@ -5963,7 +5974,7 @@ function renderProjectViewScript(): string {
     "  const search = document.querySelector('[data-hia-project-search]');",
     "  const empty = document.querySelector('[data-hia-project-empty]');",
     "  let activeView = 'all';",
-    ...renderProjectSourceFetchClientLines("document"),
+    ...renderProjectSourceFetchClientLines("document", context),
     "  function matchesFilter(item, view, query) {",
     "    const viewName = item.dataset.hiaProjectEntry || item.dataset.hiaProjectNav || 'other';",
     "    const text = (item.dataset.hiaProjectSearchText || '').toLowerCase();",

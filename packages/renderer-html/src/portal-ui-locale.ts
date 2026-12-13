@@ -229,6 +229,16 @@ const portalUiMessageRecords: readonly PortalUiMessageRecord[] = [
 ] as const;
 
 /**
+ * @lang zh-CN 为未采用完整界面语言契约的 .NET Portal 提供共用源码状态文案。
+ * @lang en Provides shared source state copy for .NET Portals without full UI locale adoption.
+ */
+export function createDotNetSourceReaderFallback(locale: DocumentationPortalUiLocale): Record<string, string> {
+  return Object.fromEntries(portalUiMessageRecords
+    .filter(({ id }) => id.startsWith("portal.source.status.") || id === "portal.source.cancel" || id === "portal.source.reset")
+    .map(record => [record.id, record[locale]]));
+}
+
+/**
  * @lang zh-CN 按 registry 顺序冻结的稳定 message id 清单。
  * @lang en Stable message-id list frozen in registry order.
  */

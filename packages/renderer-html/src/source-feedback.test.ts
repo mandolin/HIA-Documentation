@@ -59,6 +59,23 @@ describe("source availability feedback",()=>{
     }
   });
 
+  /**
+   * @lang zh-CN 普通 .NET 构建在没有显式界面语言契约时仍给出当前语言的异步状态，混合项目保持旧 JS 文案。
+   * @lang en A legacy .NET build localizes async states without explicit UI adoption, while mixed-project JS entries retain their existing copy.
+   */
+  it("localizes asynchronous .NET source feedback in standard mixed projects", () => {
+    const result = renderProjectHtmlDocument({
+      project: {name:"Mixed fixture",locales:["zh-CN","en"]},
+      entries: [{id:"public:net",name:"Probe",kind:"dotnet-type",view:"dotnet"}]
+    }, {locale:"zh-CN"});
+    const html = result.files.find(file => file.path === "index.html")!.contents;
+    const reader = html.slice(html.indexOf("  const sourceControllers ="), html.indexOf("  function bindSourceFetch("));
+    const message = new Function(reader + "return sourceUiMessage;")() as (details: unknown, id: string, fallback: string) => string;
+    const id = "portal.source.status.integrity";
+    expect(message({closest: () => true}, id, "Source integrity verification failed.")).toBe("源码完整性校验失败。");
+    expect(message({closest: () => false}, id, "Source integrity verification failed.")).toBe("Source integrity verification failed.");
+  });
+
   it("uses fixed public HTTP and network feedback from the actual generated reader",async()=>{
     // <lang><zh-CN>从真实入口HTML抽取未改写的reader，宿主替身只提供失败前必要的DOM与网络边界。</zh-CN><en>Extract the unchanged reader from actual entry HTML; host doubles supply only the DOM and network boundaries needed before failure.</en></lang>
     const rendered=renderProjectHtmlDocument({project:{name:"Source failures"},entries:[{id:"public:failure",name:"Failure probe",kind:"function",view:"js"}]});
