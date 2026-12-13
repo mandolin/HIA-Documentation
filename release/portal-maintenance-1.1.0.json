@@ -1,0 +1,56 @@
+{
+  "repository": "mandolin/HIA-Documentation",
+  "sourceCommit": "313d21587073fcf97e18ccff958f8f3a90c1ad31",
+  "version": "1.1.0",
+  "publicationApproved": false,
+  "packages": [
+    {
+      "name": "@hia-doc/theme-default",
+      "directory": "packages/theme-default",
+      "baseline": {
+        "latest": {
+          "integrity": "sha512-2R2Oc9F/PLq2yglFfi1kpwPOUmpdtxxMDGpHKMrw6Bq0PWzenR0LdW8b70MLDEqLQygsVTju0I0U9HDK650qcA==",
+          "version": "1.0.0"
+        },
+        "next": {
+          "integrity": "sha512-LppMwg7eJ7b8w+2K+/Zlh8a0Nq3x8XlN8zmbrgR2o5lyVXLNU7IrzYymrfu5XheKVKU+XBCAeQtQA8kCc9etxw==",
+          "version": "1.0.0-rc.2"
+        }
+      },
+      "sha256": "6bbcb2f0dbc0988a75e655b506172cf2bf70d8fb267c28231adda2292d43fc3e",
+      "integrity": "sha512-+L4ZsWO6JVW+17WS5A1T66PROHvAfWU06eiOyuckUlT44ppPRRGtsUVyTyAkSR1AoreWNgCQjM/YsWL24/AuTQ=="
+    },
+    {
+      "name": "@hia-doc/renderer-html",
+      "directory": "packages/renderer-html",
+      "baseline": {
+        "latest": {
+          "integrity": "sha512-AIjbnmRLAMLuFq537oPwaknfDxpSJuEzmXVx0dnGWnOuMa/Pt9KegCb6Z+y6KEzC98M5u/KfnEzKc9ZaABZp6g==",
+          "version": "1.0.0"
+        },
+        "next": {
+          "integrity": "sha512-4Mttd0JOIAJZkLUHE5Bhk8ECFtnjMlv1tl6AmP2weseIxyow5cGIxDtmKZUzvpX/vhVmr4lIT3ZBlTzzajpwsw==",
+          "version": "1.0.0-rc.2"
+        }
+      },
+      "sha256": "8d8e089769f0326b217b9046f3391edd36c98a7e453124043e35c6880322a17b",
+      "integrity": "sha512-EMLBaMrmZIYaT2xGgR6QNloBn4/9YEq0hzCH8uqyzNfYSWxXvHzniL3mTSDFCfwvKqKbabFyu+h78tedUPUzEw=="
+    },
+    {
+      "name": "@hia-doc/cli",
+      "directory": "apps/cli",
+      "baseline": {
+        "latest": {
+          "integrity": "sha512-7MNNLUQFCVbqByiJKt+CsVpAMQFjgycJ/sgnWcka0Ho3sHDnmRsDC2oZ4tm0N7JhG5/ujM2b2rwpl41Ar8axzA==",
+          "version": "1.0.0"
+        },
+        "next": {
+          "integrity": "sha512-ZzNB9lZSv9y4+cW11r/Vt7Gzr5cy6QhwH+GcCGaw7Y0g6WOyCJX9mHhaUGHUxUCj+zTRI3/z9ZcxKbBzdtKNEw==",
+          "version": "1.0.0-rc.2"
+        }
+      },
+      "sha256": "af79e2b0134e5522c586041c0d2f49f2265f9f0ee94896174abad6c943275a78",
+      "integrity": "sha512-sVQKU50U9VuDllUFc1pYIDZoYGQPAXzZ4GkqucMboM0fKf4OmcOO2z8iQFn60jenrmycBrG/w/S3X50Wg7bw9Q=="
+    }
+  ]
+}
