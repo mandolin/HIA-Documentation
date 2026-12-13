@@ -72,8 +72,8 @@ describe("source availability feedback",()=>{
     const reader = html.slice(html.indexOf("  const sourceControllers ="), html.indexOf("  function bindSourceFetch("));
     const message = new Function(reader + "return sourceUiMessage;")() as (details: unknown, id: string, fallback: string) => string;
     const id = "portal.source.status.integrity";
-    expect(message({closest: () => true}, id, "Source integrity verification failed.")).toBe("源码完整性校验失败。");
-    expect(message({closest: () => false}, id, "Source integrity verification failed.")).toBe("Source integrity verification failed.");
+    expect(message({closest: () => ({dataset:{hiaProjectEntry:"dotnet"}})}, id, "Source integrity verification failed.")).toBe("源码完整性校验失败。");
+    expect(message({closest: () => ({dataset:{hiaProjectEntry:"js"}})}, id, "Source integrity verification failed.")).toBe("Source integrity verification failed.");
   });
 
   it("uses fixed public HTTP and network feedback from the actual generated reader",async()=>{
