@@ -1142,6 +1142,11 @@ details > summary:focus-visible,
 .hia-project-tree-icon[data-hia-tree-symbol="dotnet:m"]::before { content: "m"; }
 .hia-project-tree-icon[data-hia-tree-symbol="dotnet:p"]::before { content: "p"; }
 .hia-project-tree-icon[data-hia-tree-kind="source-file"]::before { content: "‹›"; }
+/* JavaDoc 复用 B2 尺寸与分支布局。 JavaDoc uses B2 dimensions and connector layout. */
+.hia-project-tree-icon[data-hia-tree-symbol^="java:"][data-hia-tree-kind="assembly"]::before { content: "M"; }
+.hia-project-tree-icon[data-hia-tree-symbol^="java:"][data-hia-tree-kind="namespace"]::before { content: "P"; }
+.hia-java-summary-origin { padding: .55rem .75rem; border-inline-start: 3px solid var(--hia-accent); background: color-mix(in srgb, var(--hia-accent) 9%, transparent); overflow-wrap: anywhere; }
+.hia-java-summary-origin strong { margin-inline-end: .35rem; }
 
 .hia-project-tree-icon[data-hia-tree-symbol="dotnet:m"] {
   background: light-dark(#ede7fa, #372854);

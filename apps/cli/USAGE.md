@@ -14,6 +14,27 @@ English. The package versions in this source tree form a coordinated 1.0.0 candi
 
 English. Package and artifact versions are independent. Config retains `schemaVersion: "0.1.0"`, supported source maps include `doc-source-map@1.1.0`, and other artifacts retain their exact identities. Review legacy reading, explicit migration, and TypeScript source compatibility individually. Host-binding projections expose a three-version union, requiring updates to older exhaustive branches.
 
+## JavaDoc project reading
+
+中文。以 JavaDoc 适配器产出的 HIA document 作为项目清单的 `hia-document` 输入，
+并设 `domain: "other"`。使用 `split-site` 布局时，入口由原工件符号 ID 派生，
+静态页面可直接访问。新版工件提供完整命名模块、包、类型和成员归属。
+在正文的“参见”区查看已解析引用，在摘要下方打开可验证的直接供体。
+`docs.renderer.uiLocale` 设置界面语言，内容语言仍由工件和 `--locale` 决定。
+只对获准公开的源码目录使用 `docs.source.publicAssetPolicy: "explicit-public"`。
+同一文档可同时保留可查看的行页、已知注释位置和仅文件位置。
+
+English. Add the JavaDoc adapter's HIA document as a `hia-document` project
+input with `domain: "other"`. In `split-site` layout, existing symbol IDs
+continue to determine entry URLs, and static pages work without scripts.
+Recent artifacts provide qualified module names and compiler-backed ownership.
+Open verified references under **See also** and the immediate summary donor
+below the summary. `docs.renderer.uiLocale` selects the UI language, while
+the artifact and `--locale` determine content language. Set
+`docs.source.publicAssetPolicy: "explicit-public"` only for authorized public
+source roots. The Portal distinguishes published line links, known comment
+positions, and file-only positions.
+
 ## Large project builds
 
 ### Optional website navigation
