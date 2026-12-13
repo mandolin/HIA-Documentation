@@ -158,8 +158,15 @@ function archiveEntries(value) {
   return Object.values(value).flatMap(archiveEntries);
 }
 
-// <lang lang="zh-CN">核归档边界、公开入口和依赖；返回面向发行者的摘要。</lang><lang lang="en">Verify archive boundaries, public entries, and dependencies, then return publisher-facing digests.</lang>
-function checkArchive(archive, expected, plan, cwd) {
+/**
+ * @lang zh-CN 核归档边界、公开入口与依赖；只读并返回字节证据，不发布。
+ * @lang en Checks archive boundaries, public entrypoints and dependencies, returning byte evidence without publishing.
+ * @param {string} archive <lang><zh-CN>受信打包器刚生成的归档。</zh-CN><en>Archive just produced by the trusted packer.</en></lang>
+ * @param {object} expected <lang><zh-CN>预期的包名和依赖。</zh-CN><en>Expected package name and dependencies.</en></lang>
+ * @param {{version:string}} plan <lang><zh-CN>已绑定的包清单版本。</zh-CN><en>Bound manifest version.</en></lang>
+ * @param {string} cwd <lang><zh-CN>受信包维护目录。</zh-CN><en>Trusted owner directory.</en></lang>
+ */
+export function checkArchive(archive, expected, plan, cwd) {
   // <lang lang="zh-CN">先拒绝越界成员，再读取固定清单和许可证，无需解包。</lang><lang lang="en">Reject out-of-scope members before reading the fixed manifest and license without extracting the archive.</lang>
   const files = run("tar", ["-tzf", archive], cwd).trim().split(/\r?\n/u);
   assert(files.every(file => file.startsWith("package/") && !file.includes("\\") && !file.split("/").some(part => [".", "..", ".npmrc", ".git", "node_modules"].includes(part))));

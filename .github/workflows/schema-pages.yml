@@ -191,6 +191,14 @@ jobs:
           pnpm run reference:portal:check
           pnpm run reference:pages:check
 
+      - name: Upload verified site runtime archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: formal-site-build-runtime
+          path: dist/formal-site-runtime-*/*
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

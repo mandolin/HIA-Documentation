@@ -13,6 +13,7 @@ import {preparePublicReferencePackageApis} from "./public-reference-packages.mjs
 import {preparePublicReferenceResources,checkPublicReferenceResources} from "./public-reference-resources.mjs";
 import {buildStandaloneJsdocReference} from "./standalone-reference.mjs";
 import {readFormalReferenceInputs} from "./formal-reference-inputs.mjs";
+import {packageFormalSiteRuntime} from "./formal-site-runtime.mjs";
 
 const mainRepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const definitionPath = path.join(mainRepoRoot, "reference", "public-reference-build.definition.json");
@@ -60,6 +61,8 @@ async function main() {
   const formalInputs = siteNavigation.documentationVersion.status === "stable"
     ? readFormalReferenceInputs(resolvedMainRepoRoot, definition, sourceRoots, siteNavigation.documentationVersion.version)
     : undefined;
+  // <lang><zh-CN>在站点写入前留存真实 CLI/渲染器/主题归档，并把工作区运行文件与归档逐字节配对。</zh-CN><en>Retain actual CLI, renderer and theme archives before writing the site, matching workspace runtime files to their archive bytes.</en></lang>
+  const siteRuntime = formalInputs ? packageFormalSiteRuntime(resolvedMainRepoRoot, formalInputs) : undefined;
   // <lang><zh-CN>只编译本构建owner内的固定公开样本；首次还原/编译写bin和obj，失败时保留上一份参考输出。</zh-CN><en>Compile only the owning repository's fixed public sample; restore/build writes bin and obj, preserving the previous reference output on failure.</en></lang>
   const sampleBuild = spawnSync("dotnet", ["build", "reference/samples/dotnet/HiaDocumentationSample.csproj", "--configuration", "Release", "--nologo"], {
     cwd: resolvedMainRepoRoot,
@@ -121,6 +124,7 @@ async function main() {
       },
       project: definition.project,
       sources: provenance,
+      ...(siteRuntime ? { siteRuntime } : {}),
       locales,
       sourceLinkage,
       privacy: {

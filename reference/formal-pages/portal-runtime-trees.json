@@ -1,4 +1,5 @@
 {
-  "@hia-doc/renderer-html": "e6b6a1bca398a02c72c1fdee17809319bc1656a3",
+  "@hia-doc/cli": "8b2aa7ba98afed293e4e3df3a977952f46b1cc96",
+  "@hia-doc/renderer-html": "6ea47e35dc89b7c1caedc624711341575994b5ec",
   "@hia-doc/theme-default": "1ee33c4572ddedaa12968315c7d967b9ae22d145"
 }

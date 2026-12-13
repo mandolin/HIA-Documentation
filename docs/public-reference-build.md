@@ -35,6 +35,10 @@ npm --prefix reference/formal-pages ci --ignore-scripts --engine-strict --strict
 
 ## Website navigation
 
+For a stable site build, the formal npm lock remains the source of published package versions and archive hashes. The site separately pins the CLI, HTML renderer, and default theme used to generate the pages. The workflow verifies the runtime archives against the actual compiled files and keeps the archives and receipt in the `formal-site-build-runtime` Actions artifact. The generated `reference-build.json` records both provenances.
+
+中文。正式站同时校验 npm 已发行批次与当前站点所用的 CLI、HTML 渲染器和默认主题。工作流核对运行归档与实际编译文件，并将归档及收据保留在独立的 `formal-site-build-runtime` 工件。公开构建报告 `reference-build.json` 记录两套实际来源。
+
 中文。正常 `pnpm reference:build` 从官网同一事实源生成站点导航，默认带固定顶部、版本、栏目及阅读增强。`--site-navigation <json>` 可显式提供同一契约的数据，文件须在512KiB以内并通过契约及公开文本检查，校验在生产写出前完成。底层 `hia docs build` 的可选导航行为由其命令文档定义。
 
 English. Normal `pnpm reference:build` derives navigation from the website's shared facts and includes the fixed header, versions, tabs and reading enhancements. `--site-navigation <json>` accepts explicit data for the same contract, limited to 512 KiB and validated for contract and public-text safety before production writes. The underlying `hia docs build` command retains the optional navigation behavior documented for that command.
