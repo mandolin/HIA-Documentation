@@ -2617,7 +2617,10 @@ interface RenderProjectPortalContext {
   runtimeUiMessages?: false;
   /** 同作用域程序集的声明索引。Declaration index within each scope and assembly. */
   dotnetReading?: ReturnType<typeof indexDotNetProjectReading>;
-  /** @lang zh-CN Java 领域阅读的文档级索引。 @lang en Document-scoped Java reading index. */
+  /**
+   * @lang zh-CN Java 领域阅读的文档级索引。
+   * @lang en Document-scoped Java reading index.
+   */
   javaReading?: ReturnType<typeof indexJavaProjectReading>;
   /** 区分内联、交互根及同目录静态页面。Distinguishes inline, interactive root and neighboring static pages. */
   dotnetLinkMode?: "anchor" | "root" | "static";
@@ -5132,12 +5135,18 @@ function renderDotNetRouteCoverage(context: RenderProjectPortalContext): string 
   return `<section class="hia-project-topic-section" data-hia-dotnet-route-coverage><h3>${title}</h3><p>${description} <code>DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED</code></p><ul>${[...locations].filter(Boolean).map(location => `<li><code>${escapeHtml(location)}</code></li>`).join("")}</ul></section>`;
 }
 
-/** @lang zh-CN Java 目标按文档、作用域与原生 ID 匹配。 @lang en Java targets are matched by document, scope and native ID. */
+/**
+ * @lang zh-CN Java 目标按文档、作用域与原生 ID 匹配。
+ * @lang en Java targets are matched by document, scope and native ID.
+ */
 function javaProjectKey(entry: RenderProjectEntry, id: string): string {
   return JSON.stringify([entry.identityScope ?? "", entry.input?.path ?? "", id]);
 }
 
-/** @lang zh-CN 歧义目标不覆盖；其正文仍可通过自身条目读取。 @lang en Ambiguous targets do not overwrite one another; their own entries remain readable. */
+/**
+ * @lang zh-CN 歧义目标不覆盖；其正文仍可通过自身条目读取。
+ * @lang en Ambiguous targets do not overwrite one another; their own entries remain readable.
+ */
 function indexJavaProjectReading(entries: RenderProjectEntry[]) {
   const targets = new Map<string, RenderProjectEntry | null>();
   for (const entry of entries) {
@@ -5181,7 +5190,10 @@ function indexJavaProjectReading(entries: RenderProjectEntry[]) {
   return { lookup, parents, children };
 }
 
-/** @lang zh-CN 未命名模块由读者语言呈现，不将标签用于身份。 @lang en Localize unnamed modules without treating labels as identity. */
+/**
+ * @lang zh-CN 未命名模块由读者语言呈现，不将标签用于身份。
+ * @lang en Localize unnamed modules without treating labels as identity.
+ */
 function javaProjectLabel(entry: RenderProjectEntry, locale: string): string {
   return entry.javaReading?.unnamedModule ? (locale === "zh-CN" ? "未命名模块" : "Unnamed module") : entry.name;
 }
@@ -5224,12 +5236,18 @@ function renderJavaStaticDirectory(entry: RenderProjectEntry, context: RenderPro
   return '<nav data-hia-project-tree data-hia-java-static-tree aria-label="' + heading + '">' + nodes([root]) + '</nav>';
 }
 
-/** @lang zh-CN 复用 Portal 普通静态地址，明确把声明者及重载签名作为标签。 @lang en Uses ordinary Portal routes and labels references with their owner and overload signature. */
+/**
+ * @lang zh-CN 复用 Portal 普通静态地址，明确把声明者及重载签名作为标签。
+ * @lang en Uses ordinary Portal routes and labels references with their owner and overload signature.
+ */
 function renderJavaProjectLink(target: RenderProjectEntry | undefined, label: string, context: RenderProjectPortalContext): string {
   return target ? renderProjectReadingLink(target, label, context, label) : "<code>" + escapeHtml(label) + "</code>";
 }
 
-/** @lang zh-CN 从已核上级生成可操作的 Java 面包屑。 @lang en Builds navigable Java breadcrumbs from verified parents. */
+/**
+ * @lang zh-CN 从已核上级生成可操作的 Java 面包屑。
+ * @lang en Builds navigable Java breadcrumbs from verified parents.
+ */
 function renderJavaProjectBreadcrumbs(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const links: string[] = [];
   let parent = context.javaReading?.parents.get(entry.id);
@@ -5243,12 +5261,18 @@ function renderJavaProjectBreadcrumbs(entry: RenderProjectEntry, context: Render
     + links.join(" <span aria-hidden=\"true\">/</span> ") + "</nav>";
 }
 
-/** @lang zh-CN 固定 Java 阅读标题与状态文案共用当前 UI 语言。 @lang en Fixed Java reading labels follow the effective UI locale. */
+/**
+ * @lang zh-CN 固定 Java 阅读标题与状态文案共用当前 UI 语言。
+ * @lang en Fixed Java reading labels follow the effective UI locale.
+ */
 function javaReadingText(context: RenderProjectPortalContext, zh: string, en: string): string {
   return escapeHtml(context.uiLocale === "zh-CN" ? zh : en);
 }
 
-/** @lang zh-CN 声明徽标按界面语言显示，仍保留原 kind 作为机器身份。 @lang en Localize declaration badges while keeping the original machine kind. */
+/**
+ * @lang zh-CN 声明徽标按界面语言显示，仍保留原 kind 作为机器身份。
+ * @lang en Localize declaration badges while keeping the original machine kind.
+ */
 function javaProjectKindLabel(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const labels: Record<string, [string, string]> = {
     "java-module": ["模块", "Module"], "java-package": ["包", "Package"], "java-type": ["类型", "Type"],
@@ -5260,7 +5284,10 @@ function javaProjectKindLabel(entry: RenderProjectEntry, context: RenderProjectP
   return label ? javaReadingText(context, ...label) : escapeHtml(entry.kind);
 }
 
-/** @lang zh-CN 来源标签只表示摘要供体，保持本条目的源码位置独立。 @lang en A summary-origin label never substitutes the current entry's source. */
+/**
+ * @lang zh-CN 来源标签只表示摘要供体，保持本条目的源码位置独立。
+ * @lang en A summary-origin label never substitutes the current entry's source.
+ */
 function renderJavaSummaryOrigin(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const java = entry.javaReading;
   if (!java) return "";
@@ -5284,7 +5311,8 @@ function renderJavaSummaryOrigin(entry: RenderProjectEntry, context: RenderProje
     + javaReadingText(context, ...title) + "</p>" : "";
 }
 
-/** @lang zh-CN 只把已核实的引用和直接成员写成链接，使用已发布文档内的声明。
+/**
+ * @lang zh-CN 只把已核实的引用和直接成员写成链接，使用已发布文档内的声明。
  * @lang en Links verified references and direct members using declarations in the current published document.
  */
 function renderJavaProjectReading(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
@@ -5348,7 +5376,10 @@ function renderJavaProjectReading(entry: RenderProjectEntry, context: RenderProj
   ].join("");
 }
 
-/** @lang zh-CN 源码可用性与权威位置分开。 @lang en Source availability is separate from its verified position. */
+/**
+ * @lang zh-CN 源码可用性与权威位置分开。
+ * @lang en Source availability is separate from its verified position.
+ */
 function renderJavaSourceStatus(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const java = entry.javaReading;
   if (!java || entry.source?.linkUrl || entry.source?.preview || entry.source?.fetchUrl) return "";
@@ -5362,7 +5393,10 @@ function renderJavaSourceStatus(entry: RenderProjectEntry, context: RenderProjec
     : "<p data-hia-java-source=\"unavailable\">" + text("本条目未提供源码位置", "Source location unavailable for this entry") + "</p>";
 }
 
-/** @lang zh-CN 将供体紧邻摘要，用声明类型区分同名成员。 @lang en Shows the summary donor next to the summary and qualifies same-name members. */
+/**
+ * @lang zh-CN 将供体紧邻摘要，用声明类型区分同名成员。
+ * @lang en Shows the summary donor next to the summary and qualifies same-name members.
+ */
 function renderDotNetSummaryOrigin(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const origin = entry.dotnetReading?.summaryOrigin;
   if (entry.view !== "dotnet" || !origin) return "";
@@ -6543,13 +6577,19 @@ interface ProjectNavigationTreeBuilder {
 }
 
 
-/** @lang zh-CN 将领域声明映射到已有树类别，模块与包的图标独立选择。 @lang en Map declarations to existing tree kinds, using separate module and package icons. */
+/**
+ * @lang zh-CN 将领域声明映射到已有树类别，模块与包的图标独立选择。
+ * @lang en Map declarations to existing tree kinds, using separate module and package icons.
+ */
 function javaProjectTreeKind(entry: RenderProjectEntry): RenderProjectNavigationTreeNode["kind"] {
   return entry.kind === "java-module" ? "assembly" : entry.kind === "java-package" ? "namespace"
     : entry.kind === "java-type" ? "type" : "entry";
 }
 
-/** @lang zh-CN Java 模块至成员按编译器归属跨源码文件组织。 @lang en Organizes Java modules through members by compiler ownership across source files. */
+/**
+ * @lang zh-CN Java 模块至成员按编译器归属跨源码文件组织。
+ * @lang en Organizes Java modules through members by compiler ownership across source files.
+ */
 function collectJavaNavigationTree(entries: RenderProjectEntry[], locale: string): RenderProjectNavigationTreeNode[] {
   const index = indexJavaProjectReading(entries);
   function node(entry: RenderProjectEntry): RenderProjectNavigationTreeNode {
