@@ -14756,10 +14756,15 @@
               "name": "endLine",
               "optional": true,
               "type": "number"
+            },
+            {
+              "name": "returnHref",
+              "optional": true,
+              "type": "string"
             }
           ],
           "declarationFingerprints": [
-            "273f8c0062c42369a5eac8fbd124cf705d1a65c268c122fbf22927abe736fc47"
+            "30c9dacc632626d806f295f9af6b87374833f629b80679755a1c4fbc8285b78f"
           ]
         },
         {
@@ -15286,13 +15291,18 @@
               "type": "DocumentationPortalSemanticPathSegment[]"
             },
             {
+              "name": "javaReading",
+              "optional": true,
+              "type": "{\n    unnamedModule?: boolean;\n    referenceIds?: string[];\n    summaryOrigin?: string;\n    typeRelations?: Array<{\n        kind: \"base\" | \"interface\";\n        label: string;\n        targetSymbolId?: string;\n    }>;\n    sourceFile?: string;\n    declaration?: string;\n    diagnostics?: Array<{\n        code: string;\n        line?: number;\n        column?: number;\n    }>;\n}"
+            },
+            {
               "name": "dotnetReading",
               "optional": true,
               "type": "{\n    summaryOrigin?: {\n        assembly: string;\n        documentationId: string;\n    };\n    endpoint?: {\n        methods: string[];\n        route: string;\n        framework: string;\n        handlerKind: string;\n    };\n    unlocatedSource?: boolean;\n}"
             }
           ],
           "declarationFingerprints": [
-            "83e4cf12604ba5fadb9ed4bc47c8d717973c3f00b138677210cca8c352424949"
+            "a3765d44bdadaeba243ee1b9b1c2e6ad7569cebc3c42bcae6fa3bfcbb7769e5b"
           ]
         },
         {
@@ -19700,7 +19710,7 @@
           "signatures": [],
           "fields": [],
           "declarationFingerprints": [
-            "8eceebf32a5264cd6fbe69d2359bed414d55b83ed5d70abe75047b4f99dca41b"
+            "aec3cea04e76e8ca86ce4564121fc9a3fa24610fb2d00b42fb4777b5ff467ede"
           ]
         },
         {
