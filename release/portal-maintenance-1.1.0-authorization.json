@@ -2,7 +2,7 @@
   "version": "1.1.0",
   "tag": "latest",
   "planSha256": "5d93921572960d96dc62eb30beaa5b24ecf0ee7ee4663a0a32f67ae3886bb75b",
-  "publicationApproved": true,
+  "publicationApproved": false,
   "waves": [
     "@hia-doc/theme-default",
     "@hia-doc/renderer-html",
@@ -14,5 +14,22 @@
     "artifactId": 16699845353,
     "artifactSha256": "c3b0ea8d419e37e2caf25233a6d0871e97e317e6f8531aa1630d6a103eb736a2",
     "buildCommit": "ae05994a23673a05dbd4327e7fd95c8b04a063bb"
-  }
+  },
+  "verifiedWaves": [
+    {
+      "name": "@hia-doc/theme-default",
+      "runId": 49175985453,
+      "receiptArtifactId": 16702166825
+    },
+    {
+      "name": "@hia-doc/renderer-html",
+      "runId": 49176348249,
+      "receiptArtifactId": 16702432102
+    },
+    {
+      "name": "@hia-doc/cli",
+      "runId": 49176689689,
+      "receiptArtifactId": 16702870601
+    }
+  ]
 }

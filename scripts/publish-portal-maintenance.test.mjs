@@ -19,11 +19,12 @@ const env = { GITHUB_REPOSITORY: plan.repository, GITHUB_REF: ref,
   PORTAL_MODE: "publish", PORTAL_PACKAGE: "@hia-doc/theme-default", PORTAL_CONFIRMATION: "publish @hia-doc/theme-default@1.1.0 via latest" };
 
 test("only the exact approved maintenance package and workflow can publish", () => {
-  assert.equal(authorizePortalPackage(plan, { ...approval, publicationApproved: true }, digest, env), 0);
+  const authorized = { ...approval, publicationApproved: true };
+  assert.equal(authorizePortalPackage(plan, authorized, digest, env), 0);
   assert.throws(() => authorizePortalPackage(plan, { ...approval, publicationApproved: false }, digest, env));
-  assert.throws(() => authorizePortalPackage(plan, approval, digest, { ...env, PORTAL_PACKAGE: "@hia-doc/javadoc-spec" }));
-  assert.throws(() => authorizePortalPackage(plan, approval, digest, { ...env, GITHUB_EVENT_NAME: "push" }));
-  assert.throws(() => authorizePortalPackage(plan, approval, digest, { ...env, PORTAL_CONFIRMATION: "publish a different package" }));
+  assert.throws(() => authorizePortalPackage(plan, authorized, digest, { ...env, PORTAL_PACKAGE: "@hia-doc/javadoc-spec" }));
+  assert.throws(() => authorizePortalPackage(plan, authorized, digest, { ...env, GITHUB_EVENT_NAME: "push" }));
+  assert.throws(() => authorizePortalPackage(plan, authorized, digest, { ...env, PORTAL_CONFIRMATION: "publish a different package" }));
 });
 
 test("next, original bytes and latest constrain transitions and resumptions", () => {
