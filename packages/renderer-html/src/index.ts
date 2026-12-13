@@ -5383,9 +5383,11 @@ function renderProjectEntry(entry: RenderProjectEntry, locales: string[], select
   const input = entry.input ? renderProjectEntryInput(entry.input) : "";
   const profile = entry.profile ? renderProjectEntryProfile(entry.profile) : "";
   const hierarchy = entry.hierarchy ? renderProjectEntryHierarchy(entry.hierarchy) : "";
+  // <lang><zh-CN>Java 兼容条目为源码区保留原生页内定位，与显式信息架构共享同一节 ID。</zh-CN><en>Give legacy Java entries a native source anchor matching the explicit information architecture.</en></lang>
   const source = entry.javaReading
     ? renderProjectTopicSection("source", "portal.section.source", context.labels.source,
         renderProjectTopicSource(entry, context, renderJavaSourceStatus(entry, context)), context)
+        .replace('data-hia-topic-section="source"', `id="${escapeHtml(entry.id)}--source" tabindex="-1" data-hia-topic-section="source"`)
     : entry.source ? renderProjectEntrySource(entry.source, true, entry.view === "dotnet" ? context : undefined) : "";
   const sourceUsability = entry.sourceUsability ? renderProjectEntrySourceUsability(entry.sourceUsability) : "";
   const docSourceMap = entry.docSourceMap ? renderProjectEntryDocSourceMap(entry.docSourceMap) : "";
