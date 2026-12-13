@@ -687,11 +687,13 @@ a {
 /* <lang><zh-CN>极深列表保留局部可读下限，由侧栏滚动承接；不把名称压成单字符列。</zh-CN><en>Very deep lists retain a local readable floor and scroll within the sidebar instead of collapsing names into single-character columns.</en></lang> */
 .hia-sidebar [data-hia-project-tree] {
   /* <lang><zh-CN>横向滚动仅属于树，避免深层焦点带动标题、语言和皮肤控件左右偏移。</zh-CN><en>Keep horizontal scrolling inside the tree so deep focus does not shift the title, locale or skin controls.</en></lang> */
+  container-type: inline-size;
   overflow-x: auto;
   padding-block: .25rem;
 }
 
-.hia-sidebar .hia-project-hierarchy-list {
+.hia-sidebar .hia-project-hierarchy-list,
+.hia-project-hierarchy .hia-project-hierarchy-list {
   list-style: none;
   margin: 0;
   min-width: 8rem;
@@ -996,35 +998,6 @@ a {
   text-align: left;
 }
 
-.hia-project-hierarchy-list details > summary {
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem .4rem;
-  justify-content: space-between;
-  padding-inline-start: 1rem;
-  position: relative;
-}
-
-/* <lang><zh-CN>只让标签折行；打开入口可换到下一行，不与标签争抢最后几个像素。</zh-CN><en>Only the label wraps words; the open action may move to the next row rather than consume the label's last pixels.</en></lang> */
-.hia-project-hierarchy-list details > summary > span {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-/* <lang><zh-CN>flex布局仍显示与原生open状态一致的装饰提示；不复制aria-expanded状态。</zh-CN><en>Flex layouts retain a decorative cue derived from native open state without duplicating aria-expanded.</en></lang> */
-.hia-project-hierarchy-list details > summary::before {
-  content: "▸";
-  inset-inline-start: 0;
-  position: absolute;
-}
-
-.hia-project-hierarchy-list details[open] > summary::before {
-  content: "▾";
-}
-
 details > summary:focus-visible,
 .hia-project-entry-link:focus-visible,
 .hia-project-secondary-action:focus-visible,
@@ -1036,27 +1009,203 @@ details > summary:focus-visible,
   outline-offset: 2px;
 }
 
-.hia-project-hierarchy-list details[data-hia-active-ancestor="true"] > summary {
+/* <lang><zh-CN>同级共享中性竖线，只有末行的 2px 折角结束该线。各行以首行文字为接点，换行不会移动接点。</zh-CN><en>Siblings share a neutral spine that ends at the last 2px elbow. Each junction follows the first line even when its label wraps.</en></lang> */
+.hia-project-hierarchy-list {
+  --hia-tree-guide: #7f95b2;
+  --hia-tree-guide: light-dark(#7f95b2, #8198ba);
+  --hia-tree-elbow: 2px;
+  --hia-tree-step: calc(var(--hia-tree-indent) + .6rem);
+  --hia-tree-toggle: 1.5rem;
+  --hia-tree-row: 1.875rem;
+  --hia-tree-stem: calc(var(--hia-tree-toggle) / 2 - var(--hia-tree-step));
+  --hia-tree-joint: calc(var(--hia-tree-row) / 2);
+}
+
+/* <lang><zh-CN>窄栏减小层级步距，同时保留完整的收展点击区及局部滚动。</zh-CN><en>Reduce the depth step in a narrow directory while keeping the complete disclosure target and local scrolling.</en></lang> */
+@container (max-width: 14.5rem) {
+  .hia-project-hierarchy-list {
+    --hia-tree-step: calc(var(--hia-tree-indent) + .2rem);
+  }
+}
+
+.hia-sidebar .hia-project-hierarchy-list > li,
+.hia-project-hierarchy .hia-project-hierarchy-list > li {
+  margin: 0;
+  position: relative;
+}
+
+.hia-sidebar .hia-project-hierarchy-list .hia-project-hierarchy-list,
+.hia-project-hierarchy .hia-project-hierarchy-list .hia-project-hierarchy-list {
+  margin: 0;
+  padding-inline-start: var(--hia-tree-step);
+}
+
+.hia-project-hierarchy-list .hia-project-hierarchy-list > li::before,
+.hia-project-hierarchy-list .hia-project-hierarchy-list > li:has(~ li:not([hidden]))::after,
+.hia-project-hierarchy-list details[open]:has(> .hia-project-hierarchy-list) > summary::after {
+  border-inline-start: 1px solid var(--hia-tree-guide);
+  content: "";
+  pointer-events: none;
+  position: absolute;
+}
+
+.hia-project-hierarchy-list .hia-project-hierarchy-list > li::before {
+  border-block-end: 1px solid var(--hia-tree-guide);
+  border-end-start-radius: var(--hia-tree-elbow);
+  block-size: var(--hia-tree-joint);
+  inline-size: calc(.25rem - var(--hia-tree-stem));
+  inset-block-start: 0;
+  inset-inline-start: var(--hia-tree-stem);
+}
+
+.hia-project-hierarchy-list .hia-project-hierarchy-list > li:has(~ li:not([hidden]))::after {
+  inset-block: calc(var(--hia-tree-joint) - var(--hia-tree-elbow)) 0;
+  inset-inline-start: var(--hia-tree-stem);
+}
+
+.hia-project-hierarchy-list details[open]:has(> .hia-project-hierarchy-list) > summary::after {
+  inset-block: calc(var(--hia-tree-joint) + .375rem) 0;
+  inset-inline-start: calc(var(--hia-tree-toggle) / 2);
+}
+
+.hia-project-hierarchy-list details > summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: var(--hia-tree-toggle) minmax(0, 1fr);
+  list-style: none;
+  position: relative;
+}
+
+.hia-project-hierarchy-list details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hia-project-tree-chevron {
+  block-size: .4rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  color: var(--hia-muted);
+  inline-size: .4rem;
+  justify-self: center;
+  margin-block-start: .7rem;
+  transform: rotate(-45deg);
+}
+
+.hia-project-hierarchy-list details[open] > summary > .hia-project-tree-chevron {
+  transform: rotate(45deg);
+}
+
+.hia-project-tree-label {
+  align-items: start;
+  display: grid;
+  gap: .375rem;
+  grid-template-columns: .875rem minmax(0, 1fr);
+  min-block-size: var(--hia-tree-row);
+  min-inline-size: 0;
+  padding: .25rem;
+}
+
+.hia-project-tree-label > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.hia-project-tree-icon {
+  align-self: start;
   background: var(--hia-accent-soft);
   border-radius: 4px;
   color: var(--hia-accent);
+  display: grid;
+  font: 700 .64rem/1 ui-monospace, monospace;
+  min-block-size: .875rem;
+  margin-block-start: .25rem;
+  place-items: center;
 }
 
-.hia-project-hierarchy-list [data-hia-active-entry="true"] > .hia-project-entry-link,
-.hia-project-hierarchy-list [data-hia-active-entry="true"] > details > summary {
+.hia-project-tree-icon::before { content: "·"; }
+.hia-project-tree-icon:is([data-hia-tree-kind="view"], [data-hia-tree-kind="assembly"], [data-hia-tree-kind="project"])::before { content: "▣"; }
+.hia-project-tree-icon:is([data-hia-tree-kind="namespace"], [data-hia-tree-kind="source-root"], [data-hia-tree-kind="module"])::before { content: "▸"; }
+.hia-project-tree-icon[data-hia-tree-kind="type"]::before { content: "T"; }
+.hia-project-tree-icon:is([data-hia-tree-kind="surface"], [data-hia-tree-symbol^="aspnet:"])::before { content: "↗"; }
+.hia-project-tree-icon[data-hia-tree-symbol="dotnet:m"]::before { content: "m"; }
+.hia-project-tree-icon[data-hia-tree-symbol="dotnet:p"]::before { content: "p"; }
+.hia-project-tree-icon[data-hia-tree-kind="source-file"]::before { content: "‹›"; }
+
+.hia-project-tree-icon[data-hia-tree-symbol="dotnet:m"] {
+  background: light-dark(#ede7fa, #372854);
+  color: light-dark(#57349a, #e1caff);
+}
+
+.hia-project-tree-icon[data-hia-tree-symbol="dotnet:p"] {
+  background: light-dark(#f8edce, #4c390f);
+  color: light-dark(#654900, #ffe1a0);
+}
+
+.hia-project-hierarchy-list .hia-project-entry-link {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: block;
+  inline-size: 100%;
+  line-height: inherit;
+  min-block-size: var(--hia-tree-row);
+  padding: 0;
+}
+
+/* <lang><zh-CN>原生收展保留其独立焦点区；视觉上只有一个标题。summary 的等宽占位保持两控件的首行与换行对齐。</zh-CN><en>Native disclosure keeps a separate focus target and the row displays one title. The summary's equal-width spacer keeps the controls aligned when the title wraps.</en></lang> */
+.hia-project-tree-entry-branch > details > summary > .hia-project-tree-label {
+  padding: calc(.25rem + 1px);
+  visibility: hidden;
+}
+
+.hia-project-tree-entry-branch > .hia-project-tree-open {
+  font-weight: 700;
+  inset-block-start: 0;
+  inset-inline-start: var(--hia-tree-toggle);
+  inline-size: calc(100% - var(--hia-tree-toggle));
+  position: absolute;
+  z-index: 1;
+}
+
+.hia-project-hierarchy-list .hia-project-entry-link:hover,
+.hia-project-hierarchy-list .hia-project-entry-link[aria-current="page"] {
+  background: var(--hia-accent-soft);
+  border-color: var(--hia-color-border);
+  color: var(--hia-accent);
+}
+
+.hia-project-hierarchy-list .hia-project-entry-link[aria-current="page"],
+.hia-project-hierarchy-list summary {
   font-weight: 700;
 }
 
-.hia-project-tree-open {
-  flex: none;
-  font-size: .78rem;
-  margin-inline-start: auto;
-  padding: .18rem .45rem;
+.hia-project-hierarchy-list details[data-hia-active-ancestor="true"] > summary {
+  color: var(--hia-accent);
 }
 
-.hia-project-hierarchy-list details > ul {
-  border-left: 1px solid var(--hia-border);
-  margin-left: 0;
+.hia-project-hierarchy-list .hia-project-entry-link:focus-visible,
+.hia-project-hierarchy-list summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.hia-project-tree-entry-branch > details > summary:focus-visible {
+  outline: none;
+}
+
+.hia-project-tree-entry-branch > details > summary:focus-visible::before {
+  border: 2px solid var(--hia-color-focus-ring);
+  border-radius: 4px;
+  block-size: var(--hia-tree-row);
+  content: "";
+  inline-size: var(--hia-tree-toggle);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (forced-colors: active) {
+  .hia-project-hierarchy-list { --hia-tree-guide: CanvasText; }
+  .hia-project-hierarchy-list .hia-project-entry-link[aria-current="page"] { border-color: Highlight; }
 }
 
 .hia-project-loading,

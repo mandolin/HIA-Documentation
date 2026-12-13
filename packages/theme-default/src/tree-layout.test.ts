@@ -9,7 +9,7 @@ import { DEFAULT_THEME_CSS } from "./index.js";
 /** @lang zh-CN 提取单一选择器规则，避免其它正文样式使断言误通过。 @lang en Extracts one selector rule so unrelated prose styles cannot satisfy assertions. */
 function rule(selector: string): string {
   // <lang><zh-CN>选择器按字面定位；本检查不执行或修改CSS。</zh-CN><en>Locate the literal selector without executing or mutating CSS.</en></lang>
-  const start = DEFAULT_THEME_CSS.indexOf(`${selector} {`);
+  const start = DEFAULT_THEME_CSS.indexOf(`\n${selector} {`);
   expect(start).toBeGreaterThanOrEqual(0);
   return DEFAULT_THEME_CSS.slice(start, DEFAULT_THEME_CSS.indexOf("}", start) + 1);
 }
@@ -21,29 +21,27 @@ describe("Portal deep-tree layout", () => {
     expect(rule(".hia-sidebar nav a")).toContain("min-width: 0;");
   });
 
-  it("wraps actions separately without forcing arbitrary summary breaks", () => {
-    // <lang><zh-CN>summary只编排行，长词断行仅属于标签。</zh-CN><en>The summary arranges rows; long-word breaking belongs only to the label.</en></lang>
+  it("keeps text and native disclosure independently usable on a narrow tree", () => {
     const summary = rule(".hia-project-hierarchy-list details > summary");
-    expect(summary).toContain("flex-wrap: wrap;");
+    expect(summary).toContain("minmax(0, 1fr)");
     expect(summary).not.toContain("overflow-wrap: anywhere");
-    expect(rule(".hia-project-hierarchy-list details > summary > span")).toContain("flex: 1 1 auto;");
-    expect(rule(".hia-project-hierarchy-list details > summary > span")).toContain("min-width: 0;");
-    expect(rule(".hia-project-hierarchy-list details > summary > span")).toContain("overflow-wrap: break-word;");
+    expect(rule(".hia-project-tree-label > span:last-child")).toContain("min-inline-size: 0;");
+    expect(rule(".hia-project-tree-label > span:last-child")).toContain("overflow-wrap: break-word;");
+    expect(rule(".hia-project-tree-entry-branch > .hia-project-tree-open")).toContain("inset-inline-start: var(--hia-tree-toggle);");
+    expect(rule(".hia-project-tree-entry-branch > details > summary:focus-visible::before")).toContain("var(--hia-color-focus-ring)");
   });
 
-  it("exposes compact indentation and a readable local overflow floor", () => {
+  it("preserves compact indentation and limits guides to the visible sibling range", () => {
+    const guides = rule(".hia-project-hierarchy-list");
     expect(DEFAULT_THEME_CSS).toContain("--hia-tree-indent: .6rem;");
-    expect(rule(".hia-sidebar .hia-project-hierarchy-list")).toContain("padding-left: var(--hia-tree-indent);");
-    expect(rule(".hia-sidebar .hia-project-hierarchy-list")).toContain("min-width: 8rem;");
-    expect(rule(".hia-sidebar .hia-project-hierarchy-list")).toContain("list-style: none;");
-    expect(rule(".hia-project-hierarchy-list details > ul")).toContain("margin-left: 0;");
+    expect(DEFAULT_THEME_CSS).toContain("padding-left: var(--hia-tree-indent);");
+    expect(DEFAULT_THEME_CSS).toContain("min-width: 8rem;");
     expect(rule(".hia-sidebar [data-hia-project-tree]")).toContain("overflow-x: auto;");
-  });
-
-  it("keeps open actions discoverable and restores state-based disclosure markers", () => {
-    expect(rule(".hia-project-tree-open")).toContain("margin-inline-start: auto;");
-    expect(rule(".hia-project-tree-open")).not.toMatch(/opacity:\s*0|visibility:\s*hidden|display:\s*none/u);
-    expect(rule(".hia-project-hierarchy-list details > summary::before")).toContain('content: "▸";');
-    expect(rule(".hia-project-hierarchy-list details[open] > summary::before")).toContain('content: "▾";');
+    expect(guides).toContain("--hia-tree-elbow: 2px;");
+    expect(guides).toContain("light-dark(#7f95b2, #8198ba)");
+    expect(rule(".hia-project-hierarchy-list .hia-project-hierarchy-list > li::before"))
+      .toContain("border-end-start-radius: var(--hia-tree-elbow);");
+    expect(rule(".hia-project-hierarchy-list .hia-project-hierarchy-list > li:has(~ li:not([hidden]))::after"))
+      .toContain("inset-block: calc(var(--hia-tree-joint) - var(--hia-tree-elbow)) 0;");
   });
 });

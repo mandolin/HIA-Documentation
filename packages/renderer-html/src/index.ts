@@ -4411,6 +4411,29 @@ function renderProjectSplitSiteScript(
     "    for (const node of nodes.filter(nodeMatchesView)) list.append(createTreeNode(node));",
     "    return list;",
     "  }",
+    // <lang><zh-CN>图标只使用已公开的节点类别和符号前缀，避免为目录装饰扩展分片契约。</zh-CN><en>Use only the published node kind and symbol prefix for icons so decoration needs no shard contract change.</en></lang>
+    "  function createTreeLabel(node, text) {",
+    "    const label = document.createElement('span');",
+    "    label.className = 'hia-project-tree-label';",
+    "    const icon = document.createElement('span');",
+    "    icon.className = 'hia-project-tree-icon';",
+    "    icon.setAttribute('aria-hidden', 'true');",
+    "    icon.dataset.hiaTreeKind = node.kind;",
+    "    icon.dataset.hiaTreeSymbol = node.symbolId?.split(':', 2).join(':') || '';",
+    "    const name = document.createElement('span');",
+    "    name.textContent = text;",
+    "    label.append(icon, name);",
+    "    return label;",
+    "  }",
+    // <lang><zh-CN>条目按钮独立于原生 summary，打开正文与收展分支可分别聚焦和操作。</zh-CN><en>Keep the entry button outside the native summary so opening the article and toggling the branch are separately focusable.</en></lang>
+    "  function createTreeEntryButton(node) {",
+    "    const button = document.createElement('button');",
+    "    button.type = 'button';",
+    "    button.className = 'hia-project-entry-link';",
+    "    button.append(createTreeLabel(node, node.label));",
+    "    button.addEventListener('click', () => loadEntry(node, true));",
+    "    return button;",
+    "  }",
     "  function createTreeNode(node) {",
     "    const item = document.createElement('li');",
     "    item.dataset.hiaProjectNav = node.views?.[0] || 'other';",
@@ -4421,21 +4444,19 @@ function renderProjectSplitSiteScript(
     "      const details = document.createElement('details');",
     "      details.dataset.hiaProjectDisclosure = node.id || '';",
     "      const summary = document.createElement('summary');",
-    "      const summaryLabel = document.createElement('span');",
-    "      summaryLabel.textContent = `${node.label} (${node.entryCount})`;",
-    "      summary.append(summaryLabel);",
-    "      if (node.entryId && node.contentPath) {",
-    "        const openButton = document.createElement('button');",
-    "        openButton.type = 'button';",
-    "        openButton.className = 'hia-project-entry-link hia-project-tree-open';",
-    "        openButton.dataset.hiaUiMessage = 'portal.navigation.open';",
-    `        openButton.textContent = uiMessage('portal.navigation.open', {}, ${JSON.stringify(portalContext.labels.open)});`,
-    "        openButton.addEventListener('click', (event) => {",
-    "          event.preventDefault();",
-    "          event.stopPropagation();",
-    "          loadEntry(node, true);",
-    "        });",
-    "        summary.append(openButton);",
+    "      const canOpenEntry = Boolean(node.entryId && node.contentPath);",
+    "      const summaryLabel = createTreeLabel(node, node.label);",
+    "      const chevron = document.createElement('span');",
+    "      chevron.className = 'hia-project-tree-chevron';",
+    "      chevron.setAttribute('aria-hidden', 'true');",
+    "      summary.setAttribute('aria-label', node.label + ' (' + node.entryCount + ')');",
+    "      summary.append(chevron, summaryLabel);",
+    "      if (canOpenEntry) {",
+    "        item.classList.add('hia-project-tree-entry-branch');",
+    "        const entryButton = createTreeEntryButton(node);",
+    "        entryButton.classList.add('hia-project-tree-open');",
+    "        summaryLabel.setAttribute('aria-hidden', 'true');",
+    "        item.append(entryButton);",
     "      }",
     "      details.append(summary);",
     "      if (inlineChildren.length > 0) {",
@@ -4465,16 +4486,9 @@ function renderProjectSplitSiteScript(
     "      }",
     "      item.append(details);",
     "    } else if (node.entryId && node.contentPath) {",
-    "      const button = document.createElement('button');",
-    "      button.type = 'button';",
-    "      button.className = 'hia-project-entry-link';",
-    "      button.textContent = node.label;",
-    "      button.addEventListener('click', () => loadEntry(node, true));",
-    "      item.append(button);",
+    "      item.append(createTreeEntryButton(node));",
     "    } else {",
-    "      const label = document.createElement('span');",
-    "      label.textContent = node.label;",
-    "      item.append(label);",
+    "      item.append(createTreeLabel(node, node.label));",
     "    }",
     "    return item;",
     "  }",
@@ -4516,12 +4530,10 @@ function renderProjectSplitSiteScript(
     "      for (const details of item.querySelectorAll(':scope > details')) delete details.dataset.hiaActiveAncestor;",
     "    }",
     "    const leaf = Array.from(document.querySelectorAll('[data-hia-project-entry-id]')).find((item) => item.dataset.hiaProjectEntryId === entryId);",
+    "    for (const control of treeHost.querySelectorAll('[aria-current]')) control.removeAttribute('aria-current');",
     "    if (!leaf) return;",
     "    leaf.dataset.hiaActiveEntry = 'true';",
-    ...(portalContext.siteNavigation ? [
-      "    for (const control of treeHost.querySelectorAll('[aria-current]')) control.removeAttribute('aria-current');",
-      "    const currentControl = leaf.querySelector(':scope > .hia-project-entry-link, :scope > details > summary > .hia-project-entry-link'); currentControl?.setAttribute('aria-current', 'page');"
-    ] : []),
+    "    leaf.querySelector(':scope > .hia-project-entry-link')?.setAttribute('aria-current', 'page');",
     "    for (const details of leaf.parentElement?.closest('details') ? [leaf.parentElement.closest('details')] : []) {",
     "      let current = details;",
     ...(portalContext.siteNavigation ? [
@@ -4864,11 +4876,17 @@ function renderProjectHierarchyList(nodes: RenderProjectNavigationTreeNode[]): s
   return `<ul class="hia-project-hierarchy-list">${items}</ul>`;
 }
 
+/**
+ * @lang zh-CN 在同页目录中呈现同样的树图标，使用普通锚点保留无脚本访问。
+ * @lang en Uses the same tree icons in the inline directory, preserving script-free access through ordinary anchors.
+ */
 function renderProjectHierarchyNode(node: RenderProjectNavigationTreeNode): string {
   const children = node.children && node.children.length > 0 ? renderProjectHierarchyList(node.children) : "";
-  const label = node.entryId
-    ? `<a href="#${escapeHtml(node.entryId)}">${escapeHtml(node.label)}</a>`
-    : `<span>${escapeHtml(node.label)}</span>`;
+  // <lang><zh-CN>只取已有符号的类别前缀，图标不承担名称或路由。</zh-CN><en>Take only the existing symbol category prefix; the icon carries neither the name nor the route.</en></lang>
+  const symbolCategory = node.symbolId?.split(":", 2).join(":") ?? "";
+  const icon = `<span class="hia-project-tree-icon" aria-hidden="true" data-hia-tree-kind="${escapeHtml(node.kind)}" data-hia-tree-symbol="${escapeHtml(symbolCategory)}"></span>`;
+  const name = escapeHtml(node.label);
+  const label = node.entryId ? `<a href="#${escapeHtml(node.entryId)}">${name}</a>` : name;
   const meta = node.kind === "entry"
     ? ""
     : `<small>${escapeHtml(node.kind)} / ${escapeHtml(String(node.entryCount))}</small>`;
@@ -4876,8 +4894,7 @@ function renderProjectHierarchyNode(node: RenderProjectNavigationTreeNode): stri
 
   return [
     `<li data-hia-project-nav="${escapeHtml(node.views[0] ?? "other")}" data-hia-project-search-text="${escapeHtml(searchText)}">`,
-    label,
-    meta,
+    `<span class="hia-project-tree-label">${icon}<span>${label}${meta}</span></span>`,
     children,
     "</li>"
   ].join("");

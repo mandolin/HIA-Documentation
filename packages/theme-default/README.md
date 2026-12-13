@@ -52,15 +52,15 @@ See [shared assets and branding](../../docs/shared-theme-assets.md).
 
 ## Deep navigation trees
 
-Tree labels wrap independently of their open actions. Open actions remain visible and align to the right, moving to another row when space is limited. The sidebar uses compact indentation and local horizontal scrolling for exceptionally deep paths.
+The Portal directory uses compact icons and 1px branch guides with 2px elbows. A separate chevron expands a branch, and selecting its title opens the article when the branch also has one. Tab and Enter or Space operate the native controls. The static page index remains available with JavaScript disabled.
 
-Override the indentation on the shell in your own stylesheet:
+Set the base indentation on the shell in your stylesheet. The theme allows for the chevron and uses a smaller step in narrow directories. Very deep trees scroll within the directory.
 
 ```css
 .hia-shell { --hia-tree-indent: .6rem; }
 ```
 
-中文说明：深层树不会通过缩小字体或隐藏打开按钮节省空间。默认每层缩进 `.6rem`；极深层级保留可读宽度并在侧栏内滚动。折叠标识跟随原生 `details.open`，键盘行为保持原生语义。
+中文说明：通用 Portal 目录使用紧凑图标和 1px 分支线，折角半径为 2px。箭头负责收展，有正文的分支可通过标题直接打开正文。窄栏自动缩小层级步距，极深层级可在目录内滚动。禁用 JavaScript 后可继续使用静态页面索引。
 
 ## Font Policy
 
