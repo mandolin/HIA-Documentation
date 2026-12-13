@@ -51,6 +51,7 @@ describe("JavaDoc project reading", () => {
     expect(memberPage).toContain(`./${donorPage}#${donor.id}`);
     expect(memberPage).not.toContain(get(otherArtifact.id).noScriptPagePath.split("/").at(-1));
     expect(memberPage).toContain("data-hia-java-static-tree");
+    expect(memberPage).toContain('id="java-member-original--source"');
     expect(memberPage).toContain('aria-current="page"');
     expect(memberPage).toContain('<html lang="' + uiLocale + '"');
     const tree = index.navigationTree.find((item: { label: string }) => item.label === "JavaDoc");
