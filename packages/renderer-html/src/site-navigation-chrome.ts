@@ -44,10 +44,16 @@ export function* withSiteNavigation(files: Iterable<RenderedHtmlFile>, navigatio
     if (!originalContents.startsWith("<!doctype html>")) { yield file; continue; }
     // <lang><zh-CN>只有生成器的根入口可以挂载运行时，源码或正文中同名纯文本不影响页面角色。</zh-CN><en>Only the generator's root entry can host the runtime. Matching text in a source viewer or prose cannot change its role.</en></lang>
     const hasRuntime = file.path === "index.html" && originalContents.includes("data-hia-project-content");
-    const locale = file.path.startsWith("pages/zh-CN/") ? "zh-CN" : file.path.startsWith("pages/en/") ? "en" : uiLocale;
+    // <lang><zh-CN>仅识别本生成器的本地化源码页；两语言导航都带相同实测行锚点。</zh-CN><en>Recognize only generated localized source pages and carry the same real anchor into both language routes.</en></lang>
+    const viewer = /^sources\/([a-f0-9]{64}\.L([1-9][0-9]*))\.(zh-CN|en)\.html$/u.exec(file.path);
+    const locale = viewer ? viewer[3] === "zh-CN" ? "zh-CN" : "en"
+      : file.path.startsWith("pages/zh-CN/") ? "zh-CN" : file.path.startsWith("pages/en/") ? "en" : uiLocale;
     const stylesheet = `${"../".repeat(file.path.split("/").length - 1)}${STYLE_PATH}`;
     // <lang><zh-CN>无脚本条目语言入口指向同主题实际页面，所有权未知的目录和源码页继续采用原站点目标。</zh-CN><en>Script-free entry language links target the actual same-topic page, while unowned directories and source viewers retain site-level targets.</en></lang>
-    const counterparts = entryLocales.get(file.path) ?? (file.path.startsWith("pages/") ? localesByIdentity.get(originalContents.match(/<article\b[^>]*\bid="([^"]*)"/u)?.[1] ?? "") : undefined);
+    const counterparts = viewer ? {
+      "zh-CN": "sources/" + viewer[1] + ".zh-CN.html#L" + viewer[2],
+      en: "sources/" + viewer[1] + ".en.html#L" + viewer[2]
+    } : entryLocales.get(file.path) ?? (file.path.startsWith("pages/") ? localesByIdentity.get(originalContents.match(/<article\b[^>]*\bid="([^"]*)"/u)?.[1] ?? "") : undefined);
     let pageHeader = counterparts
       ? header(navigation, locale, Object.fromEntries(Object.entries(counterparts).map(([language, target]) => [language, "../".repeat(file.path.split("/").length - 1) + target])))
         .replace(/ data-hia-(?:ui-message|ui-aria|site-hrefs)="[^"]*"/gu, "").replace(/<button\b[^>]*data-hia-reading-dialog[^>]*>[\s\S]*?<\/button>/gu, "")

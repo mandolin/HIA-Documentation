@@ -239,6 +239,39 @@ export function createDotNetSourceReaderFallback(locale: DocumentationPortalUiLo
 }
 
 /**
+ * @lang zh-CN 只在实际有 Python 条目的显式界面中登记这些消息。
+ * @lang en Register these messages only on explicit Portal surfaces with Python entries.
+ */
+const pythonPortalUiMessageRecords: readonly PortalUiMessageRecord[] = [
+  message("portal.python.public", "公开入口", "Public entry", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.definition", "实际定义", "Definition", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.unresolved", "当前文档未提供可核验的定义入口。", "The current documentation has no verified definition link.", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.modules", "模块与公开入口", "Modules and public entries", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.members", "声明的成员", "Declared members", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.declarations", "已收录的声明", "Documented declarations", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.declaration", "声明", "Declaration", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.signature", "实际定义的签名", "Signature of the definition", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.location", "源码位置", "Source location", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.authorized", "可打开已授权源码片段", "Authorized source excerpt available", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.known", "已知位置 · 无源码链接", "Known location · no source link", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.unavailable", "未提供源码位置", "Source location unavailable", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.reexport", "导出语句", "Export statement", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.docstring", "文档字符串", "Docstring", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.decorator", "装饰器", "Decorator", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.details", "完整文档字符串", "Full docstring", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.package", "包", "Package", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.module", "模块", "Module", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.class", "类", "Class", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.function", "函数", "Function", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.asyncfunction", "异步函数", "Async function", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.method", "方法", "Method", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.staticmethod", "静态方法", "Static method", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.classmethod", "类方法", "Class method", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.property", "属性", "Property", [[interactive, visible], [noScript, visible]]),
+  message("portal.python.kind.reexport", "转导出", "Re-export", [[interactive, visible], [noScript, visible]]),
+];
+
+/**
  * @lang zh-CN 按 registry 顺序冻结的稳定 message id 清单。
  * @lang en Stable message-id list frozen in registry order.
  */
@@ -326,6 +359,14 @@ export function createDocumentationPortalUiLocaleAdoption(
 }
 
 /**
+ * @lang zh-CN Python 项目在通用 Portal 的门禁中增加读取标签。
+ * @lang en Include Python reading labels in the shared Portal gate for Python projects.
+ */
+export function createPythonPortalUiLocaleAdoption(options: DocumentationPortalUiLocaleAdoptionOptions): DocumentationPortalUiLocaleAdoption {
+  return createPortalUiLocaleAdoption(options, false, pythonPortalUiMessageRecords);
+}
+
+/**
  * @lang zh-CN 非显式IA的导航单独评估实际导航标签，不把旧Portal正文声称为全量双语。
  * @lang en Evaluates actual navigation labels separately outside explicit IA, without claiming complete bilingual legacy Portal content.
  * @param options <lang><zh-CN>显式界面语言与已验证导航。</zh-CN><en>Explicit UI locale and validated navigation.</en></lang>
@@ -340,7 +381,7 @@ export function createSiteNavigationUiLocaleAdoption(options: DocumentationPorta
  * @lang zh-CN 按真实采用范围复用评估器，导航单独范围不声明状态消息通道。
  * @lang en Reuses the evaluator for the actual adoption scope, with navigation-only scope declaring no status-message channel.
  */
-function createPortalUiLocaleAdoption(options: DocumentationPortalUiLocaleAdoptionOptions, navigationOnly: boolean): DocumentationPortalUiLocaleAdoption {
+function createPortalUiLocaleAdoption(options: DocumentationPortalUiLocaleAdoptionOptions, navigationOnly: boolean, extraRecords: readonly PortalUiMessageRecord[] = []): DocumentationPortalUiLocaleAdoption {
   // <lang><zh-CN>该公开入口也可直接调用，不能仅依赖上层渲染器已校验导航。</zh-CN><en>This public entry point is directly callable and cannot rely solely on renderer-level navigation validation.</en></lang>
   if (options.siteNavigation !== undefined) assertDocumentationSiteNavigation(options.siteNavigation);
   // <lang><zh-CN>profile/surface identity 必须精确匹配 owner registry，避免稳定 ID 退化为任意调用者文本。</zh-CN><en>Profile/surface identity must exactly match the owner registry so stable IDs cannot degrade into arbitrary caller text.</en></lang>
@@ -354,7 +395,7 @@ function createPortalUiLocaleAdoption(options: DocumentationPortalUiLocaleAdopti
     );
   }
   // <lang><zh-CN>新增标签来自本次实际导航，未采用导航的调用保留原消息和评估计数。</zh-CN><en>Additional labels come from this invocation's actual navigation; callers without navigation retain their original messages and evaluation counts.</en></lang>
-  const records = [...(navigationOnly ? [] : portalUiMessageRecords), ...(options.siteNavigation ? createSiteNavigationUiMessages(options.siteNavigation) : [])];
+  const records = [...(navigationOnly ? [] : portalUiMessageRecords), ...extraRecords, ...(options.siteNavigation ? createSiteNavigationUiMessages(options.siteNavigation) : [])];
   // <lang><zh-CN>定义与 bundle 从同一 owner registry 投影，但 placeholder 集合仍由显式记录声明。</zh-CN><en>Definitions and bundles project from one owner registry, while placeholder sets remain explicit registry facts.</en></lang>
   const messages: DocumentationUiLocaleMessageDefinition[] = records.map((record) => ({
     messageId: record.id,

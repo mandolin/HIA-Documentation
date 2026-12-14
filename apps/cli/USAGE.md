@@ -35,6 +35,12 @@ the artifact and `--locale` determine content language. Set
 source roots. The Portal distinguishes published line links, known comment
 positions, and file-only positions.
 
+## Python project reading
+
+中文。将 Python 提取器产出的 HIA 文档作为项目清单中的 `hia-document`，并加入同一作用域的 `doc-source-map@1.1.0`。split-site 的语言入口使用同一条目地址身份。转导出链接到同作用域且已收录的定义。要生成源码阅读入口，启用 `docs.source`，将 `publicAssetPolicy` 设为 `explicit-public`，并以 `localRoot` 指向可公开的源码目录。每个打开链接只发布该位置所在行。缺少授权或有效工件时，页面只显示已有位置或缺失状态。
+
+English. Add the Python extractor's HIA document and corresponding `doc-source-map@1.1.0` to the project manifest under the same scope. Language-specific split-site pages retain the same entry identity. A re-export links to its documented definition within that scope. To publish source links, enable `docs.source`, set `publicAssetPolicy` to `explicit-public`, and point `localRoot` to the source directory approved for publication. Each link exposes only its anchored line. With missing authorization or evidence, the page displays the available coordinates or the missing-location state.
+
 ## Large project builds
 
 ### Optional website navigation

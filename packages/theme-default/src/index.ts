@@ -1148,6 +1148,18 @@ details > summary:focus-visible,
 .hia-java-summary-origin { padding: .55rem .75rem; border-inline-start: 3px solid var(--hia-accent); background: color-mix(in srgb, var(--hia-accent) 9%, transparent); overflow-wrap: anywhere; }
 .hia-java-summary-origin strong { margin-inline-end: .35rem; }
 
+/* <lang><zh-CN>Python 使用已确认 B2 尺寸；图标与角色文案单独呈现。</zh-CN><en>Python keeps the confirmed B2 metrics and adds language-specific icons and labels.</en></lang> */
+.hia-project-tree-icon[data-hia-tree-symbol="python-package"]::before { content: "P"; }
+.hia-project-tree-icon[data-hia-tree-symbol="python-module"]::before { content: "M"; }
+.hia-project-tree-icon[data-hia-tree-symbol="python-class"]::before { content: "C"; }
+.hia-project-tree-icon[data-hia-tree-symbol="python-re-export"]::before { content: "↪"; }
+.hia-project-tree-icon[data-hia-tree-symbol="python-method"]::before { content: "m"; }
+[data-hia-python-export] dl, [data-hia-python-source] dl { display: grid; grid-template-columns: minmax(5.1rem, .24fr) minmax(0, 1fr); gap: .4rem .75rem; margin: .4rem 0; }
+[data-hia-python-export] dd, [data-hia-python-source] dd { margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
+[data-hia-python-source] { padding: .8rem; border: 1px solid var(--hia-border); border-radius: 9px; background: var(--hia-surface); }
+[data-hia-python-source] > p:first-child { margin: 0; font-weight: 650; }
+[data-hia-site-navigation] [data-hia-source-locale] { display: none; }
+
 .hia-project-tree-icon[data-hia-tree-symbol="dotnet:m"] {
   background: light-dark(#ede7fa, #372854);
   color: light-dark(#57349a, #e1caff);

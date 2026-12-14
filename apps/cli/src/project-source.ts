@@ -47,6 +47,19 @@ export async function prepareProjectSourcePresentation(projectInput: RenderProje
   const state: SourceReadState = { cache: new Map(), cacheBytes: 0, diagnostics: [], counted: new WeakSet(), preparedBytes: 0 };
   // <lang><zh-CN>逐个await提供读入背压；不会一次启动数千个相同或不同文件的读取。</zh-CN><en>Await each entry for read-side backpressure instead of launching thousands of same/different-file reads.</en></lang>
   for (const entry of projectInput.entries) {
+    if (entry.pythonReading) {
+      // <lang><zh-CN>Python 只读地图指出的一行，不从普通定义位置扩大读取窗口。每个点走现有真实路径与正文预算。</zh-CN><en>Read only each mapped Python line rather than widening a bare locator; reuse real-path checks and existing body budgets.</en></lang>
+      const points: NonNullable<NonNullable<RenderProjectEntry["pythonReading"]>["points"]> = [];
+      for (const point of entry.pythonReading.points ?? []) {
+        const { preview: _previous, ...locator } = point;
+        const endpoint = { line: point.line };
+        const preview = authorized && state.diagnostics.length === 0 && (presentation === "link" || presentation === "fetch")
+          ? await readProjectSourcePreview(localRoot, point.path, { start: endpoint, end: endpoint }, 1, state) : undefined;
+        points.push({ ...locator, ...(preview?.content && !preview.content.includes("\uFFFD") && reservePreparedPreview(state, preview) ? { preview } : {}) });
+      }
+      entries.push({ ...entry, pythonReading: { ...entry.pythonReading, points } });
+      continue;
+    }
     if (!entry.source) { entries.push(entry); continue; }
     // <lang><zh-CN>读取结果仅属于当前条目，缓存命中和后续成功不能继承前一失败。</zh-CN><en>Read outcomes belong to this entry alone; cache hits and subsequent successes must not inherit prior failures.</en></lang>
     delete state.readFailure;

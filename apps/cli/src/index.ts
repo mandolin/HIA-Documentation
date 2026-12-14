@@ -1661,7 +1661,8 @@ async function aggregateProjectDocs(
         continue;
       }
 
-      entries.push(...document.symbols.map((symbol, index) => hiaSymbolToProjectEntry(symbol, document, input, index, diagnostics)));
+      const documentKey = pythonDocumentKey(inputPath);
+      entries.push(...document.symbols.map((symbol, index) => hiaSymbolToProjectEntry(symbol, document, input, index, diagnostics, undefined, documentKey)));
       // <lang><zh-CN>覆盖警告属于输入文档；未解析的路由没有可承载诊断的符号条目。</zh-CN><en>Coverage warnings belong to the document because an unresolved route has no symbol entry.</en></lang>
       if (input.domain === "dotnet" || document.symbols.some(symbol => symbol.kind.startsWith("aspnet-"))) {
         diagnostics.push(...readDotNetRouteCoverage(document));
@@ -1802,7 +1803,7 @@ function dedupeProjectEntries(entries: RenderProjectEntry[], diagnostics: HiaDia
     const previous = seenSymbolKeys.get(key);
     if (previous) {
       // <lang><zh-CN>来源和正文都属于规范声明证据，输入路径/导航标签不决定正文优先级。</zh-CN><en>Origins and prose are canonical declaration evidence; input paths and navigation labels do not determine content precedence.</en></lang>
-      const projection = (item: RenderProjectEntry) => [item.name, item.kind, item.signature, item.summary, item.i18n, item.hierarchy, item.source, item.sourceCommentProjection];
+      const projection = (item: RenderProjectEntry) => [item.name, item.kind, item.signature, item.summary, item.i18n, item.hierarchy, item.source, item.sourceCommentProjection, item.pythonReading?.qualifiedName, item.pythonReading?.targetSymbolId];
       // <lang><zh-CN>同一输入可重复引用；独立输入还须有相同实际来源坐标，正文相同不足以证明同一声明。</zh-CN><en>The same input can be referenced repeatedly; independent inputs additionally require identical actual source coordinates, since equal prose alone does not establish one declaration.</en></lang>
       const sameInput = previous.input?.kind === entry.input?.kind && previous.input?.path === entry.input?.path;
       const sameDeclaration = Boolean(previous.source?.path && previous.source.range?.start.line && isDeepStrictEqual(previous.source, entry.source));
@@ -2495,9 +2496,11 @@ function hiaSymbolToProjectEntry(
   input: ProjectManifestInput,
   index: number,
   diagnostics: HiaDiagnostic[],
-  fallbackView?: RenderProjectView
+  fallbackView?: RenderProjectView,
+  documentKey?: string
 ): RenderProjectEntry {
   const sourceRef = createProjectSourceFromHiaSymbol(symbol).source;
+  const python = readPythonProjectReading(symbol, documentKey);
   const java = readJavaDocProjectReading(symbol, document, index);
   // <lang><zh-CN>只有注释起点的 Java 工件最多能公开这一行。仅文件信息保存在阅读投影。</zh-CN><en>Java artifacts with only a comment start can publish at most that line. File-only facts stay in the reading projection.</en></lang>
   if (java && sourceRef?.range && !sourceRef.range.end) {
@@ -2532,6 +2535,7 @@ function hiaSymbolToProjectEntry(
     view,
     ...(dotnetReading ? { dotnetReading } : {}),
     ...(java ? { javaReading: java.reading } : {}),
+    ...(python ? { pythonReading: python } : {}),
     ...(symbol.summary ? { summary: symbol.summary } : {}),
     ...(symbol.signature ? { signature: symbol.signature } : {}),
     ...(i18n ? { i18n } : {}),
@@ -2546,6 +2550,19 @@ function hiaSymbolToProjectEntry(
     ...(hierarchy ? { hierarchy } : {}),
     ...(input.semanticPath ? { semanticPath: input.semanticPath } : {})
   };
+}
+
+/** @lang zh-CN 为文档内绑定生成不含可公开路径文本的临时身份。 @lang en Hash the runtime document path for private same-document joins. */
+function pythonDocumentKey(file: string): string {
+  return createHash("sha256").update(path.resolve(file)).digest("hex");
+}
+
+/** @lang zh-CN 从现行 PythonDoc 工件取显式名称与转导出目标。 @lang en Read explicit names and export targets from existing PythonDoc artifacts. */
+function readPythonProjectReading(symbol: HiaSymbol, documentKey: string | undefined): RenderProjectEntry["pythonReading"] {
+  if (symbol.metadata?.language !== "python" || !symbol.kind.startsWith("python-")) return undefined;
+  const qualifiedName = stringValue(symbol.metadata.qualifiedName) ?? stringValue(symbol.longname) ?? symbol.name;
+  const target = symbol.kind === "python-re-export" ? stringValue(symbol.metadata.canonicalSymbolId) : undefined;
+  return { qualifiedName, ...(documentKey ? { documentKey } : {}), ...(target ? { targetSymbolId: target } : {}) };
 }
 
 /**
@@ -2749,14 +2766,20 @@ function linkProjectEntriesWithDocSourceMaps(
         entry.kind, undefined, match.sourceMap.input.input.domain, entry.view
       ) === entry.view)
     ) : [];
-    const firstMatch = matches[0];
+    // <lang><zh-CN>未限定 Python 来源必须引用当前文档的实际产物；同名地图不能借用文件。</zh-CN><en>An unscoped Python map must reference the actual document artifact, never another same-named file.</en></lang>
+    const ownedMatches = entry.pythonReading?.documentKey ? matches.filter(({ entry: mapped, sourceMap }) =>
+      mapped.artifactLinks.some(link => link.path && link.selector === entry.symbolId
+        && pythonDocumentKey(path.resolve(path.dirname(path.resolve(sourceMap.input.baseDir, sourceMap.input.input.path ?? "")), link.path))
+          === entry.pythonReading!.documentKey)
+    ) : matches;
+    const firstMatch = ownedMatches[0];
 
     if (!firstMatch) {
       return entry;
     }
 
     // <lang><zh-CN>同作用域/原生ID存在多个视图时，中性地图没有足够证据挑选目标视图。</zh-CN><en>A neutral map cannot choose a target when one scope/native ID occurs in multiple views.</en></lang>
-    const crossesViews = entry.identityScope && matches.some((match) => !match.sourceMap.input.input.domain || match.sourceMap.input.input.domain === "other")
+    const crossesViews = entry.identityScope && ownedMatches.some((match) => !match.sourceMap.input.input.domain || match.sourceMap.input.input.domain === "other")
       && entries.some((candidate) => candidate.identityScope === entry.identityScope && candidate.symbolId === entry.symbolId && candidate.view !== entry.view);
     if (crossesViews) {
       diagnostics.push(createCliDiagnostic("HIA_CLI_PROJECT_SOURCE_MAP_AMBIGUOUS", "Scoped maps require an explicit domain for symbols present in multiple views.", "error", "project.inputs"));
@@ -2764,7 +2787,7 @@ function linkProjectEntriesWithDocSourceMaps(
     }
 
     // <lang><zh-CN>新作用域必须给出同一份来源及产物证据；旧地图保留原优先规则。</zh-CN><en>Scoped matches must agree on source and artifact evidence; legacy maps retain their original precedence.</en></lang>
-    if (entry.identityScope && matches.some((match) => !isDeepStrictEqual(
+    if ((entry.identityScope || entry.pythonReading) && ownedMatches.some((match) => !isDeepStrictEqual(
       [match.entry.sourceLinks, match.entry.artifactLinks],
       [firstMatch.entry.sourceLinks, firstMatch.entry.artifactLinks]
     ))) {
@@ -2774,9 +2797,12 @@ function linkProjectEntriesWithDocSourceMaps(
 
     const sourceLink = firstMatch.entry.sourceLinks[0];
     const artifactLink = firstMatch.entry.artifactLinks[0];
+    const points = entry.pythonReading && firstMatch.sourceMap.index.status === "available"
+      && firstMatch.sourceMap.index.contractVersion === "1.1.0" ? readPythonMapPoints(firstMatch.entry) : [];
 
     return {
       ...entry,
+      ...(entry.pythonReading && points.length ? { pythonReading: { ...entry.pythonReading, points } } : {}),
       docSourceMap: {
         path: firstMatch.sourceMap.input.input.path ?? "",
         entryId: firstMatch.entry.id,
@@ -2807,6 +2833,28 @@ function profileFromArtifact(artifact: Record<string, unknown>): RenderProjectPr
     profileId,
     ...(profileVersion ? { profileVersion } : {})
   };
+}
+
+/** @lang zh-CN 只投影 PythonDoc 精确地图中有明确角色及安全路径的已知点。 @lang en Project only explicit PythonDoc source roles and safe locators from the precise map. */
+function readPythonMapPoints(mapped: DocSourceMapIndexedEntry): NonNullable<NonNullable<RenderProjectEntry["pythonReading"]>["points"]> {
+  const roles = {
+    "python-ast-re-export": "re-export", "python-ast-declaration": "definition",
+    "python-ast-docstring": "docstring", "python-ast-decorator": "decorator"
+  } as const;
+  const points = new Map<string, NonNullable<NonNullable<RenderProjectEntry["pythonReading"]>["points"]>[number]>();
+  for (const link of mapped.sourceLinks) {
+    const detail = link.rangeSourceDetail;
+    const start = link.range?.start;
+    const file = link.path;
+    if (!detail || !Object.hasOwn(roles, detail) || !file?.endsWith(".py")
+      || /[:\\\u0000-\u001f]/u.test(file) || file.split("/").some(part => !part || part === "." || part === "..")
+      || link.language !== "python" || link.rangeSource !== "parser" || link.confidence !== "high"
+      || link.rangeConvention?.columnUnit !== "unicode-code-point" || link.rangeConvention.endBoundary !== "exclusive"
+      || !start?.column || !Number.isSafeInteger(start.line) || start.line < 1 || !Number.isSafeInteger(start.column) || start.column < 1) continue;
+    const role = roles[detail as keyof typeof roles];
+    points.set(JSON.stringify([role, file, start.line, start.column]), { role, path: file, line: start.line, column: start.column });
+  }
+  return [...points.values()].sort((left, right) => Number(right.role === "re-export") - Number(left.role === "re-export"));
 }
 
 /**

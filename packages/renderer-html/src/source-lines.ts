@@ -41,11 +41,19 @@ export function renderSourceLines(content: string, startLine = 1, anchors = fals
  * @param returnLinks <lang><zh-CN>经构建器验证的同源条目链接。</zh-CN><en>Builder-validated same-origin entry links.</en></lang>
  * @returns <lang><zh-CN>完整HTML；CSP禁止脚本/外部请求，长行局部滚动。</zh-CN><en>Complete HTML with CSP blocking scripts/external requests and local scrolling for long lines.</en></lang>
  */
-export function renderPublicSourcePage(content: string, sourcePath: string, startLine: number, returnLinks: readonly string[] = []): string {
+export function renderPublicSourcePage(content: string, sourcePath: string, startLine: number, returnLinks: readonly string[] = [], reading?: {
+  locale: "zh-CN" | "en";
+  alternateHref: string;
+}): string {
+  // <lang><zh-CN>本地化查看器仍复用真实锚点、同源返回与现有源页面安全策略。</zh-CN><en>Localized viewers retain native anchors, same-origin return and the source page security policy.</en></lang>
+  const locale = reading?.locale ?? "en";
+  const returnLabel = reading ? locale === "zh-CN" ? "返回条目" : "Back to entry" : "返回条目 / Back to entry";
+  const localeLink = reading ? '<a data-hia-source-locale href="' + escape(reading.alternateHref) + '" lang="'
+    + (locale === "zh-CN" ? 'en">English' : 'zh-CN">简体中文') + '</a>' : "";
   const links = returnLinks.map((href, index) =>
-    `<a href="${escape(href)}">${returnLinks.length > 1 ? `${index + 1}. ` : ""}返回条目 / Back to entry</a>`).join(" ");
-  const navigation = links ? `<nav aria-label="返回条目 / Back to entry">${links}</nav>` : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(sourcePath)} · Source / 源码</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/hia-default.css"><style>${LINE_STYLE}body{margin:0;padding:clamp(1rem,3vw,2rem)}main{max-width:70rem;margin:auto;padding:1rem;background:var(--hia-bg,#fff);border:1px solid var(--hia-border,#ac9474);border-radius:.7rem}h1{font-size:1.35rem;overflow-wrap:break-word}pre{overflow:auto;padding:1rem;line-height:1.6}</style></head><body><main><h1>${escape(sourcePath)} · Source / 源码</h1>${navigation}<pre class="hia-source-code"><code>${renderSourceLines(content, startLine, true, "stylesheet")}</code></pre></main></body></html>`;
+    `<a href="${escape(href)}">${returnLinks.length > 1 ? `${index + 1}. ` : ""}${returnLabel}</a>`).join(" ");
+  const navigation = links || localeLink ? `<nav aria-label="${returnLabel}">${links}${localeLink ? " " + localeLink : ""}</nav>` : "";
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(sourcePath)} · Source / 源码</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/hia-default.css"><style>${LINE_STYLE}body{margin:0;padding:clamp(1rem,3vw,2rem)}main{max-width:70rem;margin:auto;padding:1rem;background:var(--hia-bg,#fff);border:1px solid var(--hia-border,#ac9474);border-radius:.7rem}h1{font-size:1.35rem;overflow-wrap:break-word}pre{overflow:auto;padding:1rem;line-height:1.6}</style></head><body><main><h1>${escape(sourcePath)} · Source / 源码</h1>${navigation}<pre class="hia-source-code"><code>${renderSourceLines(content, startLine, true, "stylesheet")}</code></pre></main></body></html>`;
 }
 
 /** @lang zh-CN 转义文本/属性的HTML特殊字符，不解释源码。 @lang en Escapes HTML-special characters in text/attributes without interpreting source. */

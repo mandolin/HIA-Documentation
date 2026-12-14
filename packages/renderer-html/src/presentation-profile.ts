@@ -94,6 +94,8 @@ export interface PortalPresentationSourceInput {
    * @lang en Builder-supplied same-origin entry return link for a published viewer.
    */
   returnHref?: string;
+  /** @lang zh-CN 已生成的两种语言的源码返回目标。 @lang en Already generated entry-return destinations per viewer locale. */
+  viewerLocales?: Record<"zh-CN" | "en", string>;
 }
 
 /**
@@ -205,6 +207,8 @@ export interface PortalPreparedSourceAsset {
    * @lang en Optional same-origin source page/line anchor; fetch still uses relativeUrl plain text.
    */
   linkUrl?: string;
+  /** @lang zh-CN 已生成的本地语言源码链接，不进入中性契约。 @lang en Generated localized links stay out of the neutral contract. */
+  localizedLinkUrls?: Record<"zh-CN" | "en", string>;
   /**
    * @lang zh-CN content:前缀加内容SHA-256十六进制值的修订标识。
    * @lang en Revision identifier formed from the content: prefix and the hexadecimal SHA-256 content digest.
@@ -403,6 +407,7 @@ function createPortalSourceArtifacts(
   const sourceByEntryId = new Map<string, PortalPreparedSourceAsset>();
   // <lang><zh-CN>同一公开片段被多个条目共享时合并回链，不改变内容摘要和资源路径。</zh-CN><en>Combine return links on a shared public excerpt without changing its digest or paths.</en></lang>
   const returnBySourceId = new Map<string, Set<string>>();
+  const localizedViewers = new Map<string, PortalPresentationArtifact>();
   // <lang zh-CN>缺正文可能覆盖数千 topic；只记录计数并在循环后发出一个有界诊断，避免突破 contract 的 128 项上限。</lang>
   // <lang en>A missing body can affect thousands of topics; retain only a count and emit one bounded diagnostic after the loop to stay within the contract's 128-item limit.</lang>
   let missingAuthorizedAssetCount = 0;
@@ -444,7 +449,7 @@ function createPortalSourceArtifacts(
       returnBySourceId.set(sourceId, links);
     }
     if (existing) {
-      sourceByEntryId.set(source.entryId, existing.projection);
+      sourceByEntryId.set(source.entryId, withLocalizedSourceViewer(existing.projection, source, content, localizedViewers));
       continue;
     }
 
@@ -490,11 +495,12 @@ function createPortalSourceArtifacts(
       asset,
       projection,
       contentHash,
+
       ...(artifact ? { artifact } : {}),
       // <lang><zh-CN>查看页正文只在写入者读取contents时纯函数生成，不在bundle阶段把所有行号HTML驻留内存。</zh-CN><en>Viewer bodies are generated purely when writers read contents, avoiding retention of every line-numbered HTML page during bundle preparation.</en></lang>
       ...(mode === "fetch" || mode === "link" ? { viewer: { path: viewerPath, get contents() { return renderPublicSourcePage(content, source.sourcePath, firstLine, [...(returnBySourceId.get(sourceId) ?? [])]); }, contentType: "text/html; charset=utf-8", role: "asset" as const } } : {})
     });
-    sourceByEntryId.set(source.entryId, projection);
+    sourceByEntryId.set(source.entryId, withLocalizedSourceViewer(projection, source, content, localizedViewers));
   }
 
   if (missingAuthorizedAssetCount > 0) {
@@ -512,6 +518,7 @@ function createPortalSourceArtifacts(
   const sourceArtifacts = [...new Map(
     records.flatMap(({ artifact, viewer }) => [...(artifact ? [[artifact.path, artifact] as const] : []), ...(viewer ? [[viewer.path, viewer] as const] : [])])
   ).values()];
+  sourceArtifacts.push(...localizedViewers.values());
   const gitAttributes = sourceArtifacts.length > 0
     ? [{ path: ".gitattributes", contents: PORTAL_PUBLIC_SOURCE_GITATTRIBUTES, contentType: "text/plain; charset=utf-8", role: "asset" as const }]
     : [];
@@ -521,6 +528,42 @@ function createPortalSourceArtifacts(
     assets: records.map(({ asset }) => asset),
     artifacts: [...gitAttributes, ...sourceArtifacts]
   };
+}
+
+/**
+ * @lang zh-CN 保存调用方的语言及原条目返回路径。即使正文逐字相同，来自各条目的源码页也能原生返回各自条目。
+ * @lang en Bind each viewer to the caller's localized return path so shared source text still returns to the entry that opened it.
+ */
+function withLocalizedSourceViewer(
+  projection: PortalPreparedSourceAsset,
+  source: PortalPresentationSourceInput,
+  content: string,
+  viewers: Map<string, PortalPresentationArtifact>
+): PortalPreparedSourceAsset {
+  const returns = source.viewerLocales;
+  const allowed = /^\.\.\/(?:index\.html|pages\/(?:(?:zh-CN|en)\/)?[A-Za-z0-9_.-]+\.html)#[A-Za-z0-9_.%~!-]+$/u;
+  if (!projection.linkUrl || !returns || !allowed.test(returns.en) || !allowed.test(returns["zh-CN"])) return projection;
+  // <lang><zh-CN>仅查看页区分返回地址，片段正文和原中性资源仍按内容去重。</zh-CN><en>Only viewer pages are keyed by return address; plain text and neutral source assets still share their content identity.</en></lang>
+  const firstLine = source.startLine ?? 1;
+  const anchor = "#L" + firstLine;
+  const key = digestHex("sha256", JSON.stringify([projection.linkUrl, returns.en, returns["zh-CN"]]));
+  const file = (locale: "zh-CN" | "en") => key + ".L" + firstLine + "." + locale + ".html";
+  const localizedLinkUrls = { en: "", "zh-CN": "" };
+  for (const locale of ["zh-CN", "en"] as const) {
+    const path = PORTAL_PUBLIC_SOURCE_DIRECTORY + "/" + file(locale);
+    localizedLinkUrls[locale] = path + anchor;
+    if (viewers.has(path)) continue;
+    const alternate = locale === "en" ? "zh-CN" : "en";
+    const alternateHref = "./" + file(alternate) + anchor;
+    const returnHref = returns[locale];
+    viewers.set(path, {
+      path, role: "asset", contentType: "text/html; charset=utf-8",
+      get contents() {
+        return renderPublicSourcePage(content, source.sourcePath, firstLine, [returnHref], { locale, alternateHref });
+      }
+    });
+  }
+  return { ...projection, localizedLinkUrls };
 }
 
 /**

@@ -14589,6 +14589,11 @@
               "type": "string"
             },
             {
+              "name": "localizedLinkUrls",
+              "optional": true,
+              "type": "Record<\"zh-CN\" | \"en\", string>"
+            },
+            {
               "name": "revision",
               "optional": false,
               "type": "string"
@@ -14600,7 +14605,7 @@
             }
           ],
           "declarationFingerprints": [
-            "0ef3aa0864d939b87b9fa8cd48cf476dd75c41c5867520d06ba8b98d8d08aa33"
+            "262fb81ea8d0eb9476c253bca238935cfbf2e5703749c09a2edee680ede184e0"
           ]
         },
         {
@@ -14761,10 +14766,15 @@
               "name": "returnHref",
               "optional": true,
               "type": "string"
+            },
+            {
+              "name": "viewerLocales",
+              "optional": true,
+              "type": "Record<\"zh-CN\" | \"en\", string>"
             }
           ],
           "declarationFingerprints": [
-            "30c9dacc632626d806f295f9af6b87374833f629b80679755a1c4fbc8285b78f"
+            "0c07bb97c98d44a7940220e9c9859f9c1a57f8c4b0683981b8fa977d9baa25ab"
           ]
         },
         {
@@ -15291,6 +15301,11 @@
               "type": "DocumentationPortalSemanticPathSegment[]"
             },
             {
+              "name": "pythonReading",
+              "optional": true,
+              "type": "PythonProjectReading"
+            },
+            {
               "name": "javaReading",
               "optional": true,
               "type": "{\n    unnamedModule?: boolean;\n    referenceIds?: string[];\n    summaryOrigin?: string;\n    typeRelations?: Array<{\n        kind: \"base\" | \"interface\";\n        label: string;\n        targetSymbolId?: string;\n    }>;\n    sourceFile?: string;\n    declaration?: string;\n    diagnostics?: Array<{\n        code: string;\n        line?: number;\n        column?: number;\n    }>;\n}"
@@ -15302,7 +15317,7 @@
             }
           ],
           "declarationFingerprints": [
-            "a3765d44bdadaeba243ee1b9b1c2e6ad7569cebc3c42bcae6fa3bfcbb7769e5b"
+            "b6bb704847723f5be49ce7c0c378af904ac7c3cab76f621a7369e16cd99bc852"
           ]
         },
         {
@@ -19710,7 +19725,7 @@
           "signatures": [],
           "fields": [],
           "declarationFingerprints": [
-            "aec3cea04e76e8ca86ce4564121fc9a3fa24610fb2d00b42fb4777b5ff467ede"
+            "bf3a572c0641588ec99908315a6d05bc9db322421dd5db37b468e4d591bd0bb0"
           ]
         },
         {

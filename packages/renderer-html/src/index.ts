@@ -1,5 +1,6 @@
 import { prepareProjectRouteHistory, PROJECT_ROUTE_HISTORY_SCRIPT, type DocumentationProjectRouteHistory, type DocumentationProjectRouteHistoryPath } from "./route-history.js";
 import { renderSourceLines } from "./source-lines.js";
+import { collectPythonNavigationTree, indexPythonReading, pythonPointAssetKey, pythonTreeKind, PYTHON_KIND_LABELS, PYTHON_SOURCE_LABELS, type PythonProjectReading } from "./python-reading.js";
 import { assertDocumentationSiteNavigation, type DocumentationSiteNavigation } from "./site-navigation.js";
 import { withSiteNavigation } from "./site-navigation-chrome.js";
 import {
@@ -67,6 +68,7 @@ import {
   DOCUMENTATION_PORTAL_UI_CATALOG_LOCALES,
   createDocumentationPortalUiLocaleAdoption,
   createDotNetSourceReaderFallback,
+  createPythonPortalUiLocaleAdoption,
   createSiteNavigationUiLocaleAdoption,
   resolveDocumentationPortalUiMessage,
   type DocumentationPortalUiLocaleAdoption
@@ -997,6 +999,8 @@ export interface RenderProjectEntry {
    * @lang zh-CN 仅用于生成 HTML 的领域阅读事实，不进入项目索引或授予源码读取。
    * @lang en Domain reading facts for HTML only, never serialized in the project index or used to grant source reads.
    */
+  pythonReading?: PythonProjectReading;
+  /** @lang zh-CN Java 领域阅读事实。 @lang en Java reading facts. */
   javaReading?: {
     /** 未命名是编译器证据。Unnamed status comes from the compiler. */
     unnamedModule?: boolean;
@@ -2508,6 +2512,7 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
   if (historyProjection) portalContext.routeHistory = historyProjection.history;
   portalContext.dotnetReading = indexDotNetProjectReading(normalizedProjectInput.entries);
   portalContext.javaReading = indexJavaProjectReading(normalizedProjectInput.entries);
+  portalContext.pythonReading = indexPythonReading(normalizedProjectInput.entries);
   portalContext.dotnetLinkMode = siteLayout === "single-page" ? "anchor" : "root";
   portalContext.dotnetEntries = normalizedProjectInput.entries.some(entry => entry.view === "dotnet");
   portalContext.dotnetDiagnostics = (normalizedProjectInput.diagnostics ?? []).filter(item => item.code === "DOTNETDOC_ASPNET_MINIMAL_ROUTE_UNRESOLVED");
@@ -2526,8 +2531,8 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
       topicKind: entry.kind,
       relationIds: collectProjectPresentationRelationIds(entry, normalizedProjectInput.relationGraph)
     })),
-    sources: normalizedProjectInput.entries
-      .filter((entry) => Boolean(entry.source))
+    sources: [...normalizedProjectInput.entries
+      .filter((entry) => Boolean(entry.source) && !entry.pythonReading)
       .map((entry) => ({
         entryId: entry.id,
         sourcePath: entry.source!.path,
@@ -2539,8 +2544,21 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
         ...(entry.javaReading && !portalContext.siteNavigation ? {
           returnHref: `../${siteLayout === "single-page" ? "index.html" : createProjectNoScriptPagePath(entry.id)}#${encodeURIComponent(entry.id)}`
         } : {})
-      }))
+      })), ...normalizedProjectInput.entries.flatMap(entry => (entry.pythonReading?.points ?? []).flatMap((point, index) => {
+        // <lang><zh-CN>仅用宿主已经准备的准确行生成资源，预览与定位必须完全一致。</zh-CN><en>Generate from the line already prepared by the host, requiring exact agreement between preview and locator.</en></lang>
+        if (!point.preview?.content || point.preview.range?.start.line !== point.line
+          || point.preview.range.end?.line !== point.line || /[\r\n]/u.test(point.preview.content)) return [];
+        const anchor = "#"+encodeURIComponent(entry.id + "--source");
+        const back = (locale: DocumentationPortalUiLocale) => "../" + (siteLayout === "single-page" ? "index.html" : createProjectLocalizedNoScriptPagePath(entry.id, locale)) + anchor;
+        return [{
+          entryId: pythonPointAssetKey(entry.id, index), sourcePath: point.path,
+          content: point.preview.content, startLine: point.line, endLine: point.line,
+          ...(entry.docSourceMap?.entryId ? { sourceMapId: entry.docSourceMap.entryId } : {}),
+          viewerLocales: { "zh-CN": back("zh-CN"), en: back("en") }
+        }];
+      }))]
   });
+  portalContext.pythonSourceAssets = presentationBundle.sourceByEntryId;
   const sourcePreparedProjectInput = applyProjectSourcePresentationPolicy(normalizedProjectInput, options, presentationBundle);
   const renderedProjectInput: RenderProjectHtmlInput = {
     ...sourcePreparedProjectInput,
@@ -2578,7 +2596,8 @@ function createProjectHtmlRenderPlan(projectInput: RenderProjectHtmlInput, optio
       id: entry.id,
       name: entry.javaReading ? javaProjectLabel(entry, portalContext.uiLocale) : formatDotNetProjectReadingName(entry),
       page: portalContext.uiLocaleAdoption ? createProjectLocalizedNoScriptPagePath(entry.id, portalContext.uiLocale) : createProjectNoScriptPagePath(entry.id),
-      ...(portalContext.uiLocaleAdoption ? { localePages: { "zh-CN": createProjectLocalizedNoScriptPagePath(entry.id, "zh-CN"), en: createProjectLocalizedNoScriptPagePath(entry.id, "en") } } : {}),
+      ...(siteLayout === "split-site" && (portalContext.uiLocaleAdoption || entry.pythonReading)
+        ? { localePages: { "zh-CN": createProjectLocalizedNoScriptPagePath(entry.id, "zh-CN"), en: createProjectLocalizedNoScriptPagePath(entry.id, "en") } } : {}),
       ...(entry.source?.publicAsset?.linkUrl ? { sourceUrl: entry.source.publicAsset.linkUrl } : {})
     })), Object.keys(options.theme?.colors ?? {}), Boolean(portalContext.routeHistory)) : produceFiles(),
     diagnostics: renderedProjectInput.diagnostics ?? [],
@@ -2622,6 +2641,10 @@ interface RenderProjectPortalContext {
    * @lang en Document-scoped Java reading index.
    */
   javaReading?: ReturnType<typeof indexJavaProjectReading>;
+  /** @lang zh-CN 仅保留本次渲染的 Python 已证阅读索引与源码资产。 @lang en Keep only this render's verified Python reading index and source assets. */
+  pythonReading?: ReturnType<typeof indexPythonReading>;
+  pythonSourceAssets?: PortalPresentationBundle["sourceByEntryId"];
+  staticResourcePrefix?: string;
   /** 区分内联、交互根及同目录静态页面。Distinguishes inline, interactive root and neighboring static pages. */
   dotnetLinkMode?: "anchor" | "root" | "static";
   /** 可公开的静态端点缺口。Public static endpoint coverage gaps. */
@@ -2736,7 +2759,7 @@ function resolveProjectPortalContext(
 
   // <lang><zh-CN>只有显式 IA surface 构造 W-P123 report；legacy P3/single-page 不伪报 completeness。</zh-CN><en>Only explicit-IA surfaces build a W-P123 report; legacy P3/single-page output does not claim completeness.</en></lang>
   const uiLocaleAdoption = explicitInformationArchitecture
-    ? createDocumentationPortalUiLocaleAdoption({
+    ? (projectInput.entries.some(entry => entry.pythonReading) ? createPythonPortalUiLocaleAdoption : createDocumentationPortalUiLocaleAdoption)({
         contentLocale: localeModel.selectedLocale,
         contentLocales: localeModel.locales,
         defaultUiLocale: uiLocale,
@@ -3383,7 +3406,7 @@ function* createProjectSplitSiteFiles(
       contentType: "text/html; charset=utf-8",
       role: "entry"
     });
-    if (portalContext.uiLocaleAdoption) {
+    if (portalContext.uiLocaleAdoption || entry.pythonReading) {
       for (const uiLocale of DOCUMENTATION_PORTAL_UI_CATALOG_LOCALES) {
         const localizedContext = withProjectUiLocale(noScriptContext, uiLocale);
         files.push({
@@ -4121,28 +4144,31 @@ function renderProjectNoScriptEntryHtml(
   localizedRoute = false
 ): string {
   const informationArchitecture = portalContext.informationArchitecture;
+  // <lang><zh-CN>Python 静态语言链接换到同一条目并选择其对应正文语言；其它领域仍保留独立正文选择语义。</zh-CN><en>Python static locale links retain the entry and select corresponding prose; other domains retain independent content locale selection.</en></lang>
+  const contentLocale = localizedRoute && entry.pythonReading ? portalContext.uiLocale : localeModel.selectedLocale;
+  if (entry.pythonReading) portalContext = { ...portalContext, staticResourcePrefix: localizedRoute ? "../../" : "../" };
   const article = informationArchitecture
     ? renderProjectSemanticTopic(
         entry,
         projectInput,
         localeModel.locales,
-        localeModel.selectedLocale,
+        contentLocale,
         portalContext,
         informationArchitecture.memberPlacement === "with-parent"
       )
-    : renderProjectEntry(entry, localeModel.locales, localeModel.selectedLocale, portalContext);
-  const documentLocale = portalContext.uiLocaleAdoption || entry.javaReading ? portalContext.uiLocale : localeModel.selectedLocale;
-  const pageIndexPath = "./index.html";
+    : renderProjectEntry(entry, localeModel.locales, contentLocale, portalContext);
+  const documentLocale = portalContext.uiLocaleAdoption || entry.javaReading || entry.pythonReading ? portalContext.uiLocale : localeModel.selectedLocale;
+  const pageIndexPath = localizedRoute && !portalContext.uiLocaleAdoption ? "../index.html" : "./index.html";
   const interactivePath = localizedRoute ? "../../index.html" : "../index.html";
   const stylesheetPath = localizedRoute ? "../../assets/hia-default.css" : "../assets/hia-default.css";
-  const alternateLinks = portalContext.uiLocaleAdoption
+  const alternateLinks = portalContext.uiLocaleAdoption || entry.pythonReading
     ? DOCUMENTATION_PORTAL_UI_CATALOG_LOCALES
         .filter((locale) => locale !== portalContext.uiLocale)
         .map((locale) => {
           const path = localizedRoute
             ? `../${locale}/${stableProjectArtifactName(entry.id)}.html`
             : `./${locale}/${stableProjectArtifactName(entry.id)}.html`;
-          const label = resolveProjectUiPlainText(portalContext, "portal.noscript.localealternate", { locale }, locale);
+          const label = resolveProjectUiPlainText(portalContext, "portal.noscript.localealternate", { locale }, locale === "en" ? "English" : "简体中文");
           return `<a href="${escapeHtml(path)}" lang="${escapeHtml(locale)}">${escapeHtml(label)}</a>`;
         })
         .join(" · ")
@@ -4158,7 +4184,7 @@ function renderProjectNoScriptEntryHtml(
     "<body><div class=\"hia-shell hia-project-shell\"><aside class=\"hia-sidebar\">",
     `<h1>${escapeHtml(projectInput.project.title ?? projectInput.project.name)}</h1>`,
     `<p><a href="${pageIndexPath}">${renderProjectUiMessage(portalContext, "portal.noscript.pageindex", {}, "Page index / 页面索引")}</a></p><p><a href="${escapeHtml(interactivePath)}">${renderProjectUiMessage(portalContext, "portal.noscript.interactive", {}, "Interactive site / 交互站点")}</a></p>`,
-    entry.javaReading ? renderJavaStaticDirectory(entry, portalContext) : "",
+    entry.pythonReading ? renderPythonStaticDirectory(entry, portalContext) : entry.javaReading ? renderJavaStaticDirectory(entry, portalContext) : "",
     alternateLinks ? `<p>${alternateLinks}</p>` : "",
     `<p>${renderProjectUiMessage(portalContext, "portal.theme.skinlabel", {}, "Skin")}：${renderProjectUiMessage(portalContext, skinMessageId, {}, getPortalThemeSkinLabel(portalContext.theme.skinId))} · ${renderProjectUiMessage(portalContext, "portal.theme.schemelabel", {}, "Scheme")}：${renderProjectUiMessage(portalContext, schemeMessageId, {}, getPortalThemeSchemeLabel(portalContext.theme.scheme))}</p>`,
     "</aside><main class=\"hia-main hia-project-main\">",
@@ -4445,8 +4471,10 @@ function renderProjectSplitSiteScript(
     "    for (const node of root.querySelectorAll('[data-hia-ui-placeholder]')) node.setAttribute('placeholder', uiMessage(node.getAttribute('data-hia-ui-placeholder')));",
     "    for (const node of root.querySelectorAll('[data-hia-ui-aria]')) node.setAttribute('aria-label', uiMessage(node.getAttribute('data-hia-ui-aria')));",
     // <lang><zh-CN>导航href只能来自首写前验证的两语言数据；UI切换不猜测URL或变更正文语言。</zh-CN><en>Navigation hrefs come only from bilingual data validated before output; UI switching guesses no URLs and does not change content locale.</en></lang>
+    ...(portalContext.siteNavigation || portalContext.pythonReading?.roots.length ? [
+      "    for (const node of root.querySelectorAll('[data-hia-site-hrefs]')) { const targets = JSON.parse(node.getAttribute('data-hia-site-hrefs')); node.setAttribute('href', targets[selected]); }"
+    ] : []),
     ...(portalContext.siteNavigation ? [
-      "    for (const node of root.querySelectorAll('[data-hia-site-hrefs]')) { const targets = JSON.parse(node.getAttribute('data-hia-site-hrefs')); node.setAttribute('href', targets[selected]); }",
       "    for (const node of root.querySelectorAll('[data-hia-site-language]')) { const other = selected === 'en' ? 'zh-CN' : 'en'; node.lang = other; node.hreflang = other; }"
     ] : []),
     "    try { localStorage.setItem('hia-doc-portal-ui-locale', selected); } catch {}",
@@ -5066,7 +5094,13 @@ function renderProjectReadingLink(target: RenderProjectEntry | null | undefined,
     : context.dotnetLinkMode === "static" ? `./${stableProjectArtifactName(target.id)}.html`
     : context.uiLocaleAdoption ? createProjectLocalizedNoScriptPagePath(target.id, context.uiLocale)
     : createProjectNoScriptPagePath(target.id);
-  return `<a href="${escapeHtml(path + anchor)}">${name}</a>`;
+  // <lang><zh-CN>交互正文中的 Python 链接随界面语言指向已生成的同一条目；静态和页内链接保留原生地址。</zh-CN><en>Interactive Python links follow the UI locale to an already generated entry; static and in-page links retain native destinations.</en></lang>
+  const alternate = target.pythonReading && context.dotnetLinkMode === "root" && context.uiLocaleAdoption
+    ? ' data-hia-site-hrefs="' + escapeHtml(JSON.stringify({
+        en: createProjectLocalizedNoScriptPagePath(target.id, "en") + anchor,
+        "zh-CN": createProjectLocalizedNoScriptPagePath(target.id, "zh-CN") + anchor
+      })) + '"' : "";
+  return `<a href="${escapeHtml(path + anchor)}"${alternate}>${name}</a>`;
 }
 
 /**
@@ -5408,8 +5442,121 @@ function renderDotNetSummaryOrigin(entry: RenderProjectEntry, context: RenderPro
   return `<p data-hia-dotnet-summary-origin>${renderDotNetReadingLabel(context, "member.summaryorigin", "摘要继承自", "Summary inherited from")} · ${renderProjectReadingLink(provider, origin.documentationId, context, label)}</p>`;
 }
 
+/** @lang zh-CN Python 消息采用现行 Portal 界面语言，沿静态及脚本绑定共用。 @lang en Share Python labels through the existing Portal UI locale binding. */
+function pythonText(context: RenderProjectPortalContext, id: string, zh: string, en: string): string {
+  return renderProjectUiMessage(context, "portal.python." + id.replaceAll("-", ""), {}, context.uiLocale === "zh-CN" ? zh : en);
+}
+
+/** @lang zh-CN 复用现有 B2 列表，只展开当前归属链。 @lang en Reuse B2 markup, expanding only the current ownership chain. */
+function renderPythonStaticDirectory(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
+  const index = context.pythonReading;
+  if (!index) return "";
+  const expanded = new Set([entry.id]);
+  for (let owner = index.parents.get(entry.id); owner; owner = index.parents.get(owner.id)) expanded.add(owner.id);
+  const nodes = (items: RenderProjectEntry[]): string => '<ul class="hia-project-hierarchy-list">' + items.map(item => {
+    const name = escapeHtml(item.kind === "python-module" && !index.parents.has(item.id) ? item.pythonReading!.qualifiedName : item.name);
+    const kind = escapeHtml(pythonTreeKind(item));
+    const glyph = '<span class="hia-project-tree-icon" aria-hidden="true" data-hia-tree-kind="' + kind
+      + '" data-hia-tree-symbol="' + escapeHtml(item.kind) + '"></span>';
+    const badge = item.kind === "python-re-export" ? ' <small>' + pythonText(context, "kind.re-export", "转导出", "Re-export") + '</small>' : "";
+    const label = '<span class="hia-project-tree-label">' + glyph + '<span>' + name + badge + '</span></span>';
+    const children = expanded.has(item.id) ? index.children.get(item.id) : undefined;
+    const branch = Boolean(children?.length);
+    const route = "./" + stableProjectArtifactName(item.id) + ".html#" + encodeURIComponent(item.id);
+    const link = '<a class="hia-project-entry-link' + (branch ? ' hia-project-tree-open' : '') + '" href="'
+      + escapeHtml(route) + '"' + (item.id === entry.id ? ' aria-current="page"' : "") + '>' + label + '</a>';
+    return branch
+      ? '<li class="hia-project-tree-entry-branch">' + link + '<details open><summary aria-label="' + name
+        + '"><span class="hia-project-tree-chevron" aria-hidden="true"></span>' + label + '</summary>' + nodes(children!) + '</details></li>'
+      : '<li>' + link + '</li>';
+  }).join("") + "</ul>";
+  return '<nav data-hia-project-tree data-hia-python-static-tree aria-label="' + (context.uiLocale === "zh-CN" ? "Python 文档目录" : "Python documentation directory")
+    + '">' + nodes(index.roots.filter(root => root.view === entry.view)) + '</nav>';
+}
+
+/** @lang zh-CN 展示实际位置与是否有已授权静态页面。 @lang en Display actual coordinates and whether a viewer has been authorized. */
+function renderPythonLocations(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
+  const points = entry.pythonReading?.points?.length ? entry.pythonReading.points : entry.source?.range?.start.line
+    ? [{ role: "definition" as const, path: entry.source.path, line: entry.source.range.start.line, ...(entry.source.range.start.column ? { column: entry.source.range.start.column } : {}) }]
+    : [];
+  if (!points.length) return '<p data-hia-python-source="unavailable">' + pythonText(context, "unavailable", "未提供源码位置", "Source location unavailable") + '</p>';
+  let authorized = false;
+  const rows = points.map((point, index) => {
+    const caption = escapeHtml(point.path + ":" + point.line + (point.column ? ":" + point.column : ""));
+    const urls = entry.pythonReading?.points?.length ? context.pythonSourceAssets?.get(pythonPointAssetKey(entry.id, index))?.localizedLinkUrls : undefined;
+    const prefix = context.staticResourcePrefix ?? "";
+    const href = urls?.[context.uiLocale];
+    authorized ||= Boolean(href);
+    const switchable = urls && context.runtimeUiMessages !== false && context.uiLocaleAdoption
+      ? ' data-hia-site-hrefs="' + escapeHtml(JSON.stringify({ "zh-CN": prefix + urls["zh-CN"], en: prefix + urls.en })) + '"' : "";
+    const [zh, en] = PYTHON_SOURCE_LABELS[point.role];
+    return '<dt>' + pythonText(context, point.role, zh, en) + '</dt><dd>'
+      + (href ? '<a data-hia-python-source-link href="' + escapeHtml(prefix + href) + '"' + switchable + '><code>' + caption + '</code></a>' : '<code>' + caption + '</code>') + '</dd>';
+  }).join("");
+  return '<div data-hia-python-source="' + (authorized ? "authorized" : "known") + '"><p>'
+    + (authorized ? pythonText(context, "authorized", "可打开已授权源码片段", "Authorized source excerpt available")
+      : pythonText(context, "known", "已知位置 · 无源码链接", "Known location · no source link"))
+    + '</p><dl>' + rows + '</dl></div>';
+}
+
+/** @lang zh-CN 文件不变，只在通用条目内组织已确认的 Python 阅读顺序。 @lang en Organize confirmed Python reading inside existing Portal entries without changing their files. */
+function renderPythonProjectEntry(entry: RenderProjectEntry, locales: string[], selectedLocale: string, context: RenderProjectPortalContext, includeMemberBodies = false): string {
+  const index = context.pythonReading!;
+  const reading = entry.pythonReading!;
+  const text = (id: string, zh: string, en: string) => pythonText(context, id, zh, en);
+  const link = (target: RenderProjectEntry, label = target.name) => renderProjectReadingLink(target, label, context, label);
+  const target = index.lookup(entry, reading.targetSymbolId);
+  const definition = target && target !== entry && target.kind !== "python-re-export" ? target : undefined;
+  const parents: RenderProjectEntry[] = [];
+  for (let parent = index.parents.get(entry.id); parent; parent = index.parents.get(parent.id)) parents.unshift(parent);
+  const name = entry.kind === "python-module" && !parents.length ? reading.qualifiedName : entry.name;
+  const crumbs = '<nav class="hia-site-breadcrumbs" aria-label="' + (context.uiLocale === "zh-CN" ? "当前位置" : "Breadcrumb") + '">'
+    + [...parents.map(parent => link(parent)), '<span aria-current="page">' + escapeHtml(name) + '</span>'].join(' <span aria-hidden="true">/</span> ') + '</nav>';
+  const [zh, en] = PYTHON_KIND_LABELS[entry.kind] ?? ["条目", "Entry"];
+  const kind = Object.hasOwn(PYTHON_KIND_LABELS, entry.kind) ? text("kind." + entry.kind.slice(7), zh, en) : escapeHtml(context.uiLocale === "zh-CN" ? zh : en);
+  const summaryPath = entry.i18n?.fields.summary ? "summary" : getPrimaryI18nFieldPath(entry);
+  const summary = renderI18nField(entry, summaryPath, locales, selectedLocale, entry.summary);
+  // <lang><zh-CN>字段级内容继续用共用解析；完整正文放入原生折叠区，避免把标题与结构化字段冲掉。</zh-CN><en>Use shared field resolution and retain full prose in native disclosure without replacing the heading and structured fields.</en></lang>
+  const fields = { ...entry.i18n?.fields };
+  delete fields.summary;
+  delete fields.description;
+  const additional = entry.i18n ? renderAdditionalI18nFields({ kind: entry.kind, i18n: { ...entry.i18n, fields } }, locales, selectedLocale, summaryPath, context, entry.id) : "";
+  const full = summaryPath === "summary" && entry.i18n?.fields.description
+    ? '<details class="hia-project-topic-section" id="' + escapeHtml(entry.id + "--docstring") + '" data-hia-topic-section="docstring"><summary>'
+      + text("details", "完整文档字符串", "Full docstring") + '</summary>'
+      + renderI18nField(entry, "description", locales, selectedLocale) + '</details>' : "";
+  const section = (id: string, heading: string, body: string) => body
+    ? '<section class="hia-project-topic-section" id="' + escapeHtml(entry.id + "--" + id) + '" data-hia-topic-section="' + id
+      + '" tabindex="-1"><h3>' + heading + '</h3>' + body + '</section>' : "";
+  const list = (items: RenderProjectEntry[]) => items.length ? '<ul>' + items.map(item =>
+    '<li>' + link(item) + '</li>').join("") + '</ul>' : "";
+  const isExport = entry.kind === "python-re-export";
+  const provenance = isExport ? '<div class="hia-java-summary-origin" data-hia-python-export><dl><dt>'
+    + text("public", "公开入口", "Public entry") + '</dt><dd><code>' + escapeHtml(reading.qualifiedName) + '</code></dd><dt>'
+    + text("definition", "实际定义", "Definition") + '</dt><dd>'
+    + (definition ? link(definition, definition.pythonReading!.qualifiedName) : text("unresolved", "当前文档未提供可核验的定义入口。", "The current documentation has no verified definition link.")) + '</dd></dl></div>' : "";
+  const childHeading = entry.kind === "python-package" ? text("modules", "模块与公开入口", "Modules and public entries")
+    : entry.kind === "python-class" ? text("members", "声明的成员", "Declared members") : text("declarations", "已收录的声明", "Documented declarations");
+  const heading = context.siteNavigation || context.dotnetLinkMode === "static" ? "h1" : "h2";
+  return '<article class="hia-symbol hia-project-entry hia-project-topic" data-hia-python-reading id="' + escapeHtml(entry.id)
+    + '" data-hia-project-entry="' + escapeHtml(entry.view) + '" data-hia-project-search-text="' + escapeHtml(createProjectEntrySearchText(entry)) + '">'
+    + crumbs + '<header class="hia-project-topic-header"><' + heading + '>' + escapeHtml(name) + '</' + heading + '>'
+    + '<span class="hia-kind">' + kind + '</span><span class="hia-kind">Python</span></header>'
+    + '<section class="hia-project-topic-section" data-hia-topic-section="summary">' + summary + provenance + '</section>'
+    + section("declaration", isExport ? text("signature", "实际定义的签名", "Signature of the definition") : text("declaration", "声明", "Declaration"),
+        entry.signature ? '<pre class="hia-signature" tabindex="0"><code>' + escapeHtml(entry.signature) + '</code></pre>' : "")
+    + section("members", childHeading, includeMemberBodies
+      ? (index.children.get(entry.id) ?? []).map(child => renderPythonProjectEntry(child, locales, selectedLocale, context, true)).join("")
+      : list(index.children.get(entry.id) ?? []))
+    + additional + full
+    + section("exports", text("public", "公开入口", "Public entry"), list(index.aliases.get(entry.id) ?? []))
+    + section("source", text("location", "源码位置", "Source location"), renderPythonLocations(entry, context))
+    + renderProjectDiagnostics(entry.diagnostics ?? []) + '</article>';
+}
+
 /** 复用兼容条目及 .NET 阅读内容。Renders legacy entries with shared .NET reading content. */
 function renderProjectEntry(entry: RenderProjectEntry, locales: string[], selectedLocale: string, context: RenderProjectPortalContext): string {
+  if (entry.pythonReading) return renderPythonProjectEntry(entry, locales, selectedLocale, context);
   const signature = entry.signature ? `<pre class="hia-signature"><code>${escapeHtml(entry.signature)}</code></pre>` : "";
   const summary = renderProjectEntrySummary(entry, locales, selectedLocale);
   // <lang><zh-CN>只排除已作为主描述显示的一个字段，保留同时存在的summary/description及未知扩展字段。</zh-CN><en>Exclude only the one primary field already shown, retaining coexisting summary/description and unknown extensions.</en></lang>
@@ -5484,6 +5631,7 @@ function renderProjectSemanticTopicInternal(
   includeMemberBodies: boolean,
   ancestors: Set<string>
 ): string {
+  if (entry.pythonReading) return renderPythonProjectEntry(entry, locales, selectedLocale, portalContext, includeMemberBodies);
   const labels = portalContext.labels;
   const nextAncestors = new Set(ancestors);
   nextAncestors.add(entry.id);
@@ -6624,18 +6772,19 @@ function collectProjectNavigationTree(
       }
 
       const java = viewEntries.filter(entry => entry.javaReading);
-      const remaining = viewEntries.filter(entry => !entry.javaReading);
+      const python = viewEntries.filter(entry => entry.pythonReading);
+      const remaining = viewEntries.filter(entry => !entry.javaReading && !entry.pythonReading);
       const generic = informationArchitecture
         ? collectManifestSemanticNavigationTree(remaining, view)
         : view === "dotnet"
           ? collectDotNetNavigationTree(remaining)
           : collectSemanticSourceNavigationTree(remaining);
-      const children = [...generic, ...collectJavaNavigationTree(java, uiLocale)];
+      const children = [...generic, ...collectJavaNavigationTree(java, uiLocale), ...collectPythonNavigationTree(indexPythonReading(python))];
 
       return [{
         id: `view:${view}`,
         kind: "view" as const,
-        label: java.length === viewEntries.length ? "JavaDoc" : formatProjectViewLabel(view),
+        label: java.length === viewEntries.length ? "JavaDoc" : python.length === viewEntries.length ? "Python" : formatProjectViewLabel(view),
         entryCount: viewEntries.length,
         views: [view],
         children
