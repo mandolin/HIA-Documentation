@@ -2,55 +2,52 @@ name: npm Trusted Publish
 
 on:
   push:
-    branches: [main, release/w-p157-stable-entry]
-    paths: [".github/workflows/npm-trusted-publish.yml"]
+    branches: [release/wp178-portal-1.2.0]
   workflow_dispatch:
-    inputs:
-      operation:
-        description: Select a coordinated audit or publication
-        type: choice
-        required: true
-        default: stable-audit
-        options:
-          - stable-audit
-          - stable-publish
-          - candidate-audit
-          - candidate-publish
-      package_name:
-        description: Exact package name; leave empty only to audit all owned packages
-        required: false
-        type: string
-      confirm_publish:
-        description: Exact confirmation for a separately approved publication
-        required: false
-        type: string
 
+# 中文：本候选分支只生成归档与交换身份。npm 绑定通过既有工作流文件名识别。
+# English: This candidate branch only packs archives and probes identity. npm identifies it by the existing workflow filename.
 permissions:
-  actions: read
   contents: read
-  id-token: write
-
-concurrency:
-  group: npm-trusted-publish-${{ inputs.package_name }}
-  cancel-in-progress: false
+  actions: read
 
 jobs:
-  stable:
-    # <lang lang="zh-CN">推送只运行审计，正式写入另需默认分支的显式调度和波次授权。</lang><lang lang="en">Pushes only audit; publication requires explicit dispatch from main and wave authorization.</lang>
-    if: github.event_name == 'push' || inputs.operation == 'stable-audit' || inputs.operation == 'stable-publish'
-    uses: mandolin/HIA-Documentation/.github/workflows/publish-npm-stable.yml@dabd25c31ccc8b07e9a6fb18065bc676d99bd6cb
-    with:
-      release_revision: dabd25c31ccc8b07e9a6fb18065bc676d99bd6cb
-      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.operation == 'stable-publish' && 'publish' || 'audit' }}
-      package_name: ${{ inputs.package_name }}
-      confirmation: ${{ inputs.confirm_publish }}
-
-  candidate:
-    # <lang lang="zh-CN">只使用全局已核对的归档和审批入口。</lang><lang lang="en">Use the coordinated verified archive and approval path.</lang>
-    if: github.ref == 'refs/heads/main' && (inputs.operation == 'candidate-audit' || inputs.operation == 'candidate-publish')
-    uses: mandolin/HIA-Documentation/.github/workflows/publish-npm-candidate.yml@92cc4eed219e2f7e846f91f3e6674f4b79233eb8
-    with:
-      release_revision: 92cc4eed219e2f7e846f91f3e6674f4b79233eb8
-      mode: ${{ inputs.operation == 'candidate-audit' && 'audit' || 'publish' }}
-      package_name: ${{ inputs.package_name }}
-      confirmation: ${{ inputs.confirm_publish }}
+  portal-preview-audit:
+    if: github.ref == 'refs/heads/release/wp178-portal-1.2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24.22.1
+          package-manager-cache: false
+      - name: Check archive and no-publication guards
+        run: node --test scripts/portal-preview-candidate.test.mjs
+      - name: Download the verified site runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: formal-site-build-runtime
+          run-id: 49355812577
+          github-token: ${{ github.token }}
+          path: approved-runtime
+      - name: Rebuild candidate archives and audit npm identity
+        shell: bash
+        run: |
+          test "$(npm --version)" = 11.19.1
+          mapfile -t receipts < <(find approved-runtime -type f -name receipt.json)
+          test "${#receipts[@]}" = 1
+          node scripts/portal-preview-candidate.mjs audit release/wp178-portal-1.2.0.json "$(dirname "${receipts[0]}")" portal-preview-archives "$(realpath "$(command -v npm)")"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: portal-preview-1.2.0
+          path: portal-preview-archives/
+          if-no-files-found: error
+          retention-days: 14
