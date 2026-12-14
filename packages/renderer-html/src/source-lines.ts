@@ -4,7 +4,10 @@
  * @lang en Line projection and same-origin viewing pages for authorized source; escapes text without executing source or generating external links.
  */
 
-/** @lang zh-CN 已确认最小范围的行/焦点/定位样式，不改导航。 @lang en Line/focus/target styles for the confirmed minimal scope without changing navigation. */
+/**
+ * @lang zh-CN 已确认最小范围的行/焦点/定位样式，不改导航。
+ * @lang en Line/focus/target styles for the confirmed minimal scope without changing navigation.
+ */
 const LINE_STYLE = ".hia-source-code-line{display:block;min-width:max-content}.hia-source-line-number{display:inline-block;min-width:3ch;margin-inline-end:1.25rem;color:inherit;text-align:right;user-select:none}.hia-source-code-line:target,.hia-source-code-line:has(>.hia-source-line-number:target){background:color-mix(in srgb,var(--hia-accent,#0f4f82) 14%,transparent)}.hia-source-line-number:focus-visible{outline:3px solid currentColor;outline-offset:2px}";
 
 /**
@@ -56,7 +59,10 @@ export function renderPublicSourcePage(content: string, sourcePath: string, star
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(sourcePath)} · Source / 源码</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../assets/hia-default.css"><style>${LINE_STYLE}body{margin:0;padding:clamp(1rem,3vw,2rem)}main{max-width:70rem;margin:auto;padding:1rem;background:var(--hia-bg,#fff);border:1px solid var(--hia-border,#ac9474);border-radius:.7rem}h1{font-size:1.35rem;overflow-wrap:break-word}pre{overflow:auto;padding:1rem;line-height:1.6}</style></head><body><main><h1>${escape(sourcePath)} · Source / 源码</h1>${navigation}<pre class="hia-source-code"><code>${renderSourceLines(content, startLine, true, "stylesheet")}</code></pre></main></body></html>`;
 }
 
-/** @lang zh-CN 转义文本/属性的HTML特殊字符，不解释源码。 @lang en Escapes HTML-special characters in text/attributes without interpreting source. */
+/**
+ * @lang zh-CN 转义文本/属性的HTML特殊字符，不解释源码。
+ * @lang en Escapes HTML-special characters in text/attributes without interpreting source.
+ */
 function escape(value: string): string {
   return value.replace(/[&<>"']/gu, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]!);
 }

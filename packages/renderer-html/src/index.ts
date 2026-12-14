@@ -1000,7 +1000,10 @@ export interface RenderProjectEntry {
    * @lang en Domain reading facts for HTML only, never serialized in the project index or used to grant source reads.
    */
   pythonReading?: PythonProjectReading;
-  /** @lang zh-CN Java 领域阅读事实。 @lang en Java reading facts. */
+  /**
+   * @lang zh-CN Java 领域阅读事实。
+   * @lang en Java reading facts.
+   */
   javaReading?: {
     /** 未命名是编译器证据。Unnamed status comes from the compiler. */
     unnamedModule?: boolean;
@@ -2641,7 +2644,10 @@ interface RenderProjectPortalContext {
    * @lang en Document-scoped Java reading index.
    */
   javaReading?: ReturnType<typeof indexJavaProjectReading>;
-  /** @lang zh-CN 仅保留本次渲染的 Python 已证阅读索引与源码资产。 @lang en Keep only this render's verified Python reading index and source assets. */
+  /**
+   * @lang zh-CN 仅保留本次渲染的 Python 已证阅读索引与源码资产。
+   * @lang en Keep only this render's verified Python reading index and source assets.
+   */
   pythonReading?: ReturnType<typeof indexPythonReading>;
   pythonSourceAssets?: PortalPresentationBundle["sourceByEntryId"];
   staticResourcePrefix?: string;
@@ -5442,12 +5448,18 @@ function renderDotNetSummaryOrigin(entry: RenderProjectEntry, context: RenderPro
   return `<p data-hia-dotnet-summary-origin>${renderDotNetReadingLabel(context, "member.summaryorigin", "摘要继承自", "Summary inherited from")} · ${renderProjectReadingLink(provider, origin.documentationId, context, label)}</p>`;
 }
 
-/** @lang zh-CN Python 消息采用现行 Portal 界面语言，沿静态及脚本绑定共用。 @lang en Share Python labels through the existing Portal UI locale binding. */
+/**
+ * @lang zh-CN Python 消息采用现行 Portal 界面语言，沿静态及脚本绑定共用。
+ * @lang en Share Python labels through the existing Portal UI locale binding.
+ */
 function pythonText(context: RenderProjectPortalContext, id: string, zh: string, en: string): string {
   return renderProjectUiMessage(context, "portal.python." + id.replaceAll("-", ""), {}, context.uiLocale === "zh-CN" ? zh : en);
 }
 
-/** @lang zh-CN 复用现有 B2 列表，只展开当前归属链。 @lang en Reuse B2 markup, expanding only the current ownership chain. */
+/**
+ * @lang zh-CN 复用现有 B2 列表，只展开当前归属链。
+ * @lang en Reuse B2 markup, expanding only the current ownership chain.
+ */
 function renderPythonStaticDirectory(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const index = context.pythonReading;
   if (!index) return "";
@@ -5474,7 +5486,10 @@ function renderPythonStaticDirectory(entry: RenderProjectEntry, context: RenderP
     + '">' + nodes(index.roots.filter(root => root.view === entry.view)) + '</nav>';
 }
 
-/** @lang zh-CN 展示实际位置与是否有已授权静态页面。 @lang en Display actual coordinates and whether a viewer has been authorized. */
+/**
+ * @lang zh-CN 展示实际位置与是否有已授权静态页面。
+ * @lang en Display actual coordinates and whether a viewer has been authorized.
+ */
 function renderPythonLocations(entry: RenderProjectEntry, context: RenderProjectPortalContext): string {
   const points = entry.pythonReading?.points?.length ? entry.pythonReading.points : entry.source?.range?.start.line
     ? [{ role: "definition" as const, path: entry.source.path, line: entry.source.range.start.line, ...(entry.source.range.start.column ? { column: entry.source.range.start.column } : {}) }]
@@ -5499,7 +5514,10 @@ function renderPythonLocations(entry: RenderProjectEntry, context: RenderProject
     + '</p><dl>' + rows + '</dl></div>';
 }
 
-/** @lang zh-CN 文件不变，只在通用条目内组织已确认的 Python 阅读顺序。 @lang en Organize confirmed Python reading inside existing Portal entries without changing their files. */
+/**
+ * @lang zh-CN 文件不变，只在通用条目内组织已确认的 Python 阅读顺序。
+ * @lang en Organize confirmed Python reading inside existing Portal entries without changing their files.
+ */
 function renderPythonProjectEntry(entry: RenderProjectEntry, locales: string[], selectedLocale: string, context: RenderProjectPortalContext, includeMemberBodies = false): string {
   const index = context.pythonReading!;
   const reading = entry.pythonReading!;

@@ -94,7 +94,10 @@ export interface PortalPresentationSourceInput {
    * @lang en Builder-supplied same-origin entry return link for a published viewer.
    */
   returnHref?: string;
-  /** @lang zh-CN 已生成的两种语言的源码返回目标。 @lang en Already generated entry-return destinations per viewer locale. */
+  /**
+   * @lang zh-CN 已生成的两种语言的源码返回目标。
+   * @lang en Already generated entry-return destinations per viewer locale.
+   */
   viewerLocales?: Record<"zh-CN" | "en", string>;
 }
 
@@ -207,7 +210,10 @@ export interface PortalPreparedSourceAsset {
    * @lang en Optional same-origin source page/line anchor; fetch still uses relativeUrl plain text.
    */
   linkUrl?: string;
-  /** @lang zh-CN 已生成的本地语言源码链接，不进入中性契约。 @lang en Generated localized links stay out of the neutral contract. */
+  /**
+   * @lang zh-CN 已生成的本地语言源码链接，不进入中性契约。
+   * @lang en Generated localized links stay out of the neutral contract.
+   */
   localizedLinkUrls?: Record<"zh-CN" | "en", string>;
   /**
    * @lang zh-CN content:前缀加内容SHA-256十六进制值的修订标识。

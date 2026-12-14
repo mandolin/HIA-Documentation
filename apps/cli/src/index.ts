@@ -2552,12 +2552,18 @@ function hiaSymbolToProjectEntry(
   };
 }
 
-/** @lang zh-CN 为文档内绑定生成不含可公开路径文本的临时身份。 @lang en Hash the runtime document path for private same-document joins. */
+/**
+ * @lang zh-CN 为文档内绑定生成不含可公开路径文本的临时身份。
+ * @lang en Hash the runtime document path for private same-document joins.
+ */
 function pythonDocumentKey(file: string): string {
   return createHash("sha256").update(path.resolve(file)).digest("hex");
 }
 
-/** @lang zh-CN 从现行 PythonDoc 工件取显式名称与转导出目标。 @lang en Read explicit names and export targets from existing PythonDoc artifacts. */
+/**
+ * @lang zh-CN 从现行 PythonDoc 工件取显式名称与转导出目标。
+ * @lang en Read explicit names and export targets from existing PythonDoc artifacts.
+ */
 function readPythonProjectReading(symbol: HiaSymbol, documentKey: string | undefined): RenderProjectEntry["pythonReading"] {
   if (symbol.metadata?.language !== "python" || !symbol.kind.startsWith("python-")) return undefined;
   const qualifiedName = stringValue(symbol.metadata.qualifiedName) ?? stringValue(symbol.longname) ?? symbol.name;
@@ -2835,7 +2841,10 @@ function profileFromArtifact(artifact: Record<string, unknown>): RenderProjectPr
   };
 }
 
-/** @lang zh-CN 只投影 PythonDoc 精确地图中有明确角色及安全路径的已知点。 @lang en Project only explicit PythonDoc source roles and safe locators from the precise map. */
+/**
+ * @lang zh-CN 只投影 PythonDoc 精确地图中有明确角色及安全路径的已知点。
+ * @lang en Project only explicit PythonDoc source roles and safe locators from the precise map.
+ */
 function readPythonMapPoints(mapped: DocSourceMapIndexedEntry): NonNullable<NonNullable<RenderProjectEntry["pythonReading"]>["points"]> {
   const roles = {
     "python-ast-re-export": "re-export", "python-ast-declaration": "definition",

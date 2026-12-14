@@ -5,7 +5,10 @@
  */
 import type { RenderProjectEntry, RenderProjectNavigationTreeNode, RenderProjectSourcePreviewRef } from "./index.js";
 
-/** @lang zh-CN 每种位置的来源角色与标签。 @lang en Provenance roles and labels for source positions. */
+/**
+ * @lang zh-CN 每种位置的来源角色与标签。
+ * @lang en Provenance roles and labels for source positions.
+ */
 export const PYTHON_SOURCE_LABELS = {
   "re-export": ["导出语句", "Export statement"],
   definition: ["实际定义", "Definition"],
@@ -13,7 +16,10 @@ export const PYTHON_SOURCE_LABELS = {
   decorator: ["装饰器", "Decorator"]
 } as const;
 
-/** @lang zh-CN Python 单个已定位位置，正文只来自已授权的宿主准备阶段。 @lang en One located Python position; text can only come from the authorized host preparation stage. */
+/**
+ * @lang zh-CN Python 单个已定位位置，正文只来自已授权的宿主准备阶段。
+ * @lang en One located Python position; text can only come from the authorized host preparation stage.
+ */
 export interface PythonReadingPoint {
   role: keyof typeof PYTHON_SOURCE_LABELS;
   path: string;
@@ -22,7 +28,10 @@ export interface PythonReadingPoint {
   preview?: RenderProjectSourcePreviewRef;
 }
 
-/** @lang zh-CN 仅用于 HTML 的已证阅读事实。 @lang en Verified facts used for HTML reading only. */
+/**
+ * @lang zh-CN 仅用于 HTML 的已证阅读事实。
+ * @lang en Verified facts used for HTML reading only.
+ */
 export interface PythonProjectReading {
   qualifiedName: string;
   documentKey?: string;
@@ -30,7 +39,10 @@ export interface PythonProjectReading {
   points?: PythonReadingPoint[];
 }
 
-/** @lang zh-CN PythonDoc 现有符号类别标签。 @lang en Labels for existing PythonDoc symbol kinds. */
+/**
+ * @lang zh-CN PythonDoc 现有符号类别标签。
+ * @lang en Labels for existing PythonDoc symbol kinds.
+ */
 export const PYTHON_KIND_LABELS: Readonly<Record<string, readonly [string, string]>> = {
   "python-package": ["包", "Package"],
   "python-module": ["模块", "Module"],
@@ -44,7 +56,10 @@ export const PYTHON_KIND_LABELS: Readonly<Record<string, readonly [string, strin
   "python-re-export": ["转导出", "Re-export"]
 };
 
-/** @lang zh-CN 构建本作用域的无歧义目标。未限定文档使用来源键，避免同名路径跨文档误合并。 @lang en Index unambiguous targets within one scope, using owner document keys for unscoped data. */
+/**
+ * @lang zh-CN 构建本作用域的无歧义目标。未限定文档使用来源键，避免同名路径跨文档误合并。
+ * @lang en Index unambiguous targets within one scope, using owner document keys for unscoped data.
+ */
 export function indexPythonReading(entries: RenderProjectEntry[]) {
   const targets = new Map<string, RenderProjectEntry | null>();
   const parents = new Map<string, RenderProjectEntry>();
@@ -96,7 +111,10 @@ export function indexPythonReading(entries: RenderProjectEntry[]) {
   return { lookup, parents, children, aliases, roots: entries.filter(entry => entry.pythonReading && !parents.has(entry.id)) };
 }
 
-/** @lang zh-CN 保留目录身份并借用 B2 的现有节点种类。 @lang en Preserve tree identities and reuse the existing B2 node kinds. */
+/**
+ * @lang zh-CN 保留目录身份并借用 B2 的现有节点种类。
+ * @lang en Preserve tree identities and reuse the existing B2 node kinds.
+ */
 export function pythonTreeKind(entry: RenderProjectEntry): RenderProjectNavigationTreeNode["kind"] {
   switch (entry.kind) {
     case "python-package": return "namespace";
@@ -106,7 +124,10 @@ export function pythonTreeKind(entry: RenderProjectEntry): RenderProjectNavigati
   }
 }
 
-/** @lang zh-CN 根据已证归属生成 B2 目录输入。 @lang en Build B2 directory input from verified ownership. */
+/**
+ * @lang zh-CN 根据已证归属生成 B2 目录输入。
+ * @lang en Build B2 directory input from verified ownership.
+ */
 export function collectPythonNavigationTree(index: ReturnType<typeof indexPythonReading>): RenderProjectNavigationTreeNode[] {
   function node(entry: RenderProjectEntry): RenderProjectNavigationTreeNode {
     const children = (index.children.get(entry.id) ?? []).map(node);
@@ -124,7 +145,10 @@ export function collectPythonNavigationTree(index: ReturnType<typeof indexPython
   return index.roots.map(node);
 }
 
-/** @lang zh-CN 区分同条目的各位置和原通用源码映射键。 @lang en Keep a point's resource key distinct from the legacy primary source key. */
+/**
+ * @lang zh-CN 区分同条目的各位置和原通用源码映射键。
+ * @lang en Keep a point's resource key distinct from the legacy primary source key.
+ */
 export function pythonPointAssetKey(entryId: string, index: number): string {
   return JSON.stringify(["python-position", entryId, index]);
 }

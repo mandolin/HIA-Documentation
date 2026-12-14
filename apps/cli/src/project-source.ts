@@ -15,7 +15,10 @@ const MAX_PREVIEW_BYTES = 1_048_576;
 const MAX_CACHE_BYTES = 16 * 1_048_576;
 const MAX_PREPARED_BYTES = 1_073_741_824;
 
-/** @lang zh-CN 单次命令的有界状态，正文只活在授权构建中。 @lang en Bounded state for one command; bodies exist only within the authorized build. */
+/**
+ * @lang zh-CN 单次命令的有界状态，正文只活在授权构建中。
+ * @lang en Bounded state for one command; bodies exist only within the authorized build.
+ */
 interface SourceReadState {
   /**
    * @lang zh-CN 当前串行条目的公开失败类别，每个条目前清空，禁止携带原异常。
@@ -109,7 +112,10 @@ export function reservePreparedPreview(state: SourceReadState, preview: RenderPr
   return true;
 }
 
-/** @lang zh-CN 显式禁用优先，缺省fetch；此选择不授予文件读取权限。 @lang en Explicit disablement wins, otherwise defaults to fetch; this selection grants no file-read authority. */
+/**
+ * @lang zh-CN 显式禁用优先，缺省fetch；此选择不授予文件读取权限。
+ * @lang en Explicit disablement wins, otherwise defaults to fetch; this selection grants no file-read authority.
+ */
 export function resolveProjectSourcePresentation(config: HiaDocsConfig): RenderProjectSourcePresentation {
   return config.source?.enabled === false || config.source?.mode === "none" ? "none" : config.source?.presentation ?? "fetch";
 }
@@ -198,18 +204,27 @@ async function readProjectSourcePreview(root: string, relativePath: string, rang
   }
 }
 
-/** @lang zh-CN 按code限一条静态错误，不回显文件正文、私有绝对路径或原异常。 @lang en Keeps at most one static error per code, without reflecting file bodies, private absolute paths or original exceptions. */
+/**
+ * @lang zh-CN 按code限一条静态错误，不回显文件正文、私有绝对路径或原异常。
+ * @lang en Keeps at most one static error per code, without reflecting file bodies, private absolute paths or original exceptions.
+ */
 function addLimitDiagnostic(state: SourceReadState, code: string, message: string): void {
   if (!state.diagnostics.some((item) => item.code === code)) state.diagnostics.push(createHiaDiagnostic(code, message, "error", { targetPath: "docs.source.maxLines" }));
 }
 
-/** @lang zh-CN 真实/词法路径均使用同一目录包含规则。 @lang en Uses one directory-containment rule for real and lexical paths. */
+/**
+ * @lang zh-CN 真实/词法路径均使用同一目录包含规则。
+ * @lang en Uses one directory-containment rule for real and lexical paths.
+ */
 function inside(root: string, candidate: string): boolean {
   const relative = path.relative(root, candidate);
   return relative === "" || (relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative));
 }
 
-/** @lang zh-CN producer正文也服从同一行数上限；只裁剪源码片段，不修改摘要/备注/参数等文档字段。 @lang en Producer bodies share the same line cap; clips source excerpts only, never summary/remarks/parameter documentation fields. */
+/**
+ * @lang zh-CN producer正文也服从同一行数上限；只裁剪源码片段，不修改摘要/备注/参数等文档字段。
+ * @lang en Producer bodies share the same line cap; clips source excerpts only, never summary/remarks/parameter documentation fields.
+ */
 function limitProducerPreview(preview: RenderProjectSourcePreviewRef, locatorStart: number, maxLines: number): RenderProjectSourcePreviewRef {
   // <lang><zh-CN>按换行位置扫描，避免先把整份producer正文拆成庞大的行数组。</zh-CN><en>Scan newline positions rather than first splitting the entire producer body into a large line array.</en></lang>
   let end = -1;
