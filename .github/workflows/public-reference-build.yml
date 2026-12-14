@@ -50,6 +50,10 @@ jobs:
       - name: Install main-repo dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Resolve frozen reference source checkouts
+        id: formal_sources
+        run: node scripts/formal-reference-inputs.mjs --github-outputs >> "$GITHUB_OUTPUT"
+
       - name: Create read-only source checkout token
         id: reference_app_token
         uses: actions/create-github-app-token@v3
@@ -62,7 +66,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: mandolin/hia-jsdoc
-          ref: main
+          ref: ${{ steps.formal_sources.outputs.hia-jsdoc }}
           path: reference/sources/hia-jsdoc
           token: ${{ steps.reference_app_token.outputs.token }}
           persist-credentials: false
@@ -71,7 +75,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: mandolin/hia-htmdoc
-          ref: main
+          ref: ${{ steps.formal_sources.outputs.hia-htmdoc }}
           path: reference/sources/hia-htmdoc
           token: ${{ steps.reference_app_token.outputs.token }}
           persist-credentials: false
@@ -80,7 +84,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: mandolin/hia-cssdoc
-          ref: main
+          ref: ${{ steps.formal_sources.outputs.hia-cssdoc }}
           path: reference/sources/hia-cssdoc
           token: ${{ steps.reference_app_token.outputs.token }}
           persist-credentials: false
@@ -116,7 +120,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: mandolin/hia-dotnetdoc
-          ref: main
+          ref: ${{ steps.formal_sources.outputs.hia-dotnetdoc }}
           path: reference/sources/hia-dotnetdoc
           token: ${{ steps.reference_app_token.outputs.token }}
           persist-credentials: false

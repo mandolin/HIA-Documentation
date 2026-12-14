@@ -35,7 +35,7 @@ npm --prefix reference/formal-pages ci --ignore-scripts --engine-strict --strict
 
 ## Website navigation
 
-For a stable site build, the formal npm lock remains the source of published package versions and archive hashes. The site separately pins the CLI, HTML renderer, and default theme used to generate the pages. The workflow verifies the runtime archives against the actual compiled files and keeps the archives and receipt in the `formal-site-build-runtime` Actions artifact. The generated `reference-build.json` records both provenances.
+For a stable site build, the formal npm lock remains the source of published package versions and archive hashes. The formal build checks out frozen satellite package sources at the commits recorded in the stable publication receipt. The site separately pins the CLI, HTML renderer, and default theme used to generate the pages. The workflow verifies the runtime archives against the actual compiled files and keeps the archives and receipt in the `formal-site-build-runtime` Actions artifact. The generated `reference-build.json` records both provenances.
 
 中文。正式站同时校验 npm 已发行批次与当前站点所用的 CLI、HTML 渲染器和默认主题。工作流核对运行归档与实际编译文件，并将归档及收据保留在独立的 `formal-site-build-runtime` 工件。公开构建报告 `reference-build.json` 记录两套实际来源。
 

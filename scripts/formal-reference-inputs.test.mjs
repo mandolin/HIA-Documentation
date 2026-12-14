@@ -10,7 +10,7 @@ import os from "node:os";
 import path from "node:path";
 import { verifySiteRuntimeBytes } from "./formal-site-runtime.mjs";
 import test from "node:test";
-import { verifyFormalPackageLock, verifyFormalSourceTrees } from "./formal-reference-inputs.mjs";
+import { resolveFormalSatelliteCheckouts, verifyFormalPackageLock, verifyFormalSourceTrees } from "./formal-reference-inputs.mjs";
 
 /**
  * @lang zh-CN 核心回归覆盖已打包 JavaScript 的实际字节、遗漏和额外执行文件。
@@ -58,6 +58,25 @@ test("the official npm lock binds all 45 published packages to the frozen integr
   const matchingLock = structuredClone(lock);
   matchingLock.packages[""].dependencies[key] = old.dependencies[key];
   assert.throws(() => verifyFormalPackageLock(custody, old, matchingLock), /exact version/u);
+});
+
+/**
+ * @lang zh-CN 防止正式站的来源检出再次随维护分支漂移。
+ * @lang en Prevent the formal site checkout from following moving maintenance branches.
+ */
+test("resolves formal satellite checkouts from the approved release revisions", () => {
+  const refs = resolveFormalSatelliteCheckouts(custody, definition, trees);
+  assert.deepEqual(Object.keys(refs), ["hia-cssdoc", "hia-dotnetdoc", "hia-htmdoc", "hia-jsdoc"]);
+  for (const [id, ref] of Object.entries(refs)) {
+    const repository = definition.sources.find(source => source.id === id).repository;
+    assert.equal(ref, custody.owners.find(owner => owner.repository === repository).sourceCommit);
+  }
+  const missing = structuredClone(custody);
+  const dotnet = missing.owners.find(owner => owner.repository === "mandolin/hia-dotnetdoc");
+  dotnet.sourceCommit = "main";
+  assert.throws(() => resolveFormalSatelliteCheckouts(missing, definition, trees), /Invalid frozen reference checkout revision: hia-dotnetdoc/u);
+  missing.owners = missing.owners.filter(owner => owner !== dotnet);
+  assert.throws(() => resolveFormalSatelliteCheckouts(missing, definition, trees), /Expected one release owner for frozen reference source: hia-dotnetdoc/u);
 });
 
 test("every retained package tree belongs to its frozen source and exact package path", () => {

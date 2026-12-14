@@ -8,6 +8,43 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+/**
+ * @lang zh-CN 用已登记包源码的归属和发行回执决定卫星仓检出提交。主仓仍由运行工作流检出。
+ * @lang en Resolve satellite checkouts from release custody and the declared frozen source owners. The workflow still chooses its own main-repo checkout.
+ * @param {object} custody <lang lang="zh-CN">当前正式版发行记录。</lang><lang lang="en">The formal edition's release receipt.</lang>
+ * @param {object} definition <lang lang="zh-CN">参考站来源定义。</lang><lang lang="en">Reference site source definition.</lang>
+ * @param {Array<{source: string}>} trees <lang lang="zh-CN">仍由原门禁逐包校验的冻结 Git 树。</lang><lang lang="en">Frozen Git trees still checked individually by the original gate.</lang>
+ * @returns {Record<string, string>} <lang lang="zh-CN">安全的工作流输出名及精确提交。</lang><lang lang="en">Safe workflow output names and exact revisions.</lang>
+ */
+export function resolveFormalSatelliteCheckouts(custody, definition, trees) {
+  // <lang><zh-CN>只固定正式包来源，普通示例和辅助提取仓保留各自规则。</zh-CN><en>Pin only formal package owners; example and auxiliary extractor repositories keep their existing source policy.</en></lang>
+  const sources = new Set(trees.map(row => row.source));
+  sources.delete("main-repo");
+  return Object.fromEntries([...sources].sort().map(id => {
+    assert.match(id, /^[a-z][a-z0-9-]*$/u, "Invalid frozen reference source ID.");
+    const source = definition.sources.filter(source => source.id === id);
+    assert.equal(source.length, 1, "Expected one frozen reference source definition: " + id);
+    const owners = custody.owners.filter(owner => owner.repository === source[0].repository);
+    assert.equal(owners.length, 1, "Expected one release owner for frozen reference source: " + id);
+    const commit = owners[0].sourceCommit;
+    assert.match(commit, /^[a-f0-9]{40}$/u, "Invalid frozen reference checkout revision: " + id);
+    return [id, commit];
+  }));
+}
+
+// <lang><zh-CN>两个工作流共享这一只读入口。输出仅含经过校验的源 ID 和 Git 提交。</zh-CN><en>Both workflows share this read-only entry point. Output contains only validated source IDs and Git revisions.</en></lang>
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  assert.equal(process.argv[2], "--github-outputs", "Expected the formal reference workflow output mode.");
+  const read = file => JSON.parse(readFileSync(new URL("../" + file, import.meta.url), "utf8"));
+  const checkouts = resolveFormalSatelliteCheckouts(
+    read("release/stable-publication.json"),
+    read("reference/public-reference-build.definition.json"),
+    read("reference/formal-pages/source-trees.json")
+  );
+  for (const [id, commit] of Object.entries(checkouts)) console.log(id + "=" + commit);
+}
 
 /** 负责站点生成的三个固定包目录。The three fixed package directories that generate the site. */
 export const FORMAL_SITE_RUNTIME = Object.freeze({
