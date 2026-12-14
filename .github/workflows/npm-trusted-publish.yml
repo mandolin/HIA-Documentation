@@ -1,53 +1,69 @@
 name: npm Trusted Publish
 
 on:
-  push:
-    branches: [release/wp178-portal-1.2.0]
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Publish one authorized 1.2.0 package or reconcile its registry state
+        type: choice
+        required: true
+        default: portal-maintenance-reconcile
+        options: [portal-maintenance-publish, portal-maintenance-reconcile]
+      package_name:
+        description: Exact authorized package name
+        type: string
+        required: true
+      confirm_publish:
+        description: Exact package, version and latest tag approved for this wave
+        type: string
+        required: true
 
-# 中文：本候选分支只生成归档与交换身份。npm 绑定通过既有工作流文件名识别。
-# English: This candidate branch only packs archives and probes identity. npm identifies it by the existing workflow filename.
 permissions:
   contents: read
   actions: read
 
+concurrency:
+  group: wp178-portal-1.2.0
+  cancel-in-progress: false
+
 jobs:
-  portal-preview-audit:
-    if: github.ref == 'refs/heads/release/wp178-portal-1.2.0'
+  portal-publication:
+    # <lang><zh-CN>只允许维护者在指定分支显式逐包调度。普通推送不触发发布。</zh-CN><en>Allow only an explicit single-package dispatch by the maintainer on the pinned branch.</en></lang>
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_id == '1290783326' &&
+      github.ref == 'refs/heads/release/wp178-portal-1.2.0' &&
+      github.actor_id == '8800124' &&
+      github.triggering_actor == 'mandolin'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     permissions:
       contents: read
       actions: read
       id-token: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24.22.1
           package-manager-cache: false
-      - name: Check archive and no-publication guards
-        run: node --test scripts/portal-preview-candidate.test.mjs
-      - name: Download the verified site runtime
-        uses: actions/download-artifact@v4
-        with:
-          name: formal-site-build-runtime
-          run-id: 49355812577
-          github-token: ${{ github.token }}
-          path: approved-runtime
-      - name: Rebuild candidate archives and audit npm identity
-        shell: bash
+      - name: Check release scope and guard tests
         run: |
           test "$(npm --version)" = 11.19.1
-          mapfile -t receipts < <(find approved-runtime -type f -name receipt.json)
-          test "${#receipts[@]}" = 1
-          node scripts/portal-preview-candidate.mjs audit release/wp178-portal-1.2.0.json "$(dirname "${receipts[0]}")" portal-preview-archives "$(realpath "$(command -v npm)")"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+          node --test scripts/portal-preview-candidate.test.mjs scripts/publish-portal-maintenance.test.mjs
+      - name: Verify frozen artifact, handle selected wave, and verify public install
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PORTAL_PACKAGE: ${{ inputs.package_name }}
+          PORTAL_CONFIRMATION: ${{ inputs.confirm_publish }}
+          PORTAL_MODE: ${{ inputs.operation == 'portal-maintenance-publish' && 'publish' || 'reconcile' }}
+          PORTAL_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: node scripts/publish-portal-maintenance.mjs portal-wave
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: portal-preview-1.2.0
-          path: portal-preview-archives/
+          name: portal-maintenance-wave
+          path: portal-wave/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

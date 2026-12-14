@@ -1,0 +1,18 @@
+{
+  "publicationApproved": true,
+  "planSha256": "3dd946e6b85b0fd3d335a52a1f7b0e9d97ea5154b2414cb4d5b8f726433e1f15",
+  "version": "1.2.0",
+  "tag": "latest",
+  "waves": [
+    "@hia-doc/theme-default",
+    "@hia-doc/renderer-html",
+    "@hia-doc/cli"
+  ],
+  "build": {
+    "repository": "mandolin/HIA-Documentation",
+    "runId": 49374135984,
+    "artifactId": 16800159190,
+    "artifactSha256": "61b4d41099e9621ecdb6094f7052b7e9aa76397b1e44bae08e233b6f5f7fb9d3",
+    "buildCommit": "03a86bcbe07ba1ad3109f4298bb9497d060a9d08"
+  }
+}
